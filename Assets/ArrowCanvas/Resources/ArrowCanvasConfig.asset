@@ -1,0 +1,376 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a59b2d005702c0644a7e67349722533f, type: 3}
+  m_Name: ArrowCanvasConfig
+  m_EditorClassIdentifier: 
+  arrowMaterial: {fileID: 2100000, guid: 335dbd1f0dc66474d84a216bebb95981, type: 2}
+  font: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  animation:
+    escapeSpeed: 16
+    minEscapeDuration: 0.28
+    maxEscapeDuration: 0.95
+    escapeEasing:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1.6
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1.1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    blockedBumpDuration: 0.32
+    blockedBump:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.35
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    shakeAmplitude: 0.12
+    blockerFlashDuration: 0.75
+    hintPulseSpeed: 3.2
+    tapPopScale: 1.12
+    completionRippleDuration: 0.9
+    reducedMotionEscapeDuration: 0.18
+  arrowHalfWidth: 0.2
+  arrowHeadLength: 0.46
+  arrowHeadHalfWidth: 0.36
+  cornerRadius: 0.42
+  sprites:
+  - name: logo_horizontal
+    sprite: {fileID: 21300000, guid: b4c1570aa0161084ca62146419165114, type: 3}
+  - name: logo_stacked
+    sprite: {fileID: 21300000, guid: 7c9bae4bcf7d8734f844bcdbe67db146, type: 3}
+  - name: symbol
+    sprite: {fileID: 21300000, guid: 4914e1fa43668e5498b6088af205b3d4, type: 3}
+  - name: bg_dark_chapter_map
+    sprite: {fileID: 21300000, guid: 59f9818e667df9f4d8b71765217ce9be, type: 3}
+  - name: bg_dark_daily_challenge
+    sprite: {fileID: 21300000, guid: 180e644046df93f44a38b90af53f17b5, type: 3}
+  - name: bg_dark_gameplay
+    sprite: {fileID: 21300000, guid: 7a5b99d0751b61544b794cedb197975a, type: 3}
+  - name: bg_dark_home
+    sprite: {fileID: 21300000, guid: 75afe7ca33e7d434fb28bf331dab19c4, type: 3}
+  - name: bg_dark_picture_gallery
+    sprite: {fileID: 21300000, guid: 6aed22544d8446a4fb0989ab42450c3f, type: 3}
+  - name: bg_dark_shop
+    sprite: {fileID: 21300000, guid: fd183f71619f96b4b9ec037eec1f72fe, type: 3}
+  - name: bg_dark_splash
+    sprite: {fileID: 21300000, guid: 2b31ec99367fc6a4abb3663382f0fda8, type: 3}
+  - name: bg_dark_statistics
+    sprite: {fileID: 21300000, guid: 7508a9b1370b7b244b78c73255b2ba16, type: 3}
+  - name: bg_light_chapter_map
+    sprite: {fileID: 21300000, guid: 43aa56889cee0ec4fa7a8ce41294b41a, type: 3}
+  - name: bg_light_daily_challenge
+    sprite: {fileID: 21300000, guid: b7d6f8fc779fff84aadbe7103e2e30f7, type: 3}
+  - name: bg_light_gameplay
+    sprite: {fileID: 21300000, guid: b2546d0bc9efe344a8466f580fa6c632, type: 3}
+  - name: bg_light_home
+    sprite: {fileID: 21300000, guid: ee74fe51a64b5124ab09929fff6e02c1, type: 3}
+  - name: bg_light_picture_gallery
+    sprite: {fileID: 21300000, guid: 07598a5a41771e340a193b3ec64cc086, type: 3}
+  - name: bg_light_shop
+    sprite: {fileID: 21300000, guid: 11b3f59f91525364aa4ce95f2db6f740, type: 3}
+  - name: bg_light_splash
+    sprite: {fileID: 21300000, guid: dd787a0cd4030834db09140baf12dcaf, type: 3}
+  - name: bg_light_statistics
+    sprite: {fileID: 21300000, guid: 75567f9e6caa3e7469d5d185a06e074c, type: 3}
+  - name: icon_achievements
+    sprite: {fileID: 21300000, guid: 3130bec9d6ef97f4eb864a3b2962c137, type: 3}
+  - name: icon_arrow_count
+    sprite: {fileID: 21300000, guid: d33e8560d2a67e1478e983ff4495a3df, type: 3}
+  - name: icon_back
+    sprite: {fileID: 21300000, guid: 7d01b6d9870b1694ab359578f7c1422a, type: 3}
+  - name: icon_calendar
+    sprite: {fileID: 21300000, guid: 130b8a9b51a97264c955aa3a0b924198, type: 3}
+  - name: icon_check
+    sprite: {fileID: 21300000, guid: 376a97d5cbd138245abc8bae6576d4ec, type: 3}
+  - name: icon_close
+    sprite: {fileID: 21300000, guid: 304a94ab3cfc61241a9bdaf2f99fe4b9, type: 3}
+  - name: icon_coin
+    sprite: {fileID: 21300000, guid: 1fbc640ccc7583840a99cce56ff9fd69, type: 3}
+  - name: icon_fire
+    sprite: {fileID: 21300000, guid: 66f7f7e28f7941b45abe5c0e2fde3d11, type: 3}
+  - name: icon_gallery
+    sprite: {fileID: 21300000, guid: 5aef3bffa592ba245860ac6dd27df6d0, type: 3}
+  - name: icon_gift
+    sprite: {fileID: 21300000, guid: 459f3294235c40549986cfa6181a31c4, type: 3}
+  - name: icon_heart
+    sprite: {fileID: 21300000, guid: 2b6d8b2b0d47f6c469a047cf61ce05d7, type: 3}
+  - name: icon_hint
+    sprite: {fileID: 21300000, guid: 2fb52018aa4c4a940b7548724f46ecec, type: 3}
+  - name: icon_home
+    sprite: {fileID: 21300000, guid: 8fff119b9087a794f876128f390a65b3, type: 3}
+  - name: icon_info
+    sprite: {fileID: 21300000, guid: 3e94c7f959f77e7478187af8ec99d7ca, type: 3}
+  - name: icon_lock
+    sprite: {fileID: 21300000, guid: 35c5b5e7383513643885ea755071e48a, type: 3}
+  - name: icon_music
+    sprite: {fileID: 21300000, guid: 49531a1cbaac4e54c80214354a0fb8bd, type: 3}
+  - name: icon_next
+    sprite: {fileID: 21300000, guid: 7852358fdf07a4e49b31c36135bb567b, type: 3}
+  - name: icon_pause
+    sprite: {fileID: 21300000, guid: 091519d7a4c05fb4597acead0b28ac35, type: 3}
+  - name: icon_play
+    sprite: {fileID: 21300000, guid: 73b95d1abc40686489159a0caf052929, type: 3}
+  - name: icon_privacy
+    sprite: {fileID: 21300000, guid: aee6b133a6c4b0b4598f41d2fbd3df03, type: 3}
+  - name: icon_restart
+    sprite: {fileID: 21300000, guid: 30a3cce74b25f3145aff1dad13976a82, type: 3}
+  - name: icon_settings
+    sprite: {fileID: 21300000, guid: a1222a97c676b824ba018265e6b93587, type: 3}
+  - name: icon_share
+    sprite: {fileID: 21300000, guid: 9adbee847817be04ba9df351db7cbec5, type: 3}
+  - name: icon_shop
+    sprite: {fileID: 21300000, guid: 67edb67978072514dbbdc14a76c8a795, type: 3}
+  - name: icon_sound
+    sprite: {fileID: 21300000, guid: 1675c2307d029e448b3291223f4d0363, type: 3}
+  - name: icon_star
+    sprite: {fileID: 21300000, guid: c297ec436a80c4d468b23dd0ac3e642b, type: 3}
+  - name: icon_statistics
+    sprite: {fileID: 21300000, guid: 1e9f5747430065347a58e3e00f6086ef, type: 3}
+  - name: icon_unlock
+    sprite: {fileID: 21300000, guid: 061bb76c393be394fa38d4fef97087b1, type: 3}
+  - name: icon_volume_off
+    sprite: {fileID: 21300000, guid: 60687dc4531b10f4b9f6262dee795b55, type: 3}
+  - name: icon_zoom
+    sprite: {fileID: 21300000, guid: 3eaab5609ca5af94fb812fdd7786dcff, type: 3}
+  - name: icon_zoom_reset
+    sprite: {fileID: 21300000, guid: 86c9a996663b66d44a2c741f79e20ae5, type: 3}
+  - name: fx_blocked_flash
+    sprite: {fileID: 21300000, guid: 857dce7102a24a0488bbb3e180f78522, type: 3}
+  - name: fx_coin_sparkle
+    sprite: {fileID: 21300000, guid: 6b123d43a0bc6b24abae9371b5d62177, type: 3}
+  - name: fx_completion_burst
+    sprite: {fileID: 21300000, guid: 06a957b73afeaad44a83a5bf5ab9aae5, type: 3}
+  - name: fx_daily_streak_glow
+    sprite: {fileID: 21300000, guid: 43abaec481de07f4dbc6032f8e539c00, type: 3}
+  - name: fx_hint_ring
+    sprite: {fileID: 21300000, guid: 122dadd360395c94db31449093aca080, type: 3}
+  - name: fx_picture_reveal
+    sprite: {fileID: 21300000, guid: ca8811280ff3133488d57b0ee77ac14f, type: 3}
+  - name: fx_precision_target
+    sprite: {fileID: 21300000, guid: 52001f28f5c1a2a4eb2288ab23882750, type: 3}
+  - name: fx_valid_glow
+    sprite: {fileID: 21300000, guid: 848f4cf56cf64844399b004f55bba08c, type: 3}
+  - name: badge_advanced
+    sprite: {fileID: 21300000, guid: f28bf6fbea9e815468c3a0b8ec85522e, type: 3}
+  - name: badge_beginner
+    sprite: {fileID: 21300000, guid: 22114d4b786030942a18fd704f8483ca, type: 3}
+  - name: badge_chapter
+    sprite: {fileID: 21300000, guid: ec10282438c3925449cdc0991cd59108, type: 3}
+  - name: badge_daily
+    sprite: {fileID: 21300000, guid: 9828389c279f19d4a860457173d5f88a, type: 3}
+  - name: badge_expert
+    sprite: {fileID: 21300000, guid: bf483da2f3a90bb4faa3b4bf4481d75f, type: 3}
+  - name: badge_intermediate
+    sprite: {fileID: 21300000, guid: cefbe0fba973c234283ecbdf1e6f6398, type: 3}
+  - name: badge_perfect
+    sprite: {fileID: 21300000, guid: 029f770659d18da4f9a4acd7d3fe706f, type: 3}
+  - name: badge_picture
+    sprite: {fileID: 21300000, guid: c0c7735aa085d8146bfc6fa3d7274fdf, type: 3}
+  - name: frame_locked
+    sprite: {fileID: 21300000, guid: 3017720fe0d8c584d978ad9da77138ed, type: 3}
+  - name: frame_unlocked
+    sprite: {fileID: 21300000, guid: 89e0be977e785a340962191229b7c53a, type: 3}
+  - name: frame_featured
+    sprite: {fileID: 21300000, guid: 38e641ba2c1f1dc44a6f7ce93806b15a, type: 3}
+  - name: pic_01_cat_reveal
+    sprite: {fileID: 21300000, guid: 46deb4f75b3434542843d77e7d5323f7, type: 3}
+  - name: pic_02_dog_reveal
+    sprite: {fileID: 21300000, guid: 50cc70a5738c09246b55ab0bc0a036b2, type: 3}
+  - name: pic_03_elephant_reveal
+    sprite: {fileID: 21300000, guid: bff6bc4754b66a74484d6ce4e4bfbd8e, type: 3}
+  - name: pic_04_fox_reveal
+    sprite: {fileID: 21300000, guid: 18cace7f0cf525c4ab0f2bc0fe683cc0, type: 3}
+  - name: pic_05_butterfly_reveal
+    sprite: {fileID: 21300000, guid: f38adcde40185e34ab591368dfccbd4e, type: 3}
+  - name: pic_06_dolphin_reveal
+    sprite: {fileID: 21300000, guid: 0280680cdab343e4b8abac0ec9c86e0d, type: 3}
+  - name: pic_07_owl_reveal
+    sprite: {fileID: 21300000, guid: dc654b7c67d38004ba1579c6fee2d27a, type: 3}
+  - name: pic_08_panda_reveal
+    sprite: {fileID: 21300000, guid: 0a0b7ff98bf4c8444ab992117ad31b18, type: 3}
+  - name: pic_09_heart_reveal
+    sprite: {fileID: 21300000, guid: 04b209765cc0e294ea9687e16cda6fc3, type: 3}
+  - name: pic_10_smiley_face_reveal
+    sprite: {fileID: 21300000, guid: cf30ae511aec21740867ee63c734edf7, type: 3}
+  - name: pic_11_star_reveal
+    sprite: {fileID: 21300000, guid: 0b60a8b798d176c478331ed0b3b53976, type: 3}
+  - name: pic_12_rocket_reveal
+    sprite: {fileID: 21300000, guid: 0ed872b6d94adf044abbedf0d0770fcb, type: 3}
+  - name: pic_13_crown_reveal
+    sprite: {fileID: 21300000, guid: 0f51aba5a5623f24db037c87779eb424, type: 3}
+  - name: pic_14_taj_mahal_reveal
+    sprite: {fileID: 21300000, guid: f4878e2c9c640b14882231e00be1a943, type: 3}
+  - name: pic_15_eiffel_tower_reveal
+    sprite: {fileID: 21300000, guid: 25e4b3e90232e0a43be583ae4c4afbf3, type: 3}
+  - name: pic_16_statue_of_liberty_reveal
+    sprite: {fileID: 21300000, guid: cee3a59c9412c3b42a883dac013c0155, type: 3}
+  - name: pic_17_great_pyramid_reveal
+    sprite: {fileID: 21300000, guid: 2b632e7938fd5b34aa5c233eab28f5d2, type: 3}
+  - name: pic_18_india_gate_reveal
+    sprite: {fileID: 21300000, guid: 83f657b85da38784fa78c538fbd943ed, type: 3}
+  - name: pic_19_colosseum_reveal
+    sprite: {fileID: 21300000, guid: b14547608c20e2f489608e66b8823d36, type: 3}
+  - name: pic_20_astronaut_reveal
+    sprite: {fileID: 21300000, guid: c6df5ccad7953c542a898da0f0fd99a7, type: 3}
+  - name: pic_21_robot_reveal
+    sprite: {fileID: 21300000, guid: aeb7bd19dc2a4184aa090fb06d86bb05, type: 3}
+  - name: pic_22_wizard_reveal
+    sprite: {fileID: 21300000, guid: 9dcb2c584967b2b4387ee29e127a4104, type: 3}
+  - name: pic_23_detective_reveal
+    sprite: {fileID: 21300000, guid: 0b300c71b52077b418e9f68dcf0a6995, type: 3}
+  - name: pic_24_explorer_reveal
+    sprite: {fileID: 21300000, guid: bdc6c8515e604de439d6d10e7a399640, type: 3}
+  - name: pic_25_superhero_reveal
+    sprite: {fileID: 21300000, guid: 324897d187a7e6a4594b8f8bdf6e8c47, type: 3}
+  - name: pic_01_cat_mask
+    sprite: {fileID: 21300000, guid: fd6357ac40bfb0e47bb68bdb3fdc250d, type: 3}
+  - name: pic_02_dog_mask
+    sprite: {fileID: 21300000, guid: 0c82e147ab36f504eae582ebd9cf9177, type: 3}
+  - name: pic_03_elephant_mask
+    sprite: {fileID: 21300000, guid: 246cf8bdbe794bb4d8185a96df41585d, type: 3}
+  - name: pic_04_fox_mask
+    sprite: {fileID: 21300000, guid: 69dcd17b863c5f945a531c649de78e70, type: 3}
+  - name: pic_05_butterfly_mask
+    sprite: {fileID: 21300000, guid: 0333dd7acd4180a4597c5d032cd1ff31, type: 3}
+  - name: pic_06_dolphin_mask
+    sprite: {fileID: 21300000, guid: 874c1d25bcac75a49bb08ffa470f9943, type: 3}
+  - name: pic_07_owl_mask
+    sprite: {fileID: 21300000, guid: 73d3e403b4691f246926a47391e4daf6, type: 3}
+  - name: pic_08_panda_mask
+    sprite: {fileID: 21300000, guid: 088dda88c21225f41a969f315a6cde1a, type: 3}
+  - name: pic_09_heart_mask
+    sprite: {fileID: 21300000, guid: d5685ebdd2ab1bd4baeb813f326e98f7, type: 3}
+  - name: pic_10_smiley_face_mask
+    sprite: {fileID: 21300000, guid: f10671c1f2fef7749b7d994bb128336a, type: 3}
+  - name: pic_11_star_mask
+    sprite: {fileID: 21300000, guid: 2eaa2bdbde41c89429f2f2c193e7b32d, type: 3}
+  - name: pic_12_rocket_mask
+    sprite: {fileID: 21300000, guid: 3e03dbd1817e6e34fb8c5f158fc5de46, type: 3}
+  - name: pic_13_crown_mask
+    sprite: {fileID: 21300000, guid: 8fa27870039c3f841a50703ef62a5141, type: 3}
+  - name: pic_14_taj_mahal_mask
+    sprite: {fileID: 21300000, guid: e89a15781960c5149a140c11d7f82c9a, type: 3}
+  - name: pic_15_eiffel_tower_mask
+    sprite: {fileID: 21300000, guid: 274d8e3bfad7c88469f36a2c68c43c0f, type: 3}
+  - name: pic_16_statue_of_liberty_mask
+    sprite: {fileID: 21300000, guid: 8aa2e53d217ff184a851cf6be4da4710, type: 3}
+  - name: pic_17_great_pyramid_mask
+    sprite: {fileID: 21300000, guid: f0645b86ddbfe0f4eb8cae1413a18a48, type: 3}
+  - name: pic_18_india_gate_mask
+    sprite: {fileID: 21300000, guid: 0893910ae5efff2469573a7b5e357c54, type: 3}
+  - name: pic_19_colosseum_mask
+    sprite: {fileID: 21300000, guid: 2cc23950e44f89a4a85a8d958424bdca, type: 3}
+  - name: pic_20_astronaut_mask
+    sprite: {fileID: 21300000, guid: 55341e608f3dc004b83d60c503094515, type: 3}
+  - name: pic_21_robot_mask
+    sprite: {fileID: 21300000, guid: 714bf8956a95c94488c3cdb2938600fc, type: 3}
+  - name: pic_22_wizard_mask
+    sprite: {fileID: 21300000, guid: 6d7867b50f99e884094c633579512102, type: 3}
+  - name: pic_23_detective_mask
+    sprite: {fileID: 21300000, guid: 47dfadc27f75dbe40b7c63f7b37ef7af, type: 3}
+  - name: pic_24_explorer_mask
+    sprite: {fileID: 21300000, guid: e9fee44b93fb3144f97f41f24eb52e9a, type: 3}
+  - name: pic_25_superhero_mask
+    sprite: {fileID: 21300000, guid: 30c0453fa8c286c40b2c61899ca492a5, type: 3}
+  clips:
+  - name: sfx_blocked_01
+    clip: {fileID: 8300000, guid: d09d156ad2a080f4fade2e56b96b3676, type: 3}
+  - name: sfx_blocked_02
+    clip: {fileID: 8300000, guid: 953846049b5300647a19247b77ca97b0, type: 3}
+  - name: sfx_chapter_complete
+    clip: {fileID: 8300000, guid: 14360412da3f9f342ab267131dfc139a, type: 3}
+  - name: sfx_coin
+    clip: {fileID: 8300000, guid: 6e7e6214ea7941b44ae0da63cf369919, type: 3}
+  - name: sfx_complete
+    clip: {fileID: 8300000, guid: ccc689cb22f92fd4faac749fb3bd0a5f, type: 3}
+  - name: sfx_daily_streak
+    clip: {fileID: 8300000, guid: 3ba5ff8be9073594a9b7cccb87da101d, type: 3}
+  - name: sfx_escape_01
+    clip: {fileID: 8300000, guid: 778b07f5f46d1bf4cb9e659733d9e40e, type: 3}
+  - name: sfx_escape_02
+    clip: {fileID: 8300000, guid: 7c3b105d52352cd43b7933c539edf04f, type: 3}
+  - name: sfx_escape_03
+    clip: {fileID: 8300000, guid: 215c167779cd892419dc588663c3b34b, type: 3}
+  - name: sfx_failed
+    clip: {fileID: 8300000, guid: 35b9847f2d6b6254a98337c7b43b41a2, type: 3}
+  - name: sfx_hint
+    clip: {fileID: 8300000, guid: 91669422ffdf6ef4daab25080e741087, type: 3}
+  - name: sfx_pause
+    clip: {fileID: 8300000, guid: 173032c519e2fcc4098f75f30b52efe2, type: 3}
+  - name: sfx_perfect
+    clip: {fileID: 8300000, guid: c7ef0a6a7d2b43e4bb1859ec1b921607, type: 3}
+  - name: sfx_picture_unlock
+    clip: {fileID: 8300000, guid: bfa393769d518304a8622450492d0ca4, type: 3}
+  - name: sfx_reward
+    clip: {fileID: 8300000, guid: 5949bbe370ccc0046b787be2a9892232, type: 3}
+  - name: sfx_tap
+    clip: {fileID: 8300000, guid: b5b6b924cee8f754da8aa59381bd9329, type: 3}
+  - name: sfx_tap_alt_01
+    clip: {fileID: 8300000, guid: a9a624e1f3ca7cb488a377a4dfb0074c, type: 3}
+  - name: sfx_tap_alt_02
+    clip: {fileID: 8300000, guid: cd85ac04a18b86849a1c3958efda8e1f, type: 3}
+  - name: sfx_theme_unlock
+    clip: {fileID: 8300000, guid: bd640b2ddec9c2e47988a4ac6c1ab6d2, type: 3}
+  - name: sfx_ui_click_01
+    clip: {fileID: 8300000, guid: 09737b67dfcc98948bea5f34f58a48e4, type: 3}
+  - name: sfx_ui_click_02
+    clip: {fileID: 8300000, guid: 2cf5549b014418940a0f1d87e4b377f2, type: 3}
+  - name: music_ambient_loop_01_demo
+    clip: {fileID: 8300000, guid: abe3deca5e3aab94a930d81a2377ebbb, type: 3}
+  - name: music_ambient_loop_02_demo
+    clip: {fileID: 8300000, guid: 001ee7f48f54a0443ac740d234014043, type: 3}
+  - name: music_ambient_loop_03_demo
+    clip: {fileID: 8300000, guid: 66574473af231764891f5370474fee70, type: 3}

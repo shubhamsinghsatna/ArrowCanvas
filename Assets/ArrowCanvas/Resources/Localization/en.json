@@ -1,0 +1,1235 @@
+{
+ "language": "en",
+ "displayName": "English",
+ "fontReady": true,
+ "entries": [
+  {
+   "k": "achievement.arrows_1000.desc",
+   "v": "Remove 1,000 arrows."
+  },
+  {
+   "k": "achievement.arrows_1000.name",
+   "v": "Arrow storm"
+  },
+  {
+   "k": "achievement.combo_10.desc",
+   "v": "Reach a 10x combo."
+  },
+  {
+   "k": "achievement.combo_10.name",
+   "v": "In the flow"
+  },
+  {
+   "k": "achievement.daily_30.desc",
+   "v": "Complete 30 daily challenges."
+  },
+  {
+   "k": "achievement.daily_30.name",
+   "v": "Daily devotee"
+  },
+  {
+   "k": "achievement.daily_7.desc",
+   "v": "Reach a 7-day daily streak."
+  },
+  {
+   "k": "achievement.daily_7.name",
+   "v": "Weekly ritual"
+  },
+  {
+   "k": "achievement.first_escape.desc",
+   "v": "Remove your first arrow."
+  },
+  {
+   "k": "achievement.first_escape.name",
+   "v": "First escape"
+  },
+  {
+   "k": "achievement.first_level.desc",
+   "v": "Complete your first level."
+  },
+  {
+   "k": "achievement.first_level.name",
+   "v": "Off we go"
+  },
+  {
+   "k": "achievement.levels_100.desc",
+   "v": "Complete 100 campaign levels."
+  },
+  {
+   "k": "achievement.levels_100.name",
+   "v": "Navigator"
+  },
+  {
+   "k": "achievement.levels_200.desc",
+   "v": "Complete all 200 campaign levels."
+  },
+  {
+   "k": "achievement.levels_200.name",
+   "v": "Grand Canvas"
+  },
+  {
+   "k": "achievement.levels_25.desc",
+   "v": "Complete 25 campaign levels."
+  },
+  {
+   "k": "achievement.levels_25.name",
+   "v": "Pathfinder"
+  },
+  {
+   "k": "achievement.perfect_10.desc",
+   "v": "Get 10 perfect clears."
+  },
+  {
+   "k": "achievement.perfect_10.name",
+   "v": "Flawless"
+  },
+  {
+   "k": "achievement.pictures_25.desc",
+   "v": "Collect all 25 pictures."
+  },
+  {
+   "k": "achievement.pictures_25.name",
+   "v": "Curator"
+  },
+  {
+   "k": "achievement.pictures_5.desc",
+   "v": "Collect 5 pictures."
+  },
+  {
+   "k": "achievement.pictures_5.name",
+   "v": "Gallery opening"
+  },
+  {
+   "k": "achievement.stars_150.desc",
+   "v": "Earn 150 stars."
+  },
+  {
+   "k": "achievement.stars_150.name",
+   "v": "Star collector"
+  },
+  {
+   "k": "ads.dismissed",
+   "v": "The ad was closed early, so no reward was given."
+  },
+  {
+   "k": "ads.optional_note",
+   "v": "Ads are always optional."
+  },
+  {
+   "k": "ads.unavailable",
+   "v": "No ad available right now. You can keep playing as normal."
+  },
+  {
+   "k": "category.0",
+   "v": "Animals"
+  },
+  {
+   "k": "category.1",
+   "v": "Emojis & Symbols"
+  },
+  {
+   "k": "category.2",
+   "v": "Landmarks"
+  },
+  {
+   "k": "category.3",
+   "v": "Original Characters"
+  },
+  {
+   "k": "category.4",
+   "v": "Special Collections"
+  },
+  {
+   "k": "category.special_sub",
+   "v": "Sunday Picture Challenge editions"
+  },
+  {
+   "k": "category.sub",
+   "v": "Unlocked through the Classic Journey"
+  },
+  {
+   "k": "chapter.intro",
+   "v": "Introduction"
+  },
+  {
+   "k": "chapter.name.0",
+   "v": "Neon Alley"
+  },
+  {
+   "k": "chapter.name.1",
+   "v": "Paper Lanterns"
+  },
+  {
+   "k": "chapter.name.10",
+   "v": "Aurora Ridge"
+  },
+  {
+   "k": "chapter.name.11",
+   "v": "Tea Terraces"
+  },
+  {
+   "k": "chapter.name.12",
+   "v": "Midnight Metro"
+  },
+  {
+   "k": "chapter.name.13",
+   "v": "Origami Peaks"
+  },
+  {
+   "k": "chapter.name.14",
+   "v": "Comet Harbor"
+  },
+  {
+   "k": "chapter.name.15",
+   "v": "Jade Canyon"
+  },
+  {
+   "k": "chapter.name.16",
+   "v": "Festival Lights"
+  },
+  {
+   "k": "chapter.name.17",
+   "v": "Silent Glacier"
+  },
+  {
+   "k": "chapter.name.18",
+   "v": "Royal Courtyard"
+  },
+  {
+   "k": "chapter.name.19",
+   "v": "Thunder Plains"
+  },
+  {
+   "k": "chapter.name.2",
+   "v": "Coral Current"
+  },
+  {
+   "k": "chapter.name.20",
+   "v": "Crystal Caverns"
+  },
+  {
+   "k": "chapter.name.21",
+   "v": "Sky Bridges"
+  },
+  {
+   "k": "chapter.name.22",
+   "v": "Galaxy Gardens"
+  },
+  {
+   "k": "chapter.name.23",
+   "v": "Grand Canvas"
+  },
+  {
+   "k": "chapter.name.3",
+   "v": "Spice Market"
+  },
+  {
+   "k": "chapter.name.4",
+   "v": "Glass Garden"
+  },
+  {
+   "k": "chapter.name.5",
+   "v": "Monsoon Rooftops"
+  },
+  {
+   "k": "chapter.name.6",
+   "v": "Clockwork Lane"
+  },
+  {
+   "k": "chapter.name.7",
+   "v": "Starlit Dunes"
+  },
+  {
+   "k": "chapter.name.8",
+   "v": "Lotus Lake"
+  },
+  {
+   "k": "chapter.name.9",
+   "v": "Circuit City"
+  },
+  {
+   "k": "common.cancel",
+   "v": "Cancel"
+  },
+  {
+   "k": "common.close",
+   "v": "Close"
+  },
+  {
+   "k": "complete.accuracy",
+   "v": "Mistakes: {0}  -  Hints: {1}"
+  },
+  {
+   "k": "complete.accuracy_perfect",
+   "v": "No mistakes, no hints"
+  },
+  {
+   "k": "complete.continue",
+   "v": "Continue"
+  },
+  {
+   "k": "complete.double",
+   "v": "Double coins (watch ad)"
+  },
+  {
+   "k": "complete.home",
+   "v": "Home"
+  },
+  {
+   "k": "complete.new_best",
+   "v": "New best time!"
+  },
+  {
+   "k": "complete.next",
+   "v": "Next level"
+  },
+  {
+   "k": "complete.no_repeat_reward",
+   "v": "Rewards for this puzzle were already collected."
+  },
+  {
+   "k": "complete.perfect",
+   "v": "Perfect clear!"
+  },
+  {
+   "k": "complete.replay",
+   "v": "Replay"
+  },
+  {
+   "k": "complete.time",
+   "v": "Time {0}"
+  },
+  {
+   "k": "complete.title",
+   "v": "Level complete!"
+  },
+  {
+   "k": "daily.ad_bonus",
+   "v": "Daily bonus +{0} coins (watch ad)"
+  },
+  {
+   "k": "daily.best",
+   "v": "Best: {0}"
+  },
+  {
+   "k": "daily.future_locked",
+   "v": "That puzzle is not available yet."
+  },
+  {
+   "k": "daily.legend",
+   "v": "Tick = completed, star = perfect, x = missed. Past days can be practised; only same-day clears extend your streak."
+  },
+  {
+   "k": "daily.play_today",
+   "v": "Play today's puzzle"
+  },
+  {
+   "k": "daily.reminder_denied",
+   "v": "Notifications are disabled for this app in system settings."
+  },
+  {
+   "k": "daily.reminder_off",
+   "v": "Daily reminder: off"
+  },
+  {
+   "k": "daily.reminder_on",
+   "v": "Daily reminder: on"
+  },
+  {
+   "k": "daily.replay_today",
+   "v": "Replay today's puzzle"
+  },
+  {
+   "k": "daily.streak",
+   "v": "{0} day streak"
+  },
+  {
+   "k": "daily.title",
+   "v": "Daily Challenge"
+  },
+  {
+   "k": "daily.today",
+   "v": "Today, {0}"
+  },
+  {
+   "k": "daily.today_sub",
+   "v": "{0} - {1}"
+  },
+  {
+   "k": "day.short.0",
+   "v": "Mon"
+  },
+  {
+   "k": "day.short.1",
+   "v": "Tue"
+  },
+  {
+   "k": "day.short.2",
+   "v": "Wed"
+  },
+  {
+   "k": "day.short.3",
+   "v": "Thu"
+  },
+  {
+   "k": "day.short.4",
+   "v": "Fri"
+  },
+  {
+   "k": "day.short.5",
+   "v": "Sat"
+  },
+  {
+   "k": "day.short.6",
+   "v": "Sun"
+  },
+  {
+   "k": "failed.body",
+   "v": "No worries - your progress and rewards are safe. Try again for free."
+  },
+  {
+   "k": "failed.extra_chance",
+   "v": "+1 chance (watch ad)"
+  },
+  {
+   "k": "failed.retry",
+   "v": "Try again"
+  },
+  {
+   "k": "failed.title",
+   "v": "Out of chances"
+  },
+  {
+   "k": "gallery.level_locked",
+   "v": "Level {0}"
+  },
+  {
+   "k": "gallery.mystery",
+   "v": "Mystery picture"
+  },
+  {
+   "k": "gallery.play_level",
+   "v": "Play level {0}"
+  },
+  {
+   "k": "gallery.replay_level",
+   "v": "Replay level {0}"
+  },
+  {
+   "k": "gallery.sunday_locked",
+   "v": "Sunday special"
+  },
+  {
+   "k": "hint.need_body",
+   "v": "A hint costs {0} coins and you have {1}."
+  },
+  {
+   "k": "hint.need_title",
+   "v": "Need a hint?"
+  },
+  {
+   "k": "hint.none",
+   "v": "No safe move found - nothing was charged."
+  },
+  {
+   "k": "hint.open_shop",
+   "v": "Open the shop"
+  },
+  {
+   "k": "hint.watch_ad",
+   "v": "Watch an ad for a hint"
+  },
+  {
+   "k": "home.continue",
+   "v": "Continue"
+  },
+  {
+   "k": "home.continue_level",
+   "v": "Level {0} - {1}"
+  },
+  {
+   "k": "home.continue_resume",
+   "v": "Resume your unfinished puzzle"
+  },
+  {
+   "k": "home.daily",
+   "v": "Daily Challenge"
+  },
+  {
+   "k": "home.daily_done",
+   "v": "Completed today - come back tomorrow"
+  },
+  {
+   "k": "home.daily_ready",
+   "v": "Today's puzzle is ready"
+  },
+  {
+   "k": "home.howto",
+   "v": "Help"
+  },
+  {
+   "k": "home.journey",
+   "v": "Classic Journey"
+  },
+  {
+   "k": "home.journey_sub",
+   "v": "{0}/{1} levels - {2} stars"
+  },
+  {
+   "k": "home.pictures",
+   "v": "Picture Puzzles"
+  },
+  {
+   "k": "home.pictures_sub",
+   "v": "{0}/{1} pictures collected"
+  },
+  {
+   "k": "home.stats",
+   "v": "Stats"
+  },
+  {
+   "k": "home.themes",
+   "v": "Shop"
+  },
+  {
+   "k": "howto.demo1",
+   "v": "Practice 1 - first steps"
+  },
+  {
+   "k": "howto.demo2",
+   "v": "Practice 2 - curves"
+  },
+  {
+   "k": "howto.demo3",
+   "v": "Practice 3 - winding"
+  },
+  {
+   "k": "howto.demos",
+   "v": "Practice puzzles"
+  },
+  {
+   "k": "howto.start",
+   "v": "Start playing"
+  },
+  {
+   "k": "howto.step1.body",
+   "v": "Tap an arrow to send it off the board in the direction its head points."
+  },
+  {
+   "k": "howto.step1.title",
+   "v": "Tap to escape"
+  },
+  {
+   "k": "howto.step2.body",
+   "v": "An arrow can only leave if nothing sits in the straight line in front of its head. Free the blockers first."
+  },
+  {
+   "k": "howto.step2.title",
+   "v": "Clear the path"
+  },
+  {
+   "k": "howto.step3.body",
+   "v": "Tapping a blocked arrow costs one of your 3 chances. Restarting is always free."
+  },
+  {
+   "k": "howto.step3.title",
+   "v": "Mind your hearts"
+  },
+  {
+   "k": "howto.step4.body",
+   "v": "Hints highlight an arrow that is safe to tap. You start with 3 free hints."
+  },
+  {
+   "k": "howto.step4.title",
+   "v": "Hints"
+  },
+  {
+   "k": "howto.step5.body",
+   "v": "Pinch to zoom, drag to pan, double-tap empty space to reset. Long-press to inspect without risk."
+  },
+  {
+   "k": "howto.step5.title",
+   "v": "Zoom and inspect"
+  },
+  {
+   "k": "howto.step6.body",
+   "v": "Picture puzzles hide artwork. Clear every arrow to add it to your gallery."
+  },
+  {
+   "k": "howto.step6.title",
+   "v": "Reveal pictures"
+  },
+  {
+   "k": "howto.title",
+   "v": "How to play"
+  },
+  {
+   "k": "hud.arrows_left",
+   "v": "arrows left"
+  },
+  {
+   "k": "hud.blocked",
+   "v": "Blocked! {0} chances left"
+  },
+  {
+   "k": "hud.combo",
+   "v": "Combo x{0}!"
+  },
+  {
+   "k": "hud.daily",
+   "v": "Daily {0}"
+  },
+  {
+   "k": "hud.demo",
+   "v": "Practice {0}"
+  },
+  {
+   "k": "hud.level",
+   "v": "Level {0}"
+  },
+  {
+   "k": "hud.picture",
+   "v": "Picture"
+  },
+  {
+   "k": "journey.chapter_sub",
+   "v": "Chapter {0} - levels {1}-{2}"
+  },
+  {
+   "k": "journey.levels_range",
+   "v": "Levels {0}-{1} - learn the rules"
+  },
+  {
+   "k": "journey.stars",
+   "v": "{0}/{1} stars"
+  },
+  {
+   "k": "journey.title",
+   "v": "Classic Journey"
+  },
+  {
+   "k": "levels.legend",
+   "v": "Each chapter: Beginner x2, Intermediate x3, Advanced x2, then an Expert picture finale."
+  },
+  {
+   "k": "levels.subtitle",
+   "v": "{0}/{1} stars in this chapter"
+  },
+  {
+   "k": "notify.body",
+   "v": "A fresh ArrowCanvas challenge is waiting. Keep your streak alive!"
+  },
+  {
+   "k": "notify.title",
+   "v": "Your daily puzzle is ready"
+  },
+  {
+   "k": "pause.home",
+   "v": "Home"
+  },
+  {
+   "k": "pause.restart",
+   "v": "Restart"
+  },
+  {
+   "k": "pause.resume",
+   "v": "Resume"
+  },
+  {
+   "k": "pause.settings",
+   "v": "Settings"
+  },
+  {
+   "k": "pause.title",
+   "v": "Paused"
+  },
+  {
+   "k": "picture.astronaut",
+   "v": "Astronaut"
+  },
+  {
+   "k": "picture.butterfly",
+   "v": "Butterfly"
+  },
+  {
+   "k": "picture.cat",
+   "v": "Cat"
+  },
+  {
+   "k": "picture.colosseum",
+   "v": "Colosseum"
+  },
+  {
+   "k": "picture.crown",
+   "v": "Crown"
+  },
+  {
+   "k": "picture.detective",
+   "v": "Detective"
+  },
+  {
+   "k": "picture.dog",
+   "v": "Dog"
+  },
+  {
+   "k": "picture.dolphin",
+   "v": "Dolphin"
+  },
+  {
+   "k": "picture.eiffel_tower",
+   "v": "Eiffel Tower"
+  },
+  {
+   "k": "picture.elephant",
+   "v": "Elephant"
+  },
+  {
+   "k": "picture.explorer",
+   "v": "Explorer"
+  },
+  {
+   "k": "picture.fox",
+   "v": "Fox"
+  },
+  {
+   "k": "picture.great_pyramid",
+   "v": "Great Pyramid"
+  },
+  {
+   "k": "picture.heart",
+   "v": "Heart"
+  },
+  {
+   "k": "picture.india_gate",
+   "v": "India Gate"
+  },
+  {
+   "k": "picture.owl",
+   "v": "Owl"
+  },
+  {
+   "k": "picture.panda",
+   "v": "Panda"
+  },
+  {
+   "k": "picture.robot",
+   "v": "Robot"
+  },
+  {
+   "k": "picture.rocket",
+   "v": "Rocket"
+  },
+  {
+   "k": "picture.smiley_face",
+   "v": "Smiley Face"
+  },
+  {
+   "k": "picture.star",
+   "v": "Star"
+  },
+  {
+   "k": "picture.statue_of_liberty",
+   "v": "Statue of Liberty"
+  },
+  {
+   "k": "picture.superhero",
+   "v": "Superhero"
+  },
+  {
+   "k": "picture.taj_mahal",
+   "v": "Taj Mahal"
+  },
+  {
+   "k": "picture.wizard",
+   "v": "Wizard"
+  },
+  {
+   "k": "pictures.intro",
+   "v": "Every chapter ends with a picture puzzle. Clear all arrows to reveal the artwork and add it to your collection."
+  },
+  {
+   "k": "pictures.title",
+   "v": "Picture Puzzles"
+  },
+  {
+   "k": "privacy.ad_options",
+   "v": "Privacy & consent options"
+  },
+  {
+   "k": "privacy.ad_options_desc",
+   "v": "Review or change how Google may use your data for ads."
+  },
+  {
+   "k": "privacy.ad_options_not_required",
+   "v": "Consent options are not required in your region."
+  },
+  {
+   "k": "privacy.ads",
+   "v": "Ad preferences"
+  },
+  {
+   "k": "privacy.body",
+   "v": "ArrowCanvas works fully offline. There are no accounts and no game servers: your progress is stored only on this device.\n\nThe free version shows ads from Google AdMob. Google may use device identifiers to show and measure ads, depending on your consent choices. Ads are optional for every reward and are never shown during a puzzle."
+  },
+  {
+   "k": "privacy.data",
+   "v": "Your data"
+  },
+  {
+   "k": "privacy.export",
+   "v": "Export backup"
+  },
+  {
+   "k": "privacy.exported",
+   "v": "Backup copied to clipboard and saved on device."
+  },
+  {
+   "k": "privacy.import",
+   "v": "Import backup from clipboard"
+  },
+  {
+   "k": "privacy.import_body",
+   "v": "Your current progress will be replaced by the backup in your clipboard."
+  },
+  {
+   "k": "privacy.import_confirm",
+   "v": "Replace progress"
+  },
+  {
+   "k": "privacy.import_invalid",
+   "v": "The clipboard does not contain a valid ArrowCanvas backup."
+  },
+  {
+   "k": "privacy.import_newer",
+   "v": "This backup was made by a newer version of the game. Please update first."
+  },
+  {
+   "k": "privacy.import_title",
+   "v": "Replace progress?"
+  },
+  {
+   "k": "privacy.imported",
+   "v": "Backup restored."
+  },
+  {
+   "k": "privacy.policy",
+   "v": "Privacy policy"
+  },
+  {
+   "k": "privacy.reset",
+   "v": "Reset all progress"
+  },
+  {
+   "k": "privacy.reset_body",
+   "v": "All levels, stars, coins, pictures and themes will be erased from this device."
+  },
+  {
+   "k": "privacy.reset_body2",
+   "v": "This cannot be undone. Export a backup first if you might want it back."
+  },
+  {
+   "k": "privacy.reset_confirm",
+   "v": "Yes, reset"
+  },
+  {
+   "k": "privacy.reset_done",
+   "v": "Progress has been reset."
+  },
+  {
+   "k": "privacy.reset_final",
+   "v": "Erase everything"
+  },
+  {
+   "k": "privacy.reset_title",
+   "v": "Reset progress?"
+  },
+  {
+   "k": "privacy.reset_title2",
+   "v": "Are you absolutely sure?"
+  },
+  {
+   "k": "privacy.title",
+   "v": "Privacy, ads & data"
+  },
+  {
+   "k": "privacy.updated",
+   "v": "Preferences updated."
+  },
+  {
+   "k": "restart.body",
+   "v": "The board resets. Restarting is always free and never repeats rewards."
+  },
+  {
+   "k": "restart.confirm",
+   "v": "Restart"
+  },
+  {
+   "k": "restart.title",
+   "v": "Restart puzzle?"
+  },
+  {
+   "k": "reveal.already",
+   "v": "Already in your gallery"
+  },
+  {
+   "k": "reveal.continue",
+   "v": "Continue"
+  },
+  {
+   "k": "reveal.share",
+   "v": "Share"
+  },
+  {
+   "k": "reveal.special_unlocked",
+   "v": "Sunday special edition added to your gallery"
+  },
+  {
+   "k": "reveal.title",
+   "v": "Picture revealed!"
+  },
+  {
+   "k": "reveal.unlocked",
+   "v": "Added to your gallery (+25 coins)"
+  },
+  {
+   "k": "settings.accessibility",
+   "v": "Accessibility"
+  },
+  {
+   "k": "settings.audio",
+   "v": "Sound"
+  },
+  {
+   "k": "settings.combo",
+   "v": "Show combo messages"
+  },
+  {
+   "k": "settings.coming_soon",
+   "v": "coming soon"
+  },
+  {
+   "k": "settings.haptics",
+   "v": "Vibration"
+  },
+  {
+   "k": "settings.high_contrast",
+   "v": "High contrast"
+  },
+  {
+   "k": "settings.high_contrast_desc",
+   "v": "Stronger colours and plain backgrounds."
+  },
+  {
+   "k": "settings.howto",
+   "v": "How to play"
+  },
+  {
+   "k": "settings.language",
+   "v": "Language"
+  },
+  {
+   "k": "settings.language_soon",
+   "v": "This language is not available yet."
+  },
+  {
+   "k": "settings.more",
+   "v": "More"
+  },
+  {
+   "k": "settings.music",
+   "v": "Music volume"
+  },
+  {
+   "k": "settings.mute_music",
+   "v": "Mute music"
+  },
+  {
+   "k": "settings.mute_sfx",
+   "v": "Mute effects"
+  },
+  {
+   "k": "settings.off",
+   "v": "Off"
+  },
+  {
+   "k": "settings.on",
+   "v": "On"
+  },
+  {
+   "k": "settings.privacy",
+   "v": "Privacy, ads & data"
+  },
+  {
+   "k": "settings.reduced_motion",
+   "v": "Reduced motion"
+  },
+  {
+   "k": "settings.reduced_motion_desc",
+   "v": "Shorter, calmer animations without shaking or ripples."
+  },
+  {
+   "k": "settings.sfx",
+   "v": "Effects volume"
+  },
+  {
+   "k": "settings.title",
+   "v": "Settings"
+  },
+  {
+   "k": "settings.ui",
+   "v": "Button sounds"
+  },
+  {
+   "k": "share.gallery",
+   "v": "Look what I collected in ArrowCanvas: Tap Escape - the {0} picture!"
+  },
+  {
+   "k": "share.picture",
+   "v": "I revealed the {0} picture in ArrowCanvas: Tap Escape with {1} stars in {2}!"
+  },
+  {
+   "k": "share.subject",
+   "v": "ArrowCanvas: Tap Escape"
+  },
+  {
+   "k": "shop.boosts",
+   "v": "Boosts"
+  },
+  {
+   "k": "shop.buy",
+   "v": "Buy"
+  },
+  {
+   "k": "shop.confirm_theme",
+   "v": "Unlock {0} for {1} coins?"
+  },
+  {
+   "k": "shop.confirm_title",
+   "v": "Unlock theme?"
+  },
+  {
+   "k": "shop.free_coins",
+   "v": "Free daily coins"
+  },
+  {
+   "k": "shop.hint_pack",
+   "v": "{0} hints"
+  },
+  {
+   "k": "shop.hints_owned",
+   "v": "You own {0} hints"
+  },
+  {
+   "k": "shop.need_coins",
+   "v": "You need {0} more coins."
+  },
+  {
+   "k": "shop.price",
+   "v": "{0} coins"
+  },
+  {
+   "k": "shop.select",
+   "v": "Select"
+  },
+  {
+   "k": "shop.selected",
+   "v": "Selected"
+  },
+  {
+   "k": "shop.themes",
+   "v": "Themes"
+  },
+  {
+   "k": "shop.themes_note",
+   "v": "Themes only change colours, never difficulty."
+  },
+  {
+   "k": "shop.title",
+   "v": "Shop"
+  },
+  {
+   "k": "splash.tagline",
+   "v": "Curve. Think. Escape."
+  },
+  {
+   "k": "stats.achievements",
+   "v": "Achievements"
+  },
+  {
+   "k": "stats.arrows",
+   "v": "Arrows removed"
+  },
+  {
+   "k": "stats.combo",
+   "v": "Best combo"
+  },
+  {
+   "k": "stats.dailies",
+   "v": "Daily challenges"
+  },
+  {
+   "k": "stats.done",
+   "v": "Done"
+  },
+  {
+   "k": "stats.fastest",
+   "v": "Fastest clear"
+  },
+  {
+   "k": "stats.hints",
+   "v": "Hints used"
+  },
+  {
+   "k": "stats.levels",
+   "v": "Levels completed"
+  },
+  {
+   "k": "stats.mistakes",
+   "v": "Mistakes"
+  },
+  {
+   "k": "stats.perfect",
+   "v": "Perfect clears"
+  },
+  {
+   "k": "stats.pictures",
+   "v": "Pictures"
+  },
+  {
+   "k": "stats.playtime",
+   "v": "Play time"
+  },
+  {
+   "k": "stats.stars",
+   "v": "Total stars"
+  },
+  {
+   "k": "stats.streak",
+   "v": "Streak / best"
+  },
+  {
+   "k": "stats.title",
+   "v": "Statistics"
+  },
+  {
+   "k": "theme.calm_light",
+   "v": "Calm Light"
+  },
+  {
+   "k": "theme.forest_mint",
+   "v": "Forest Mint"
+  },
+  {
+   "k": "theme.midnight_neon",
+   "v": "Midnight Neon"
+  },
+  {
+   "k": "theme.ocean_blue",
+   "v": "Ocean Blue"
+  },
+  {
+   "k": "theme.royal_gold",
+   "v": "Royal Gold"
+  },
+  {
+   "k": "theme.sunset_glow",
+   "v": "Sunset Glow"
+  },
+  {
+   "k": "tier.advanced",
+   "v": "Advanced"
+  },
+  {
+   "k": "tier.beginner",
+   "v": "Beginner"
+  },
+  {
+   "k": "tier.expert",
+   "v": "Expert"
+  },
+  {
+   "k": "tier.intermediate",
+   "v": "Intermediate"
+  },
+  {
+   "k": "tier.intro",
+   "v": "Tutorial"
+  },
+  {
+   "k": "tier.specialpicture",
+   "v": "Picture Special"
+  },
+  {
+   "k": "toast.achievement",
+   "v": "Achievement unlocked: {0}"
+  },
+  {
+   "k": "toast.chapter_locked",
+   "v": "Complete the previous chapter first."
+  },
+  {
+   "k": "toast.level_locked",
+   "v": "Finish the previous level to unlock this one."
+  },
+  {
+   "k": "tutorial.level1",
+   "v": "Tap an arrow to slide it off the board. Every arrow here has a clear path - tap them all!"
+  },
+  {
+   "k": "tutorial.level2",
+   "v": "An arrow can only leave if nothing is in front of its head. Free the blocking arrow first."
+  },
+  {
+   "k": "tutorial.level3",
+   "v": "Curved arrows glide along their own body. Only the direction of the head matters."
+  },
+  {
+   "k": "tutorial.level4",
+   "v": "Tapping a blocked arrow costs a heart. You have 3 per puzzle - look before you tap."
+  },
+  {
+   "k": "tutorial.level5",
+   "v": "Plan the order: clearing one arrow often frees several others."
+  },
+  {
+   "k": "tutorial.level6",
+   "v": "Bigger board! Pinch to zoom, drag to pan, double-tap empty space to reset. Long-press to inspect."
+  },
+  {
+   "k": "tutorial.level7",
+   "v": "Stuck? The hint button highlights a safe arrow. You start with 3 free hints."
+  },
+  {
+   "k": "tutorial.level8",
+   "v": "Picture puzzle! These arrows form a hidden picture. Clear them all to reveal it."
+  },
+  {
+   "k": "weekday.0",
+   "v": "Sunday"
+  },
+  {
+   "k": "weekday.1",
+   "v": "Monday"
+  },
+  {
+   "k": "weekday.2",
+   "v": "Tuesday"
+  },
+  {
+   "k": "weekday.3",
+   "v": "Wednesday"
+  },
+  {
+   "k": "weekday.4",
+   "v": "Thursday"
+  },
+  {
+   "k": "weekday.5",
+   "v": "Friday"
+  },
+  {
+   "k": "weekday.6",
+   "v": "Saturday"
+  }
+ ]
+}

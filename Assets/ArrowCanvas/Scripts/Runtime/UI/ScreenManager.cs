@@ -1,0 +1,296 @@
+using System;
+using System.Collections.Generic;
+using ArrowCanvas.Core;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+namespace ArrowCanvas.UI
+{
+    /// <summary>Base class for full screens and overlays. Screens are built from code once, then shown/hidden.</summary>
+    public abstract class UIScreen : MonoBehaviour
+    {
+        public ScreenManager Screens { get; private set; }
+        public GameServices Services => GameServices.Current;
+        public RectTransform Root => (RectTransform)transform;
+        public CanvasGroup Group { get; private set; }
+        public bool IsBuilt { get; private set; }
+
+        /// <summary>Overlays render above screens and do not replace the current screen.</summary>
+        public virtual bool IsOverlay => false;
+        /// <summary>Whether a menu banner ad may be displayed while this screen is visible.</summary>
+        public virtual bool AllowsMenuBanner => false;
+        /// <summary>Draws the themed background image behind this screen.</summary>
+        public virtual string BackgroundName => null;
+        /// <summary>True for the gameplay screen: the canvas background is hidden so the board camera is visible.</summary>
+        public virtual bool ShowsWorld => false;
+
+        internal void Setup(ScreenManager manager)
+        {
+            Screens = manager;
+            Group = gameObject.AddComponent<CanvasGroup>();
+        }
+
+        internal void EnsureBuilt()
+        {
+            if (IsBuilt) return;
+            IsBuilt = true;
+            Build();
+        }
+
+        protected abstract void Build();
+        public virtual void OnShow(object arg) { }
+        public virtual void OnHide() { }
+        /// <summary>Android back. Return true when handled.</summary>
+        public virtual bool OnBack() => false;
+        /// <summary>Called when theme or language changed while built.</summary>
+        public virtual void Refresh() { }
+    }
+
+    /// <summary>
+    /// Owns the canvas, a screen stack with fast fade/slide transitions, and an overlay stack for dialogs.
+    /// </summary>
+    public sealed class ScreenManager : MonoBehaviour
+    {
+        private readonly Dictionary<Type, UIScreen> _screens = new Dictionary<Type, UIScreen>();
+        private readonly List<UIScreen> _stack = new List<UIScreen>();
+        private readonly List<UIScreen> _overlays = new List<UIScreen>();
+        private RectTransform _screenLayer, _overlayLayer, _toastLayer;
+        private Image _background;
+        private TextMeshProUGUI _toastText;
+        private Image _toastPanel;
+        private float _toastTimer;
+
+        public Canvas Canvas { get; private set; }
+        public RectTransform SafeRoot { get; private set; }
+        public UIScreen Current => _stack.Count > 0 ? _stack[_stack.Count - 1] : null;
+        public UIScreen TopOverlay => _overlays.Count > 0 ? _overlays[_overlays.Count - 1] : null;
+        public event Action<UIScreen> ScreenChanged;
+
+        public void Initialize()
+        {
+            var canvasGo = new GameObject("UICanvas", typeof(RectTransform)) { layer = 5 }; // UI layer
+            canvasGo.transform.SetParent(transform, false);
+            Canvas = canvasGo.AddComponent<Canvas>();
+            Canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            Canvas.sortingOrder = 10;
+            var scaler = canvasGo.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1080, 1920);
+            float aspect = Screen.width / (float)Mathf.Max(1, Screen.height);
+            scaler.matchWidthOrHeight = aspect > 0.62f ? 1f : 0f; // tablets match height, phones match width
+            canvasGo.AddComponent<GraphicRaycaster>();
+
+            if (FindAnyObjectByType<EventSystem>() == null)
+            {
+                var es = new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+                es.transform.SetParent(transform, false);
+            }
+
+            var bg = UIFactory.Rect(canvasGo.transform, "ScreenBackground");
+            UIFactory.Stretch(bg);
+            _background = bg.gameObject.AddComponent<Image>();
+            _background.raycastTarget = false;
+            _background.preserveAspect = false;
+
+            SafeRoot = UIFactory.Rect(canvasGo.transform, "SafeArea");
+            SafeRoot.gameObject.AddComponent<SafeAreaFitter>();
+            _screenLayer = UIFactory.Stretch(UIFactory.Rect(SafeRoot, "Screens"));
+            _overlayLayer = UIFactory.Stretch(UIFactory.Rect(canvasGo.transform, "Overlays"));
+            _toastLayer = UIFactory.Stretch(UIFactory.Rect(SafeRoot, "Toasts"));
+            BuildToast();
+        }
+
+        private void BuildToast()
+        {
+            _toastPanel = UIFactory.Panel(_toastLayer, "Toast", ThemeRole.SurfaceRaised, 0.96f);
+            _toastPanel.raycastTarget = false;
+            UIFactory.Anchor(_toastPanel.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 300), new Vector2(900, 120));
+            _toastText = UIFactory.Text(_toastPanel.transform, null, TextSize.Small, ThemeRole.Text);
+            UIFactory.Stretch(_toastText.rectTransform, 30, 30, 10, 10);
+            _toastPanel.gameObject.SetActive(false);
+        }
+
+        public void Toast(string message, float seconds = 2.2f)
+        {
+            _toastText.text = message;
+            _toastPanel.gameObject.SetActive(true);
+            _toastTimer = seconds;
+            _toastPanel.transform.SetAsLastSibling();
+        }
+
+        private CanvasScaler _scaler;
+
+        private void UpdateScalerMatch()
+        {
+            if (_scaler == null) _scaler = Canvas.GetComponent<CanvasScaler>();
+            var px = Canvas.pixelRect;
+            float aspect = px.width / Mathf.Max(1f, px.height);
+            float match = aspect > 0.62f ? 1f : 0f; // tablets match height, phones match width
+            if (!Mathf.Approximately(_scaler.matchWidthOrHeight, match)) _scaler.matchWidthOrHeight = match;
+        }
+
+        private void Update()
+        {
+            UpdateScalerMatch();
+            if (_toastTimer > 0f)
+            {
+                _toastTimer -= Time.unscaledDeltaTime;
+                if (_toastTimer <= 0f) _toastPanel.gameObject.SetActive(false);
+            }
+            if (Input.GetKeyDown(KeyCode.Escape)) Back();
+        }
+
+        public T Get<T>() where T : UIScreen
+        {
+            if (_screens.TryGetValue(typeof(T), out var s)) return (T)s;
+            var rt = UIFactory.Rect(_screenLayer, typeof(T).Name);
+            var screen = rt.gameObject.AddComponent<T>();
+            screen.Setup(this);
+            if (screen.IsOverlay)
+            {
+                rt.SetParent(_overlayLayer, false);
+            }
+            UIFactory.Stretch(rt);
+            rt.gameObject.SetActive(false);
+            _screens[typeof(T)] = screen;
+            return screen;
+        }
+
+        /// <summary>Shows a full screen. If replace is true, the stack is cleared (e.g. going Home).</summary>
+        public T Show<T>(object arg = null, bool replace = false) where T : UIScreen
+        {
+            var screen = Get<T>();
+            if (screen.IsOverlay) return ShowOverlay<T>(arg);
+            CloseAllOverlays();
+            var previous = Current;
+            if (replace)
+            {
+                foreach (var s in _stack) if (s != screen) HideScreen(s);
+                _stack.Clear();
+            }
+            else if (previous != null && previous != screen) HideScreen(previous);
+            _stack.Remove(screen);
+            _stack.Add(screen);
+            ShowScreen(screen, arg, true);
+            return screen;
+        }
+
+        public bool Back()
+        {
+            if (TopOverlay != null)
+            {
+                if (!TopOverlay.OnBack()) CloseOverlay(TopOverlay);
+                return true;
+            }
+            var current = Current;
+            if (current == null) return false;
+            if (current.OnBack()) return true;
+            if (_stack.Count <= 1) return false;
+            Pop();
+            return true;
+        }
+
+        public void Pop()
+        {
+            if (_stack.Count <= 1) return;
+            var top = _stack[_stack.Count - 1];
+            _stack.RemoveAt(_stack.Count - 1);
+            HideScreen(top);
+            ShowScreen(Current, null, false);
+        }
+
+        public T ShowOverlay<T>(object arg = null) where T : UIScreen
+        {
+            var overlay = Get<T>();
+            _overlays.Remove(overlay);
+            _overlays.Add(overlay);
+            overlay.transform.SetAsLastSibling();
+            ShowScreen(overlay, arg, true);
+            return overlay;
+        }
+
+        public void CloseOverlay(UIScreen overlay)
+        {
+            if (overlay == null || !_overlays.Remove(overlay)) return;
+            HideScreen(overlay);
+            ScreenChanged?.Invoke(Current);
+        }
+
+        public void CloseAllOverlays()
+        {
+            for (int i = _overlays.Count - 1; i >= 0; i--) HideScreen(_overlays[i]);
+            _overlays.Clear();
+        }
+
+        public bool IsOverlayOpen<T>() where T : UIScreen =>
+            _screens.TryGetValue(typeof(T), out var s) && _overlays.Contains(s);
+
+        private void ShowScreen(UIScreen screen, object arg, bool animate)
+        {
+            if (screen == null) return;
+            screen.EnsureBuilt();
+            screen.gameObject.SetActive(true);
+            screen.Group.interactable = true;
+            screen.Group.blocksRaycasts = true;
+            if (!screen.IsOverlay) UpdateBackground(screen);
+            screen.OnShow(arg);
+            if (animate)
+            {
+                var rt = screen.Root;
+                UITween.Run(screen.gameObject, 0.18f, t =>
+                {
+                    float e = UITween.EaseOutCubic(t);
+                    screen.Group.alpha = e;
+                    if (!screen.IsOverlay) rt.anchoredPosition = new Vector2(0f, (1f - e) * -40f);
+                    else rt.localScale = Vector3.one * Mathf.Lerp(0.96f, 1f, e);
+                }, () =>
+                {
+                    rt.anchoredPosition = Vector2.zero;
+                    rt.localScale = Vector3.one;
+                    screen.Group.alpha = 1f;
+                });
+            }
+            else screen.Group.alpha = 1f;
+            ScreenChanged?.Invoke(Current);
+        }
+
+        private void HideScreen(UIScreen screen)
+        {
+            if (screen == null || !screen.gameObject.activeSelf) return;
+            screen.OnHide();
+            screen.gameObject.SetActive(false);
+        }
+
+        private void UpdateBackground(UIScreen screen)
+        {
+            var palette = UIContext.Palette;
+            if (screen.ShowsWorld)
+            {
+                _background.enabled = false; // the board camera renders behind the overlay canvas
+                return;
+            }
+            _background.enabled = true;
+            Sprite sprite = null;
+            string name = screen.BackgroundName;
+            if (!HighContrast && !string.IsNullOrEmpty(name) && UIContext.Config != null && palette != null)
+                sprite = UIContext.Config.GetSprite((palette.IsLight ? "bg_light_" : "bg_dark_") + name);
+            _background.sprite = sprite;
+            if (sprite == null) _background.color = palette?.Background ?? Color.black;
+            else if (palette.IsLight || palette.Id == "midnight_neon") _background.color = Color.white;
+            else _background.color = Color.Lerp(Color.white, palette.Background, 0.55f); // tint art towards the theme
+        }
+
+        public bool HighContrast { get; set; }
+
+        /// <summary>Re-applies theme/language to everything built so far.</summary>
+        public void RefreshAll()
+        {
+            Themed.RefreshAll();
+            LocalizedText.RefreshAll();
+            foreach (var s in _screens.Values) if (s.IsBuilt) s.Refresh();
+            if (Current != null) UpdateBackground(Current);
+        }
+    }
+}

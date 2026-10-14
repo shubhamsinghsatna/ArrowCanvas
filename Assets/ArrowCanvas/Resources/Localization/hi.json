@@ -1,0 +1,39 @@
+{
+ "language": "hi",
+ "displayName": "Hindi",
+ "fontReady": false,
+ "entries": [
+  {
+   "k": "common.cancel",
+   "v": "रद्द करें"
+  },
+  {
+   "k": "home.continue",
+   "v": "जारी रखें"
+  },
+  {
+   "k": "home.daily",
+   "v": "दैनिक चुनौती"
+  },
+  {
+   "k": "home.journey",
+   "v": "क्लासिक यात्रा"
+  },
+  {
+   "k": "home.pictures",
+   "v": "चित्र पहेलियाँ"
+  },
+  {
+   "k": "pause.resume",
+   "v": "फिर से शुरू करें"
+  },
+  {
+   "k": "pause.title",
+   "v": "रुका हुआ"
+  },
+  {
+   "k": "settings.title",
+   "v": "सेटिंग्स"
+  }
+ ]
+}

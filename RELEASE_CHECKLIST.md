@@ -1,0 +1,33 @@
+# Release Checklist (Google Play – India & United States)
+
+## Identity & build
+- [x] Package name `in.tfptechnologies.arrowcanvas`, company `TFP Technologies` (set in `ProjectSetup`).
+- [ ] Bump `bundleVersion` / `bundleVersionCode` per release.
+- [ ] Create an upload keystore (Unity: *Player Settings > Publishing Settings > Keystore Manager*, or `keytool`) and keep it out of source control.
+- [ ] Build signed AAB: set env vars `ARROWCANVAS_KEYSTORE`, `ARROWCANVAS_KEYSTORE_PASS`, `ARROWCANVAS_KEY_ALIAS`, `ARROWCANVAS_KEY_PASS`, then `ArrowCanvas > Build > Android App Bundle` (or the CLI in README). Enroll in Play App Signing.
+- [ ] Target API level = highest installed (Auto; SDK 36 present). Min SDK 24. IL2CPP, ARMv7 + ARM64.
+
+## Ads & privacy
+- [ ] Install Google Mobile Ads plugin, enter App ID + ad unit ids, `useTestAds=false` only for the release build (Docs/ADMOB_SETUP.md).
+- [ ] Configure UMP messages in AdMob; verify consent flow in EEA test mode.
+- [ ] Play Console: "Contains ads", Data safety form, privacy policy URL, target audience & content rating (IARC), ads policy (no misleading buttons — all reward buttons say "watch ad").
+- [ ] If any audience under 13 is selected, enable child-directed treatment and review Families policy.
+
+## Content & assets
+- [x] 200 campaign levels bundled and validated (`Docs/CONTENT_VALIDATION.md`).
+- [ ] Replace placeholder SFX/music, add licensed rounded font (ASSET_MANIFEST.md).
+- [ ] Real device screenshots (phone 16:9/20:9, 7" and 10" tablet), feature graphic, short/long description in EN (and HI when localized).
+
+## QA (on physical devices — not yet performed)
+- [ ] Budget device (2–3 GB RAM, e.g. Helio G-series / Snapdragon 4xx) + mid-range + tablet.
+- [ ] 60 FPS on dense levels (190–200), rapid escapes, 30-minute session (memory stable).
+- [ ] Notch/punch-hole safe areas, gesture navigation, split-screen resize.
+- [ ] Airplane-mode launch and full play; ads unavailable never blocks.
+- [ ] Background/foreground mid-escape; kill app mid-level → Continue resumes exact board.
+- [ ] Rewarded: grant once, early close = no reward; interstitial pacing; banner only on menus.
+- [ ] Daily: change date/timezone, DST day, midnight rollover while playing; streak + once-only rewards.
+- [ ] Notifications permission (Android 13+) for daily reminder.
+- [ ] Haptics on/off, reduced motion, high contrast, all six themes.
+- [ ] Export → reset → import backup round trip.
+- [ ] Android back button on every screen and dialog.
+- [ ] Pre-launch report in Play Console reviewed.

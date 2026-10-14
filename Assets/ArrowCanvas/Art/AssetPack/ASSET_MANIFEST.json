@@ -1,0 +1,1827 @@
+{
+  "game": "ArrowCanvas: Tap Escape",
+  "version": "1.0",
+  "palette": {
+    "midnight_neon": {
+      "background": "#0B1020",
+      "primary": "#26D9E7",
+      "secondary": "#7968FF",
+      "reward": "#FFC857",
+      "text": "#F7F9FF"
+    },
+    "calm_light": {
+      "background": "#F7F9FF",
+      "primary": "#3478F6",
+      "secondary": "#6C5CE7",
+      "reward": "#E3A600",
+      "text": "#172033"
+    },
+    "ocean_blue": {
+      "background": "#063B59",
+      "primary": "#4EE5D7",
+      "secondary": "#60A5FA",
+      "reward": "#FFC857",
+      "text": "#F7F9FF"
+    },
+    "sunset_glow": {
+      "background": "#301E42",
+      "primary": "#FFAD65",
+      "secondary": "#FB7185",
+      "reward": "#FFC857",
+      "text": "#F7F9FF"
+    },
+    "royal_gold": {
+      "background": "#1F2030",
+      "primary": "#F8CC68",
+      "secondary": "#B2A2E8",
+      "reward": "#FFC857",
+      "text": "#F7F9FF"
+    },
+    "forest_mint": {
+      "background": "#102C29",
+      "primary": "#75E2A1",
+      "secondary": "#5A8DCE",
+      "reward": "#FFC857",
+      "text": "#F7F9FF"
+    }
+  },
+  "asset_count": 445,
+  "assets": [
+    {
+      "path": "README_IMPORT_GUIDE.md",
+      "bytes": 2686
+    },
+    {
+      "path": "Reference/reference_generated_art_direction_01.png",
+      "bytes": 1910930
+    },
+    {
+      "path": "Reference/reference_generated_art_direction_02.png",
+      "bytes": 1800647
+    },
+    {
+      "path": "Themes/forest_mint_swatch.svg",
+      "bytes": 335
+    },
+    {
+      "path": "Themes/ocean_blue_swatch.png",
+      "bytes": 1031
+    },
+    {
+      "path": "Themes/royal_gold.json",
+      "bytes": 123
+    },
+    {
+      "path": "Themes/sunset_glow.json",
+      "bytes": 123
+    },
+    {
+      "path": "Themes/forest_mint.json",
+      "bytes": 123
+    },
+    {
+      "path": "Themes/royal_gold_swatch.png",
+      "bytes": 1031
+    },
+    {
+      "path": "Themes/royal_gold_swatch.svg",
+      "bytes": 335
+    },
+    {
+      "path": "Themes/midnight_neon_swatch.svg",
+      "bytes": 335
+    },
+    {
+      "path": "Themes/sunset_glow_swatch.svg",
+      "bytes": 335
+    },
+    {
+      "path": "Themes/ocean_blue_swatch.svg",
+      "bytes": 335
+    },
+    {
+      "path": "Themes/calm_light_swatch.png",
+      "bytes": 1029
+    },
+    {
+      "path": "Themes/forest_mint_swatch.png",
+      "bytes": 1031
+    },
+    {
+      "path": "Themes/midnight_neon.json",
+      "bytes": 123
+    },
+    {
+      "path": "Themes/calm_light.json",
+      "bytes": 123
+    },
+    {
+      "path": "Themes/ocean_blue.json",
+      "bytes": 123
+    },
+    {
+      "path": "Themes/calm_light_swatch.svg",
+      "bytes": 335
+    },
+    {
+      "path": "Themes/midnight_neon_swatch.png",
+      "bytes": 1030
+    },
+    {
+      "path": "Themes/sunset_glow_swatch.png",
+      "bytes": 1031
+    },
+    {
+      "path": "Previews/asset_pack_preview.jpg",
+      "bytes": 123455
+    },
+    {
+      "path": "Branding/arrowcanvas_logo_horizontal.png",
+      "bytes": 14392
+    },
+    {
+      "path": "Branding/arrowcanvas_logo_stacked.svg",
+      "bytes": 1115
+    },
+    {
+      "path": "Branding/arrowcanvas_symbol.svg",
+      "bytes": 820
+    },
+    {
+      "path": "Branding/arrowcanvas_symbol.png",
+      "bytes": 18553
+    },
+    {
+      "path": "Branding/arrowcanvas_logo_horizontal.svg",
+      "bytes": 1022
+    },
+    {
+      "path": "Branding/arrowcanvas_logo_stacked.png",
+      "bytes": 25665
+    },
+    {
+      "path": "Publishing/feature_graphic_1024x500.svg",
+      "bytes": 1545
+    },
+    {
+      "path": "Publishing/promo_concept_03_1080x1920.png",
+      "bytes": 84705
+    },
+    {
+      "path": "Publishing/google_play_icon_512x512.svg",
+      "bytes": 1024
+    },
+    {
+      "path": "Publishing/promo_concept_02_1080x1920.png",
+      "bytes": 73229
+    },
+    {
+      "path": "Publishing/promo_concept_01_1080x1920.png",
+      "bytes": 75811
+    },
+    {
+      "path": "Publishing/promo_concept_05_1080x1920.png",
+      "bytes": 72264
+    },
+    {
+      "path": "Publishing/feature_graphic_1024x500.png",
+      "bytes": 60405
+    },
+    {
+      "path": "Publishing/promo_concept_06_1080x1920.png",
+      "bytes": 70822
+    },
+    {
+      "path": "Publishing/promo_concept_04_1080x1920.png",
+      "bytes": 141798
+    },
+    {
+      "path": "Publishing/google_play_icon_512x512.png",
+      "bytes": 31126
+    },
+    {
+      "path": "Publishing/icon_source_1024x1024.svg",
+      "bytes": 1056
+    },
+    {
+      "path": "Publishing/icon_source_1024x1024.png",
+      "bytes": 88087
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_single_bend_pink.png",
+      "bytes": 3051
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_s_curve_pink.png",
+      "bytes": 3393
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_s_curve_cyan.png",
+      "bytes": 3418
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_s_curve_green.svg",
+      "bytes": 299
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_s_curve_gold.png",
+      "bytes": 3364
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_straight_violet.svg",
+      "bytes": 279
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_u_curve_violet.svg",
+      "bytes": 297
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_single_bend_cyan.png",
+      "bytes": 3072
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_u_curve_pink.png",
+      "bytes": 3506
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_single_bend_gold.svg",
+      "bytes": 288
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_spiral_green.svg",
+      "bytes": 326
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_spiral_cyan.png",
+      "bytes": 4004
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_double_bend_gold.svg",
+      "bytes": 308
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_double_bend_cyan.svg",
+      "bytes": 308
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_double_bend_violet.svg",
+      "bytes": 308
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_s_curve_pink.svg",
+      "bytes": 299
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_straight_pink.svg",
+      "bytes": 279
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_double_bend_pink.svg",
+      "bytes": 308
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_s_curve_violet.png",
+      "bytes": 3344
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_spiral_gold.svg",
+      "bytes": 326
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_double_bend_green.svg",
+      "bytes": 308
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_u_curve_gold.svg",
+      "bytes": 297
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_straight_green.png",
+      "bytes": 2331
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_spiral_gold.png",
+      "bytes": 3917
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_spiral_cyan.svg",
+      "bytes": 326
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_u_curve_gold.png",
+      "bytes": 3432
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_s_curve_green.png",
+      "bytes": 3455
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_straight_violet.png",
+      "bytes": 2217
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_single_bend_green.png",
+      "bytes": 3097
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_s_curve_gold.svg",
+      "bytes": 299
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_double_bend_cyan.png",
+      "bytes": 3447
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_double_bend_gold.png",
+      "bytes": 3381
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_straight_pink.png",
+      "bytes": 2269
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_u_curve_green.png",
+      "bytes": 3524
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_straight_green.svg",
+      "bytes": 279
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_single_bend_green.svg",
+      "bytes": 288
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_single_bend_cyan.svg",
+      "bytes": 288
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_spiral_pink.png",
+      "bytes": 3956
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_u_curve_cyan.png",
+      "bytes": 3515
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_s_curve_cyan.svg",
+      "bytes": 299
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_u_curve_pink.svg",
+      "bytes": 297
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_s_curve_violet.svg",
+      "bytes": 299
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_u_curve_violet.png",
+      "bytes": 3443
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_double_bend_green.png",
+      "bytes": 3467
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_single_bend_violet.png",
+      "bytes": 3004
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_spiral_pink.svg",
+      "bytes": 326
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_u_curve_green.svg",
+      "bytes": 297
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_single_bend_gold.png",
+      "bytes": 3022
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_spiral_violet.png",
+      "bytes": 3892
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_spiral_green.png",
+      "bytes": 4015
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_double_bend_pink.png",
+      "bytes": 3414
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_single_bend_violet.svg",
+      "bytes": 288
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_straight_gold.svg",
+      "bytes": 279
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_double_bend_violet.png",
+      "bytes": 3356
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_straight_cyan.svg",
+      "bytes": 279
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_single_bend_pink.svg",
+      "bytes": 288
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_spiral_violet.svg",
+      "bytes": 326
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_u_curve_cyan.svg",
+      "bytes": 297
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_straight_cyan.png",
+      "bytes": 2301
+    },
+    {
+      "path": "Gameplay/Arrows/arrow_straight_gold.png",
+      "bytes": 2259
+    },
+    {
+      "path": "Gameplay/Effects/fx_picture_reveal.svg",
+      "bytes": 1354
+    },
+    {
+      "path": "Gameplay/Effects/fx_blocked_flash.png",
+      "bytes": 23394
+    },
+    {
+      "path": "Gameplay/Effects/fx_coin_sparkle.png",
+      "bytes": 21488
+    },
+    {
+      "path": "Gameplay/Effects/fx_daily_streak_glow.png",
+      "bytes": 21485
+    },
+    {
+      "path": "Gameplay/Effects/fx_completion_burst.png",
+      "bytes": 22175
+    },
+    {
+      "path": "Gameplay/Effects/fx_hint_ring.png",
+      "bytes": 23467
+    },
+    {
+      "path": "Gameplay/Effects/fx_picture_reveal.png",
+      "bytes": 21474
+    },
+    {
+      "path": "Gameplay/Effects/fx_coin_sparkle.svg",
+      "bytes": 1353
+    },
+    {
+      "path": "Gameplay/Effects/fx_hint_ring.svg",
+      "bytes": 1355
+    },
+    {
+      "path": "Gameplay/Effects/fx_precision_target.png",
+      "bytes": 23701
+    },
+    {
+      "path": "Gameplay/Effects/fx_daily_streak_glow.svg",
+      "bytes": 1353
+    },
+    {
+      "path": "Gameplay/Effects/fx_precision_target.svg",
+      "bytes": 1354
+    },
+    {
+      "path": "Gameplay/Effects/fx_valid_glow.png",
+      "bytes": 23307
+    },
+    {
+      "path": "Gameplay/Effects/fx_completion_burst.svg",
+      "bytes": 1359
+    },
+    {
+      "path": "Gameplay/Effects/fx_blocked_flash.svg",
+      "bytes": 1354
+    },
+    {
+      "path": "Gameplay/Effects/fx_valid_glow.svg",
+      "bytes": 1356
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_16_statue_of_liberty_reveal.png",
+      "bytes": 26302
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_20_astronaut_reveal.png",
+      "bytes": 25459
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_22_wizard_reveal.png",
+      "bytes": 25811
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_25_superhero_reveal.svg",
+      "bytes": 725
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_25_superhero_reveal.png",
+      "bytes": 22707
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_05_butterfly_reveal.png",
+      "bytes": 35561
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_12_rocket_reveal.svg",
+      "bytes": 745
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_15_eiffel_tower_reveal.png",
+      "bytes": 21359
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_10_smiley_face_reveal.png",
+      "bytes": 33357
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_08_panda_reveal.svg",
+      "bytes": 804
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_11_star_reveal.svg",
+      "bytes": 737
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_15_eiffel_tower_reveal.svg",
+      "bytes": 744
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_13_crown_reveal.png",
+      "bytes": 24384
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_13_crown_reveal.svg",
+      "bytes": 712
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_24_explorer_reveal.png",
+      "bytes": 24065
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_05_butterfly_reveal.svg",
+      "bytes": 789
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_06_dolphin_reveal.svg",
+      "bytes": 761
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_19_colosseum_reveal.svg",
+      "bytes": 700
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_21_robot_reveal.png",
+      "bytes": 17432
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_21_robot_reveal.svg",
+      "bytes": 965
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_07_owl_reveal.svg",
+      "bytes": 776
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_03_elephant_reveal.png",
+      "bytes": 28656
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_01_cat_reveal.svg",
+      "bytes": 918
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_02_dog_reveal.svg",
+      "bytes": 888
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_12_rocket_reveal.png",
+      "bytes": 27589
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_09_heart_reveal.png",
+      "bytes": 28375
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_17_great_pyramid_reveal.png",
+      "bytes": 23369
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_16_statue_of_liberty_reveal.svg",
+      "bytes": 840
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_22_wizard_reveal.svg",
+      "bytes": 707
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_20_astronaut_reveal.svg",
+      "bytes": 729
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_18_india_gate_reveal.svg",
+      "bytes": 723
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_07_owl_reveal.png",
+      "bytes": 27008
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_02_dog_reveal.png",
+      "bytes": 31046
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_24_explorer_reveal.svg",
+      "bytes": 772
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_01_cat_reveal.png",
+      "bytes": 27664
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_03_elephant_reveal.svg",
+      "bytes": 793
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_11_star_reveal.png",
+      "bytes": 31351
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_14_taj_mahal_reveal.svg",
+      "bytes": 835
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_23_detective_reveal.png",
+      "bytes": 20987
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_17_great_pyramid_reveal.svg",
+      "bytes": 681
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_19_colosseum_reveal.png",
+      "bytes": 18713
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_04_fox_reveal.png",
+      "bytes": 27774
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_18_india_gate_reveal.png",
+      "bytes": 13363
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_10_smiley_face_reveal.svg",
+      "bytes": 832
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_04_fox_reveal.svg",
+      "bytes": 738
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_06_dolphin_reveal.png",
+      "bytes": 28896
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_14_taj_mahal_reveal.png",
+      "bytes": 15649
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_23_detective_reveal.svg",
+      "bytes": 786
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_08_panda_reveal.png",
+      "bytes": 28868
+    },
+    {
+      "path": "PicturePuzzles/Reveals/pic_09_heart_reveal.svg",
+      "bytes": 727
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_11_star_mask.svg",
+      "bytes": 206
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_05_butterfly_mask.png",
+      "bytes": 14319
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_01_cat_mask.svg",
+      "bytes": 236
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_02_dog_mask.png",
+      "bytes": 11062
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_24_explorer_mask.svg",
+      "bytes": 241
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_06_dolphin_mask.svg",
+      "bytes": 230
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_14_taj_mahal_mask.svg",
+      "bytes": 304
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_16_statue_of_liberty_mask.svg",
+      "bytes": 309
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_18_india_gate_mask.svg",
+      "bytes": 192
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_15_eiffel_tower_mask.svg",
+      "bytes": 213
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_20_astronaut_mask.png",
+      "bytes": 9608
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_19_colosseum_mask.svg",
+      "bytes": 169
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_10_smiley_face_mask.png",
+      "bytes": 10649
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_13_crown_mask.svg",
+      "bytes": 181
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_12_rocket_mask.png",
+      "bytes": 10151
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_09_heart_mask.svg",
+      "bytes": 196
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_11_star_mask.png",
+      "bytes": 12403
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_01_cat_mask.png",
+      "bytes": 9260
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_21_robot_mask.png",
+      "bytes": 4473
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_23_detective_mask.svg",
+      "bytes": 255
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_24_explorer_mask.png",
+      "bytes": 7149
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_25_superhero_mask.svg",
+      "bytes": 194
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_04_fox_mask.png",
+      "bytes": 10174
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_06_dolphin_mask.png",
+      "bytes": 10543
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_16_statue_of_liberty_mask.png",
+      "bytes": 11341
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_18_india_gate_mask.png",
+      "bytes": 2716
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_04_fox_mask.svg",
+      "bytes": 207
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_19_colosseum_mask.png",
+      "bytes": 5325
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_07_owl_mask.png",
+      "bytes": 10356
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_22_wizard_mask.png",
+      "bytes": 10138
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_03_elephant_mask.png",
+      "bytes": 10372
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_08_panda_mask.png",
+      "bytes": 11077
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_09_heart_mask.png",
+      "bytes": 10718
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_12_rocket_mask.svg",
+      "bytes": 214
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_21_robot_mask.svg",
+      "bytes": 324
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_08_panda_mask.svg",
+      "bytes": 273
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_03_elephant_mask.svg",
+      "bytes": 262
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_10_smiley_face_mask.svg",
+      "bytes": 150
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_17_great_pyramid_mask.png",
+      "bytes": 9252
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_07_owl_mask.svg",
+      "bytes": 245
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_05_butterfly_mask.svg",
+      "bytes": 258
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_23_detective_mask.png",
+      "bytes": 7020
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_15_eiffel_tower_mask.png",
+      "bytes": 7967
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_02_dog_mask.svg",
+      "bytes": 245
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_22_wizard_mask.svg",
+      "bytes": 176
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_13_crown_mask.png",
+      "bytes": 9886
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_25_superhero_mask.png",
+      "bytes": 8422
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_20_astronaut_mask.svg",
+      "bytes": 198
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_14_taj_mahal_mask.png",
+      "bytes": 4259
+    },
+    {
+      "path": "PicturePuzzles/Silhouettes/pic_17_great_pyramid_mask.svg",
+      "bytes": 150
+    },
+    {
+      "path": "Backgrounds/Light/daily_challenge_1080x1920.png",
+      "bytes": 167559
+    },
+    {
+      "path": "Backgrounds/Light/statistics_1080x1920.png",
+      "bytes": 167052
+    },
+    {
+      "path": "Backgrounds/Light/shop_1080x1920.png",
+      "bytes": 165360
+    },
+    {
+      "path": "Backgrounds/Light/chapter_map_1080x1920.png",
+      "bytes": 167701
+    },
+    {
+      "path": "Backgrounds/Light/gameplay_1080x1920.png",
+      "bytes": 168387
+    },
+    {
+      "path": "Backgrounds/Light/splash_1080x1920.png",
+      "bytes": 167769
+    },
+    {
+      "path": "Backgrounds/Light/home_1080x1920.png",
+      "bytes": 167351
+    },
+    {
+      "path": "Backgrounds/Light/picture_gallery_1080x1920.png",
+      "bytes": 168160
+    },
+    {
+      "path": "Backgrounds/Dark/daily_challenge_1080x1920.png",
+      "bytes": 89865
+    },
+    {
+      "path": "Backgrounds/Dark/statistics_1080x1920.png",
+      "bytes": 89973
+    },
+    {
+      "path": "Backgrounds/Dark/shop_1080x1920.png",
+      "bytes": 89842
+    },
+    {
+      "path": "Backgrounds/Dark/chapter_map_1080x1920.png",
+      "bytes": 89537
+    },
+    {
+      "path": "Backgrounds/Dark/gameplay_1080x1920.png",
+      "bytes": 90705
+    },
+    {
+      "path": "Backgrounds/Dark/splash_1080x1920.png",
+      "bytes": 89837
+    },
+    {
+      "path": "Backgrounds/Dark/home_1080x1920.png",
+      "bytes": 89881
+    },
+    {
+      "path": "Backgrounds/Dark/picture_gallery_1080x1920.png",
+      "bytes": 89415
+    },
+    {
+      "path": "Audio/SFX/sfx_ui_click_02.wav",
+      "bytes": 3130
+    },
+    {
+      "path": "Audio/SFX/sfx_reward.wav",
+      "bytes": 18566
+    },
+    {
+      "path": "Audio/SFX/sfx_tap.wav",
+      "bytes": 4012
+    },
+    {
+      "path": "Audio/SFX/sfx_hint.wav",
+      "bytes": 15478
+    },
+    {
+      "path": "Audio/SFX/sfx_complete.wav",
+      "bytes": 28708
+    },
+    {
+      "path": "Audio/SFX/sfx_escape_01.wav",
+      "bytes": 13274
+    },
+    {
+      "path": "Audio/SFX/sfx_blocked_01.wav",
+      "bytes": 7982
+    },
+    {
+      "path": "Audio/SFX/sfx_escape_03.wav",
+      "bytes": 9746
+    },
+    {
+      "path": "Audio/SFX/sfx_failed.wav",
+      "bytes": 22094
+    },
+    {
+      "path": "Audio/SFX/sfx_chapter_complete.wav",
+      "bytes": 31796
+    },
+    {
+      "path": "Audio/SFX/sfx_perfect.wav",
+      "bytes": 28708
+    },
+    {
+      "path": "Audio/SFX/sfx_pause.wav",
+      "bytes": 5336
+    },
+    {
+      "path": "Audio/SFX/sfx_tap_alt_02.wav",
+      "bytes": 3572
+    },
+    {
+      "path": "Audio/SFX/sfx_picture_unlock.wav",
+      "bytes": 28708
+    },
+    {
+      "path": "Audio/SFX/sfx_daily_streak.wav",
+      "bytes": 26504
+    },
+    {
+      "path": "Audio/SFX/sfx_theme_unlock.wav",
+      "bytes": 22094
+    },
+    {
+      "path": "Audio/SFX/sfx_tap_alt_01.wav",
+      "bytes": 4012
+    },
+    {
+      "path": "Audio/SFX/sfx_ui_click_01.wav",
+      "bytes": 3130
+    },
+    {
+      "path": "Audio/SFX/sfx_coin.wav",
+      "bytes": 7100
+    },
+    {
+      "path": "Audio/SFX/sfx_escape_02.wav",
+      "bytes": 11950
+    },
+    {
+      "path": "Audio/SFX/sfx_blocked_02.wav",
+      "bytes": 10628
+    },
+    {
+      "path": "Audio/Music/music_ambient_loop_01_demo.wav",
+      "bytes": 529244
+    },
+    {
+      "path": "Audio/Music/music_ambient_loop_02_demo.wav",
+      "bytes": 529244
+    },
+    {
+      "path": "Audio/Music/music_ambient_loop_03_demo.wav",
+      "bytes": 529244
+    },
+    {
+      "path": "UI/Badges/badge_intermediate.png",
+      "bytes": 19677
+    },
+    {
+      "path": "UI/Badges/badge_expert.svg",
+      "bytes": 379
+    },
+    {
+      "path": "UI/Badges/badge_chapter.svg",
+      "bytes": 380
+    },
+    {
+      "path": "UI/Badges/badge_chapter.png",
+      "bytes": 18004
+    },
+    {
+      "path": "UI/Badges/badge_perfect.svg",
+      "bytes": 380
+    },
+    {
+      "path": "UI/Badges/badge_daily.svg",
+      "bytes": 378
+    },
+    {
+      "path": "UI/Badges/badge_beginner.png",
+      "bytes": 19909
+    },
+    {
+      "path": "UI/Badges/badge_perfect.png",
+      "bytes": 17608
+    },
+    {
+      "path": "UI/Badges/badge_beginner.svg",
+      "bytes": 381
+    },
+    {
+      "path": "UI/Badges/badge_advanced.svg",
+      "bytes": 381
+    },
+    {
+      "path": "UI/Badges/badge_daily.png",
+      "bytes": 18785
+    },
+    {
+      "path": "UI/Badges/badge_picture.svg",
+      "bytes": 380
+    },
+    {
+      "path": "UI/Badges/badge_intermediate.svg",
+      "bytes": 385
+    },
+    {
+      "path": "UI/Badges/badge_expert.png",
+      "bytes": 18123
+    },
+    {
+      "path": "UI/Badges/badge_picture.png",
+      "bytes": 18673
+    },
+    {
+      "path": "UI/Badges/badge_advanced.png",
+      "bytes": 19823
+    },
+    {
+      "path": "UI/Icons/ic_achievements_light.svg",
+      "bytes": 315
+    },
+    {
+      "path": "UI/Icons/ic_share_neon.png",
+      "bytes": 1239
+    },
+    {
+      "path": "UI/Icons/ic_gallery_neon.png",
+      "bytes": 417
+    },
+    {
+      "path": "UI/Icons/ic_achievements_neon.png",
+      "bytes": 1141
+    },
+    {
+      "path": "UI/Icons/ic_settings_light.svg",
+      "bytes": 230
+    },
+    {
+      "path": "UI/Icons/ic_next_light.png",
+      "bytes": 1181
+    },
+    {
+      "path": "UI/Icons/ic_zoom_neon.png",
+      "bytes": 1094
+    },
+    {
+      "path": "UI/Icons/ic_fire_light.svg",
+      "bytes": 258
+    },
+    {
+      "path": "UI/Icons/ic_arrow_count_neon.png",
+      "bytes": 545
+    },
+    {
+      "path": "UI/Icons/ic_zoom_reset_light.png",
+      "bytes": 1199
+    },
+    {
+      "path": "UI/Icons/ic_statistics_neon.svg",
+      "bytes": 302
+    },
+    {
+      "path": "UI/Icons/ic_music_light.svg",
+      "bytes": 227
+    },
+    {
+      "path": "UI/Icons/ic_info_neon.png",
+      "bytes": 1305
+    },
+    {
+      "path": "UI/Icons/ic_hint_neon.svg",
+      "bytes": 268
+    },
+    {
+      "path": "UI/Icons/ic_sound_neon.svg",
+      "bytes": 270
+    },
+    {
+      "path": "UI/Icons/ic_restart_neon.png",
+      "bytes": 1435
+    },
+    {
+      "path": "UI/Icons/ic_calendar_neon.png",
+      "bytes": 486
+    },
+    {
+      "path": "UI/Icons/ic_info_light.png",
+      "bytes": 1337
+    },
+    {
+      "path": "UI/Icons/ic_restart_neon.svg",
+      "bytes": 246
+    },
+    {
+      "path": "UI/Icons/ic_heart_neon.png",
+      "bytes": 1468
+    },
+    {
+      "path": "UI/Icons/ic_close_neon.png",
+      "bytes": 886
+    },
+    {
+      "path": "UI/Icons/ic_back_light.png",
+      "bytes": 885
+    },
+    {
+      "path": "UI/Icons/ic_share_light.svg",
+      "bytes": 320
+    },
+    {
+      "path": "UI/Icons/ic_check_neon.png",
+      "bytes": 1211
+    },
+    {
+      "path": "UI/Icons/ic_close_light.png",
+      "bytes": 852
+    },
+    {
+      "path": "UI/Icons/ic_pause_neon.png",
+      "bytes": 349
+    },
+    {
+      "path": "UI/Icons/ic_home_light.png",
+      "bytes": 451
+    },
+    {
+      "path": "UI/Icons/ic_star_neon.svg",
+      "bytes": 222
+    },
+    {
+      "path": "UI/Icons/ic_gift_light.svg",
+      "bytes": 282
+    },
+    {
+      "path": "UI/Icons/ic_heart_neon.svg",
+      "bytes": 225
+    },
+    {
+      "path": "UI/Icons/ic_lock_neon.svg",
+      "bytes": 296
+    },
+    {
+      "path": "UI/Icons/ic_settings_light.png",
+      "bytes": 1504
+    },
+    {
+      "path": "UI/Icons/ic_music_light.png",
+      "bytes": 895
+    },
+    {
+      "path": "UI/Icons/ic_zoom_light.png",
+      "bytes": 1100
+    },
+    {
+      "path": "UI/Icons/ic_unlock_neon.png",
+      "bytes": 950
+    },
+    {
+      "path": "UI/Icons/ic_home_neon.svg",
+      "bytes": 204
+    },
+    {
+      "path": "UI/Icons/ic_privacy_neon.png",
+      "bytes": 1604
+    },
+    {
+      "path": "UI/Icons/ic_play_light.svg",
+      "bytes": 184
+    },
+    {
+      "path": "UI/Icons/ic_volume_off_light.svg",
+      "bytes": 277
+    },
+    {
+      "path": "UI/Icons/ic_restart_light.svg",
+      "bytes": 246
+    },
+    {
+      "path": "UI/Icons/ic_achievements_neon.svg",
+      "bytes": 315
+    },
+    {
+      "path": "UI/Icons/ic_star_light.png",
+      "bytes": 1021
+    },
+    {
+      "path": "UI/Icons/ic_gallery_neon.svg",
+      "bytes": 275
+    },
+    {
+      "path": "UI/Icons/ic_gift_neon.png",
+      "bytes": 346
+    },
+    {
+      "path": "UI/Icons/ic_back_light.svg",
+      "bytes": 291
+    },
+    {
+      "path": "UI/Icons/ic_volume_off_neon.png",
+      "bytes": 1196
+    },
+    {
+      "path": "UI/Icons/ic_close_light.svg",
+      "bytes": 262
+    },
+    {
+      "path": "UI/Icons/ic_star_neon.png",
+      "bytes": 1040
+    },
+    {
+      "path": "UI/Icons/ic_arrow_count_neon.svg",
+      "bytes": 264
+    },
+    {
+      "path": "UI/Icons/ic_volume_off_light.png",
+      "bytes": 1206
+    },
+    {
+      "path": "UI/Icons/ic_share_neon.svg",
+      "bytes": 320
+    },
+    {
+      "path": "UI/Icons/ic_zoom_light.svg",
+      "bytes": 264
+    },
+    {
+      "path": "UI/Icons/ic_home_neon.png",
+      "bytes": 439
+    },
+    {
+      "path": "UI/Icons/ic_next_neon.svg",
+      "bytes": 279
+    },
+    {
+      "path": "UI/Icons/ic_gift_neon.svg",
+      "bytes": 282
+    },
+    {
+      "path": "UI/Icons/ic_gallery_light.svg",
+      "bytes": 275
+    },
+    {
+      "path": "UI/Icons/ic_calendar_light.svg",
+      "bytes": 290
+    },
+    {
+      "path": "UI/Icons/ic_check_light.png",
+      "bytes": 1212
+    },
+    {
+      "path": "UI/Icons/ic_music_neon.svg",
+      "bytes": 227
+    },
+    {
+      "path": "UI/Icons/ic_fire_light.png",
+      "bytes": 1527
+    },
+    {
+      "path": "UI/Icons/ic_star_light.svg",
+      "bytes": 222
+    },
+    {
+      "path": "UI/Icons/ic_heart_light.svg",
+      "bytes": 225
+    },
+    {
+      "path": "UI/Icons/ic_zoom_neon.svg",
+      "bytes": 264
+    },
+    {
+      "path": "UI/Icons/ic_coin_neon.svg",
+      "bytes": 261
+    },
+    {
+      "path": "UI/Icons/ic_sound_neon.png",
+      "bytes": 1013
+    },
+    {
+      "path": "UI/Icons/ic_lock_light.png",
+      "bytes": 965
+    },
+    {
+      "path": "UI/Icons/ic_shop_neon.png",
+      "bytes": 954
+    },
+    {
+      "path": "UI/Icons/ic_hint_light.svg",
+      "bytes": 268
+    },
+    {
+      "path": "UI/Icons/ic_back_neon.svg",
+      "bytes": 291
+    },
+    {
+      "path": "UI/Icons/ic_statistics_light.svg",
+      "bytes": 302
+    },
+    {
+      "path": "UI/Icons/ic_statistics_neon.png",
+      "bytes": 334
+    },
+    {
+      "path": "UI/Icons/ic_info_neon.svg",
+      "bytes": 284
+    },
+    {
+      "path": "UI/Icons/ic_back_neon.png",
+      "bytes": 899
+    },
+    {
+      "path": "UI/Icons/ic_coin_light.svg",
+      "bytes": 261
+    },
+    {
+      "path": "UI/Icons/ic_hint_neon.png",
+      "bytes": 1011
+    },
+    {
+      "path": "UI/Icons/ic_fire_neon.svg",
+      "bytes": 258
+    },
+    {
+      "path": "UI/Icons/ic_unlock_light.png",
+      "bytes": 972
+    },
+    {
+      "path": "UI/Icons/ic_gift_light.png",
+      "bytes": 353
+    },
+    {
+      "path": "UI/Icons/ic_lock_neon.png",
+      "bytes": 942
+    },
+    {
+      "path": "UI/Icons/ic_play_neon.png",
+      "bytes": 838
+    },
+    {
+      "path": "UI/Icons/ic_coin_neon.png",
+      "bytes": 2422
+    },
+    {
+      "path": "UI/Icons/ic_hint_light.png",
+      "bytes": 1011
+    },
+    {
+      "path": "UI/Icons/ic_check_light.svg",
+      "bytes": 255
+    },
+    {
+      "path": "UI/Icons/ic_arrow_count_light.svg",
+      "bytes": 264
+    },
+    {
+      "path": "UI/Icons/ic_play_light.png",
+      "bytes": 889
+    },
+    {
+      "path": "UI/Icons/ic_privacy_light.png",
+      "bytes": 1622
+    },
+    {
+      "path": "UI/Icons/ic_statistics_light.png",
+      "bytes": 344
+    },
+    {
+      "path": "UI/Icons/ic_sound_light.svg",
+      "bytes": 270
+    },
+    {
+      "path": "UI/Icons/ic_pause_light.png",
+      "bytes": 345
+    },
+    {
+      "path": "UI/Icons/ic_check_neon.svg",
+      "bytes": 255
+    },
+    {
+      "path": "UI/Icons/ic_volume_off_neon.svg",
+      "bytes": 277
+    },
+    {
+      "path": "UI/Icons/ic_close_neon.svg",
+      "bytes": 262
+    },
+    {
+      "path": "UI/Icons/ic_info_light.svg",
+      "bytes": 284
+    },
+    {
+      "path": "UI/Icons/ic_next_light.svg",
+      "bytes": 279
+    },
+    {
+      "path": "UI/Icons/ic_fire_neon.png",
+      "bytes": 1502
+    },
+    {
+      "path": "UI/Icons/ic_lock_light.svg",
+      "bytes": 296
+    },
+    {
+      "path": "UI/Icons/ic_unlock_light.svg",
+      "bytes": 293
+    },
+    {
+      "path": "UI/Icons/ic_home_light.svg",
+      "bytes": 204
+    },
+    {
+      "path": "UI/Icons/ic_shop_light.png",
+      "bytes": 987
+    },
+    {
+      "path": "UI/Icons/ic_settings_neon.svg",
+      "bytes": 230
+    },
+    {
+      "path": "UI/Icons/ic_pause_neon.svg",
+      "bytes": 253
+    },
+    {
+      "path": "UI/Icons/ic_play_neon.svg",
+      "bytes": 184
+    },
+    {
+      "path": "UI/Icons/ic_privacy_light.svg",
+      "bytes": 284
+    },
+    {
+      "path": "UI/Icons/ic_zoom_reset_neon.png",
+      "bytes": 1198
+    },
+    {
+      "path": "UI/Icons/ic_gallery_light.png",
+      "bytes": 458
+    },
+    {
+      "path": "UI/Icons/ic_heart_light.png",
+      "bytes": 1484
+    },
+    {
+      "path": "UI/Icons/ic_privacy_neon.svg",
+      "bytes": 284
+    },
+    {
+      "path": "UI/Icons/ic_sound_light.png",
+      "bytes": 1042
+    },
+    {
+      "path": "UI/Icons/ic_settings_neon.png",
+      "bytes": 1458
+    },
+    {
+      "path": "UI/Icons/ic_next_neon.png",
+      "bytes": 1233
+    },
+    {
+      "path": "UI/Icons/ic_unlock_neon.svg",
+      "bytes": 293
+    },
+    {
+      "path": "UI/Icons/ic_share_light.png",
+      "bytes": 1230
+    },
+    {
+      "path": "UI/Icons/ic_calendar_light.png",
+      "bytes": 499
+    },
+    {
+      "path": "UI/Icons/ic_zoom_reset_light.svg",
+      "bytes": 260
+    },
+    {
+      "path": "UI/Icons/ic_achievements_light.png",
+      "bytes": 1150
+    },
+    {
+      "path": "UI/Icons/ic_music_neon.png",
+      "bytes": 899
+    },
+    {
+      "path": "UI/Icons/ic_calendar_neon.svg",
+      "bytes": 290
+    },
+    {
+      "path": "UI/Icons/ic_coin_light.png",
+      "bytes": 2372
+    },
+    {
+      "path": "UI/Icons/ic_arrow_count_light.png",
+      "bytes": 545
+    },
+    {
+      "path": "UI/Icons/ic_zoom_reset_neon.svg",
+      "bytes": 260
+    },
+    {
+      "path": "UI/Icons/ic_pause_light.svg",
+      "bytes": 253
+    },
+    {
+      "path": "UI/Icons/ic_shop_light.svg",
+      "bytes": 267
+    },
+    {
+      "path": "UI/Icons/ic_shop_neon.svg",
+      "bytes": 267
+    },
+    {
+      "path": "UI/Icons/ic_restart_light.png",
+      "bytes": 1459
+    },
+    {
+      "path": "UI/Buttons/btn_disabled_disabled.png",
+      "bytes": 3040
+    },
+    {
+      "path": "UI/Buttons/btn_secondary_disabled.png",
+      "bytes": 3040
+    },
+    {
+      "path": "UI/Buttons/btn_primary_disabled.svg",
+      "bytes": 243
+    },
+    {
+      "path": "UI/Buttons/btn_success_pressed.png",
+      "bytes": 2760
+    },
+    {
+      "path": "UI/Buttons/btn_danger_disabled.png",
+      "bytes": 3040
+    },
+    {
+      "path": "UI/Buttons/btn_secondary_pressed.png",
+      "bytes": 2592
+    },
+    {
+      "path": "UI/Buttons/btn_primary_normal.svg",
+      "bytes": 243
+    },
+    {
+      "path": "UI/Buttons/btn_reward_normal.png",
+      "bytes": 2735
+    },
+    {
+      "path": "UI/Buttons/btn_secondary_normal.png",
+      "bytes": 2781
+    },
+    {
+      "path": "UI/Buttons/btn_primary_normal.png",
+      "bytes": 2861
+    },
+    {
+      "path": "UI/Buttons/btn_reward_disabled.png",
+      "bytes": 3040
+    },
+    {
+      "path": "UI/Buttons/btn_disabled_disabled.svg",
+      "bytes": 243
+    },
+    {
+      "path": "UI/Buttons/btn_disabled_normal.svg",
+      "bytes": 243
+    },
+    {
+      "path": "UI/Buttons/btn_primary_pressed.png",
+      "bytes": 2692
+    },
+    {
+      "path": "UI/Buttons/btn_success_normal.svg",
+      "bytes": 243
+    },
+    {
+      "path": "UI/Buttons/btn_disabled_pressed.svg",
+      "bytes": 243
+    },
+    {
+      "path": "UI/Buttons/btn_disabled_pressed.png",
+      "bytes": 2811
+    },
+    {
+      "path": "UI/Buttons/btn_secondary_normal.svg",
+      "bytes": 243
+    },
+    {
+      "path": "UI/Buttons/btn_reward_normal.svg",
+      "bytes": 243
+    },
+    {
+      "path": "UI/Buttons/btn_success_pressed.svg",
+      "bytes": 243
+    },
+    {
+      "path": "UI/Buttons/btn_secondary_pressed.svg",
+      "bytes": 243
+    },
+    {
+      "path": "UI/Buttons/btn_danger_pressed.svg",
+      "bytes": 243
+    },
+    {
+      "path": "UI/Buttons/btn_secondary_disabled.svg",
+      "bytes": 243
+    },
+    {
+      "path": "UI/Buttons/btn_primary_pressed.svg",
+      "bytes": 243
+    },
+    {
+      "path": "UI/Buttons/btn_danger_pressed.png",
+      "bytes": 2623
+    },
+    {
+      "path": "UI/Buttons/btn_danger_normal.svg",
+      "bytes": 243
+    },
+    {
+      "path": "UI/Buttons/btn_reward_pressed.svg",
+      "bytes": 243
+    },
+    {
+      "path": "UI/Buttons/btn_success_normal.png",
+      "bytes": 2977
+    },
+    {
+      "path": "UI/Buttons/btn_danger_disabled.svg",
+      "bytes": 243
+    },
+    {
+      "path": "UI/Buttons/btn_reward_pressed.png",
+      "bytes": 2584
+    },
+    {
+      "path": "UI/Buttons/btn_primary_disabled.png",
+      "bytes": 3040
+    },
+    {
+      "path": "UI/Buttons/btn_danger_normal.png",
+      "bytes": 2857
+    },
+    {
+      "path": "UI/Buttons/btn_success_disabled.svg",
+      "bytes": 243
+    },
+    {
+      "path": "UI/Buttons/btn_success_disabled.png",
+      "bytes": 3040
+    },
+    {
+      "path": "UI/Buttons/btn_disabled_normal.png",
+      "bytes": 3029
+    },
+    {
+      "path": "UI/Buttons/btn_reward_disabled.svg",
+      "bytes": 243
+    },
+    {
+      "path": "UI/Dialogs/dialog_reward.png",
+      "bytes": 7026
+    },
+    {
+      "path": "UI/Dialogs/dialog_warning.png",
+      "bytes": 7194
+    },
+    {
+      "path": "UI/Dialogs/dialog_reward.svg",
+      "bytes": 276
+    },
+    {
+      "path": "UI/Dialogs/dialog_default.png",
+      "bytes": 7140
+    },
+    {
+      "path": "UI/Dialogs/dialog_default.svg",
+      "bytes": 276
+    },
+    {
+      "path": "UI/Dialogs/dialog_warning.svg",
+      "bytes": 276
+    },
+    {
+      "path": "UI/Frames/gallery_frame_featured.svg",
+      "bytes": 197
+    },
+    {
+      "path": "UI/Frames/gallery_frame_unlocked.svg",
+      "bytes": 197
+    },
+    {
+      "path": "UI/Frames/gallery_frame_featured.png",
+      "bytes": 7110
+    },
+    {
+      "path": "UI/Frames/gallery_frame_unlocked.png",
+      "bytes": 7236
+    },
+    {
+      "path": "UI/Frames/gallery_frame_locked.svg",
+      "bytes": 197
+    },
+    {
+      "path": "UI/Frames/gallery_frame_locked.png",
+      "bytes": 7388
+    }
+  ]
+}
