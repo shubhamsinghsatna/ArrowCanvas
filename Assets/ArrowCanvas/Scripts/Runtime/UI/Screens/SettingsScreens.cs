@@ -191,7 +191,7 @@ namespace ArrowCanvas.UI.Screens
     /// <summary>Privacy, ad preferences (UMP privacy options) and local data management (backup / reset).</summary>
     public sealed class PrivacyScreen : UIScreen
     {
-        public const string PrivacyPolicyUrl = "https://example.com/arrowcanvas/privacy"; // TODO publisher: replace before release
+        public const string PrivacyPolicyUrl = "https://shubhamsinghsatna.github.io/ArrowCanvas/privacy-policy.html";
         private RectTransform _list;
 
         protected override void Build()

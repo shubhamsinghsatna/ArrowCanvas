@@ -14,7 +14,16 @@ namespace ArrowCanvas.EditorTools
     public static class BuildScript
     {
         [MenuItem("ArrowCanvas/Build/Android App Bundle (Release AAB)", priority = 40)]
-        public static void BuildAabMenu() => Build(true, false, "Builds/Android/ArrowCanvas.aab");
+        public static void BuildAabMenu()
+        {
+            bool signed = PlayerSettings.Android.useCustomKeystore && File.Exists(PlayerSettings.Android.keystoreName);
+            if (!signed && !EditorUtility.DisplayDialog("Upload key not configured",
+                    "No release keystore is set in Player Settings > Publishing Settings. The AAB will be signed with the DEBUG key and Google Play will reject it.\n\nBuild anyway?",
+                    "Build (debug-signed)", "Cancel"))
+                return;
+            if (Build(true, false, "Builds/Android/ArrowCanvas.aab"))
+                EditorUtility.RevealInFinder("Builds/Android/ArrowCanvas.aab");
+        }
 
         [MenuItem("ArrowCanvas/Build/Android APK (Development)", priority = 41)]
         public static void BuildApkMenu() => Build(false, true, "Builds/Android/ArrowCanvas-dev.apk");
@@ -28,6 +37,11 @@ namespace ArrowCanvas.EditorTools
             string output = aab ? "Builds/Android/ArrowCanvas.aab" : "Builds/Android/ArrowCanvas.apk";
             int outIndex = Array.IndexOf(args, "-out");
             if (outIndex >= 0 && outIndex + 1 < args.Length) output = args[outIndex + 1];
+            int vcIndex = Array.IndexOf(args, "-versionCode");
+            if (vcIndex >= 0 && vcIndex + 1 < args.Length && int.TryParse(args[vcIndex + 1], out int code))
+                PlayerSettings.Android.bundleVersionCode = code;
+            int vnIndex = Array.IndexOf(args, "-versionName");
+            if (vnIndex >= 0 && vnIndex + 1 < args.Length) PlayerSettings.bundleVersion = args[vnIndex + 1];
             var ok = Build(aab, dev, output);
             EditorApplication.Exit(ok ? 0 : 1);
         }
@@ -49,6 +63,7 @@ namespace ArrowCanvas.EditorTools
             };
             var report = BuildPipeline.BuildPlayer(options);
             var summary = report.summary;
+            Debug.Log($"[Build] Version {PlayerSettings.bundleVersion} ({PlayerSettings.Android.bundleVersionCode}), package {PlayerSettings.GetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android)}, signed with {(PlayerSettings.Android.useCustomKeystore ? "upload key" : "DEBUG key")}.");
             Debug.Log($"[Build] {summary.result}: {summary.outputPath} ({summary.totalSize / (1024f * 1024f):0.0} MB) in {summary.totalTime}, {summary.totalErrors} errors, {summary.totalWarnings} warnings.");
             return summary.result == BuildResult.Succeeded;
         }
@@ -56,8 +71,17 @@ namespace ArrowCanvas.EditorTools
         private static void ConfigureSigning()
         {
             string keystore = Environment.GetEnvironmentVariable("ARROWCANVAS_KEYSTORE");
-            if (string.IsNullOrEmpty(keystore) || !File.Exists(keystore))
+            if (!string.IsNullOrEmpty(keystore) && !File.Exists(keystore))
+                throw new FileNotFoundException("Release keystore not found", keystore); // never silently fall back to debug
+            if (string.IsNullOrEmpty(keystore))
             {
+                // Respect a keystore set up in Player Settings > Publishing Settings (passwords entered in the editor).
+                if (PlayerSettings.Android.useCustomKeystore && File.Exists(PlayerSettings.Android.keystoreName) &&
+                    !string.IsNullOrEmpty(PlayerSettings.Android.keystorePass) && !string.IsNullOrEmpty(PlayerSettings.Android.keyaliasPass))
+                {
+                    Debug.Log($"[Build] Signing with the keystore from Publishing Settings: {PlayerSettings.Android.keystoreName}");
+                    return;
+                }
                 PlayerSettings.Android.useCustomKeystore = false;
                 Debug.LogWarning("[Build] No release keystore configured; using the debug key (not valid for Google Play uploads).");
                 return;

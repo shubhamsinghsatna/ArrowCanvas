@@ -39,4 +39,4 @@ re-implemented in `ThemeCatalog`).
 2. Final mastered SFX set (21 cues) and 2–3 licensed music loops.
 3. Stronger silhouettes for `statue_of_liberty` and `eiffel_tower` (or hand-tune levels 72/128 in the Level Editor).
 4. Real device screenshots for Google Play (the `Docs/Screenshots` renders are in-engine QA captures at 1080×2340).
-5. Privacy policy page URL (`PrivacyScreen.PrivacyPolicyUrl`).
+5. ~~Privacy policy URL~~ done: https://shubhamsinghsatna.github.io/ArrowCanvas/privacy-policy.html
