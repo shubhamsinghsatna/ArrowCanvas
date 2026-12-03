@@ -5,7 +5,7 @@
 - [ ] Bump `bundleVersion` / `bundleVersionCode` per release.
 - [ ] Create an upload keystore (Unity: *Player Settings > Publishing Settings > Keystore Manager*, or `keytool`) and keep it out of source control.
 - [ ] Build signed AAB: set env vars `ARROWCANVAS_KEYSTORE`, `ARROWCANVAS_KEYSTORE_PASS`, `ARROWCANVAS_KEY_ALIAS`, `ARROWCANVAS_KEY_PASS`, then `ArrowCanvas > Build > Android App Bundle` (or the CLI in README). Enroll in Play App Signing.
-- [ ] Target API level = highest installed (Auto; SDK 36 present). Min SDK 24. IL2CPP, ARMv7 + ARM64.
+- [ ] Target API level = highest installed (Auto; SDK 36 present). Min SDK 26 (Unity 6.6 minimum). IL2CPP, ARMv7 + ARM64.
 
 ## Ads & privacy
 - [ ] Install Google Mobile Ads plugin, enter App ID + ad unit ids, `useTestAds=false` only for the release build (Docs/ADMOB_SETUP.md).

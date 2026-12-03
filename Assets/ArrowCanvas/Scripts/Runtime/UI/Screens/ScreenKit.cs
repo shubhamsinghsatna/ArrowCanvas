@@ -133,6 +133,19 @@ namespace ArrowCanvas.UI.Screens
             return t;
         }
 
+        /// <summary>
+        /// Wrapping text whose height follows its content (no fixed LayoutElement height), for sentences that may
+        /// take two or three lines depending on language and screen width. Use inside vertical layout groups.
+        /// </summary>
+        public static TextMeshProUGUI Paragraph(Transform parent, string key, float size, ThemeRole role = ThemeRole.MutedText,
+            TextAlignmentOptions align = TextAlignmentOptions.Center)
+        {
+            var t = UIFactory.Text(parent, key, size, role, align);
+            t.textWrappingMode = TextWrappingModes.Normal;
+            t.overflowMode = TextOverflowModes.Overflow;
+            return t;
+        }
+
         /// <summary>Dimmed full-screen backdrop + centred dialog card for overlays. Returns the card content.</summary>
         public static RectTransform Dialog(UIScreen overlay, float width = 940f, bool closeOnBackdrop = false)
         {

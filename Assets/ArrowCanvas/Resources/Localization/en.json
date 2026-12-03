@@ -120,6 +120,10 @@
    "v": "No ad available right now. You can keep playing as normal."
   },
   {
+   "k": "app.wordmark",
+   "v": "ARROWCANVAS"
+  },
+  {
    "k": "category.0",
    "v": "Animals"
   },
@@ -572,6 +576,10 @@
    "v": "Blocked! {0} chances left"
   },
   {
+   "k": "hud.blocked_last",
+   "v": "Blocked! Last chance - look carefully"
+  },
+  {
    "k": "hud.combo",
    "v": "Combo x{0}!"
   },
@@ -628,6 +636,10 @@
    "v": "Home"
   },
   {
+   "k": "pause.music",
+   "v": "Music"
+  },
+  {
    "k": "pause.restart",
    "v": "Restart"
   },
@@ -640,8 +652,20 @@
    "v": "Settings"
   },
   {
+   "k": "pause.sounds",
+   "v": "Sounds"
+  },
+  {
    "k": "pause.title",
    "v": "Paused"
+  },
+  {
+   "k": "pause.toggle",
+   "v": "{0}: {1}"
+  },
+  {
+   "k": "pause.vibration",
+   "v": "Vibration"
   },
   {
    "k": "picture.astronaut",

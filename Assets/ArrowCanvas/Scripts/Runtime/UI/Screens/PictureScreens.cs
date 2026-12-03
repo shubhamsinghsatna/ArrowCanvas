@@ -27,8 +27,7 @@ namespace ArrowCanvas.UI.Screens
         {
             if (_list == null) return;
             UIFactory.Clear(_list);
-            var intro = ScreenKit.Label(_list, "pictures.intro", TextSize.Small, ThemeRole.MutedText, TextAlignmentOptions.Center, false, 110);
-            intro.textWrappingMode = TextWrappingModes.Normal;
+            ScreenKit.Paragraph(_list, "pictures.intro", TextSize.Small);
             var pics = Services.Pictures;
             string[] icons = { "gallery", "heart", "home", "achievements", "star" };
             ThemeRole[] roles = { ThemeRole.Positive, ThemeRole.Error, ThemeRole.Primary, ThemeRole.Secondary, ThemeRole.Reward };

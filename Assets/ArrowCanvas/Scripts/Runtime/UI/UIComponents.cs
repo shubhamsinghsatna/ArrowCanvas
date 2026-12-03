@@ -112,10 +112,16 @@ namespace ArrowCanvas.UI
 
         private void Update()
         {
+            // Write only on change: touching a RectTransform or CanvasGroup every frame forces the canvas to
+            // re-batch, and every visible button runs this.
             float current = transform.localScale.x / Mathf.Max(0.0001f, _baseScale.x);
-            float next = Mathf.MoveTowards(current, _target, Time.unscaledDeltaTime * 2.5f);
-            transform.localScale = _baseScale * next;
-            if (_button != null) _group.alpha = _button.interactable ? 1f : 0.42f;
+            if (!Mathf.Approximately(current, _target))
+                transform.localScale = _baseScale * Mathf.MoveTowards(current, _target, Time.unscaledDeltaTime * 2.5f);
+            if (_button != null)
+            {
+                float alpha = _button.interactable ? 1f : 0.42f;
+                if (!Mathf.Approximately(_group.alpha, alpha)) _group.alpha = alpha;
+            }
         }
     }
 

@@ -90,17 +90,17 @@ namespace ArrowCanvas.UI.Screens
                 GameManager.Instance.Resume();
                 GameManager.Instance.Gameplay.Restart();
             }, "restart", 120);
+            // Quick toggles are full-width rows with a name and state ("Music: On"), not bare "On" chips.
             var toggles = UIFactory.Rect(c, "Toggles");
-            UIFactory.Horizontal(toggles, 16, null, TextAnchor.MiddleCenter, true);
-            UIFactory.Size(toggles, -1, 120);
-            Toggle(toggles, "music", () => !Services.Save.Data.settings.musicMuted, () => { var st = Services.Save.Data.settings; st.musicMuted = !st.musicMuted; });
-            Toggle(toggles, "sound", () => !Services.Save.Data.settings.sfxMuted, () => { var st = Services.Save.Data.settings; st.sfxMuted = !st.sfxMuted; });
-            Toggle(toggles, "check", () => Services.Save.Data.settings.hapticsEnabled, () => { var st = Services.Save.Data.settings; st.hapticsEnabled = !st.hapticsEnabled; });
+            UIFactory.Vertical(toggles, 12);
+            Toggle(toggles, "music", "pause.music", () => !Services.Save.Data.settings.musicMuted, () => { var st = Services.Save.Data.settings; st.musicMuted = !st.musicMuted; });
+            Toggle(toggles, "sound", "pause.sounds", () => !Services.Save.Data.settings.sfxMuted, () => { var st = Services.Save.Data.settings; st.sfxMuted = !st.sfxMuted; });
+            Toggle(toggles, "vibration", "pause.vibration", () => Services.Save.Data.settings.hapticsEnabled, () => { var st = Services.Save.Data.settings; st.hapticsEnabled = !st.hapticsEnabled; });
             UIFactory.Button(c, "pause.settings", ButtonStyle.Surface, () => Screens.Show<SettingsScreen>(), "settings", 110);
             UIFactory.Button(c, "pause.home", ButtonStyle.Ghost, () => GameManager.Instance.GoHome(), "home", 110);
         }
 
-        private void Toggle(Transform parent, string icon, Func<bool> isOn, Action toggle)
+        private void Toggle(Transform parent, string icon, string nameKey, Func<bool> isOn, Action toggle)
         {
             UIFactory.Button(parent, null, ButtonStyle.Surface, () =>
             {
@@ -108,7 +108,7 @@ namespace ArrowCanvas.UI.Screens
                 Services.Audio.ApplySettings();
                 Services.Save.Save();
                 LocalizedText.RefreshAll();
-            }, icon, 110, TextSize.Caption, () => UIContext.T(isOn() ? "settings.on" : "settings.off"));
+            }, icon, 100, TextSize.Small, () => UIContext.F("pause.toggle", UIContext.T(nameKey), UIContext.T(isOn() ? "settings.on" : "settings.off")));
         }
 
         public override void OnShow(object arg) => LocalizedText.RefreshAll();
@@ -223,7 +223,7 @@ namespace ArrowCanvas.UI.Screens
             var c = ScreenKit.Dialog(this, 920);
             var icon = UIFactory.Icon(c, "heart", ThemeRole.Error, 130);
             ScreenKit.Label(c, "failed.title", TextSize.Title, ThemeRole.Text, TextAlignmentOptions.Center, true, 90);
-            var body = ScreenKit.Label(c, "failed.body", TextSize.Small, ThemeRole.MutedText, TextAlignmentOptions.Center, false, 110);
+            ScreenKit.Paragraph(c, "failed.body", TextSize.Small);
             UIFactory.Button(c, "failed.retry", ButtonStyle.Primary, () =>
             {
                 Screens.CloseOverlay(this);
@@ -271,11 +271,14 @@ namespace ArrowCanvas.UI.Screens
             UIFactory.Stretch(col, 60, 60, 160, 120);
             UIFactory.Vertical(col, 26, null, TextAnchor.MiddleCenter);
             ScreenKit.Label(col, "reveal.title", TextSize.Heading, ThemeRole.Reward, TextAlignmentOptions.Center, true, 80);
+            // The frame reserves room for the ring (art 640 + ring margin) so it never covers the title or the name.
             var frame = UIFactory.Rect(col, "Frame");
-            UIFactory.Size(frame, 760, 760);
+            UIFactory.Size(frame, 720, 720);
             _ring = UIFactory.Image(frame, "Ring", UIFactory.Ring, ThemeRole.Reward, 0.8f);
-            UIFactory.Stretch(_ring.rectTransform, -40, -40, -40, -40);
-            _art = UIFactory.Art(frame, "Art", null);
+            UIFactory.Stretch(_ring.rectTransform);
+            var artHost = UIFactory.Rect(frame, "ArtHost");
+            UIFactory.Stretch(artHost, 40, 40, 40, 40);
+            _art = UIFactory.Art(artHost, "Art", null);
             UIFactory.Stretch(_art.rectTransform);
             _name = ScreenKit.Label(col, null, TextSize.Title, ThemeRole.Text, TextAlignmentOptions.Center, true, 90);
             _sub = ScreenKit.Label(col, null, TextSize.Small, ThemeRole.MutedText, TextAlignmentOptions.Center, false, 60);
@@ -303,7 +306,7 @@ namespace ArrowCanvas.UI.Screens
             UITween.Run(art, 0.7f, t => art.transform.localScale = Vector3.one * UITween.EaseOutBack(t));
             UITween.Run(ring, 1.2f, t =>
             {
-                ring.transform.localScale = Vector3.one * Mathf.Lerp(0.6f, 1.15f, UITween.EaseOutCubic(t));
+                ring.transform.localScale = Vector3.one * Mathf.Lerp(0.6f, 1f, UITween.EaseOutCubic(t));
                 ring.transform.localRotation = Quaternion.Euler(0, 0, t * 40f);
             });
         }

@@ -204,7 +204,9 @@ namespace ArrowCanvas.UI.Screens
                 var heart = _heartImages[lost].gameObject;
                 UITween.Run(heart, 0.45f, t => heart.transform.localScale = Vector3.one * (1f + 0.4f * Mathf.Sin(t * Mathf.PI) - 0.2f * t));
             }
-            Screens.Toast(Services.Localization.Format("hud.blocked", session.ChancesRemaining), 1.2f);
+            // At zero the "out of chances" dialog follows immediately, so a toast would only flash behind it.
+            if (session.ChancesRemaining == 1) Screens.Toast(Services.Localization.Get("hud.blocked_last"), 1.6f);
+            else if (session.ChancesRemaining > 1) Screens.Toast(Services.Localization.Format("hud.blocked", session.ChancesRemaining), 1.2f);
         }
 
         public void ShowCombo(int combo)

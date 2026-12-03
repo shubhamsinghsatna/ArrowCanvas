@@ -1,7 +1,7 @@
 # Development Status
 
 Engine: **Unity 6000.0.73f1 (Unity 6 LTS)**, built-in 2D renderer (no lighting needed; cheaper than URP on budget
-GPUs), Gamma colour space, legacy Input Manager, IL2CPP ARMv7+ARM64, min SDK 24, target SDK auto (36 installed).
+GPUs), Gamma colour space, legacy Input Manager, IL2CPP ARMv7+ARM64, min SDK 26, target SDK auto (36 installed).
 Packages: `com.unity.ugui 2.0.0` (uGUI + TextMeshPro), `com.unity.test-framework 1.6.0`,
 `com.unity.mobile.notifications 2.4.3`, `com.unity.2d.sprite`, IDE integrations. Google Mobile Ads: optional, see
 `Docs/ADMOB_SETUP.md`. Code: Logic 23 files / ~3.0k lines, Runtime 40 / ~7.3k, Editor 9 / ~1.7k, Tests 9 / ~1.8k.

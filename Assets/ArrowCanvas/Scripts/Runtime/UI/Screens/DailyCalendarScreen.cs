@@ -77,7 +77,7 @@ namespace ArrowCanvas.UI.Screens
             g.childAlignment = TextAnchor.UpperCenter;
             UIFactory.Size(_grid, -1, 6 * 140);
 
-            ScreenKit.Label(content, "daily.legend", TextSize.Caption, ThemeRole.MutedText, TextAlignmentOptions.Center, false, 90);
+            ScreenKit.Paragraph(content, "daily.legend", TextSize.Caption);
             _reminder = UIFactory.Button(content, null, ButtonStyle.Surface, ToggleReminder, "calendar", 110, TextSize.Small,
                 () => UIContext.T(Services.Save.Data.daily.reminderEnabled ? "daily.reminder_on" : "daily.reminder_off"));
         }

@@ -60,7 +60,10 @@ namespace ArrowCanvas.UI
         private Image _background;
         private TextMeshProUGUI _toastText;
         private Image _toastPanel;
-        private float _toastTimer;
+        private CanvasGroup _toastGroup;
+        private float _toastTimer, _toastAge;
+        private bool _toastInGameplay;
+        private const float ToastFade = 0.18f;
 
         public Canvas Canvas { get; private set; }
         public RectTransform SafeRoot { get; private set; }
@@ -98,34 +101,72 @@ namespace ArrowCanvas.UI
             SafeRoot.gameObject.AddComponent<SafeAreaFitter>();
             _screenLayer = UIFactory.Stretch(UIFactory.Rect(SafeRoot, "Screens"));
             _overlayLayer = UIFactory.Stretch(UIFactory.Rect(canvasGo.transform, "Overlays"));
-            _toastLayer = UIFactory.Stretch(UIFactory.Rect(SafeRoot, "Toasts"));
+            // Toasts sit above dialogs (feedback such as "ad unavailable" comes from inside them) in their own safe area.
+            _toastLayer = UIFactory.Rect(canvasGo.transform, "Toasts");
+            _toastLayer.gameObject.AddComponent<SafeAreaFitter>();
             BuildToast();
         }
 
         private void BuildToast()
         {
-            _toastPanel = UIFactory.Panel(_toastLayer, "Toast", ThemeRole.SurfaceRaised, 0.96f);
+            _toastPanel = UIFactory.Panel(_toastLayer, "Toast", ThemeRole.SurfaceRaised, 1f);
             _toastPanel.raycastTarget = false;
-            UIFactory.Anchor(_toastPanel.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 300), new Vector2(900, 120));
+            _toastGroup = _toastPanel.gameObject.AddComponent<CanvasGroup>();
+            _toastGroup.blocksRaycasts = false;
+            _toastGroup.interactable = false;
             _toastText = UIFactory.Text(_toastPanel.transform, null, TextSize.Small, ThemeRole.Text);
-            UIFactory.Stretch(_toastText.rectTransform, 30, 30, 10, 10);
+            UIFactory.Stretch(_toastText.rectTransform, 36, 36, 12, 12);
+            _toastText.enableAutoSizing = true;
+            _toastText.fontSizeMin = TextSize.Caption;
+            _toastText.fontSizeMax = TextSize.Small;
             _toastPanel.gameObject.SetActive(false);
         }
 
+        /// <summary>
+        /// Short non-blocking message (taps pass through it). On menus it drops over the header bar like a
+        /// notification, so it never hides the screen's content; during gameplay it sits just above the action bar.
+        /// </summary>
         public void Toast(string message, float seconds = 2.2f)
         {
             _toastText.text = message;
+            var rt = _toastPanel.rectTransform;
+            bool gameplay = Current != null && Current.ShowsWorld && TopOverlay == null;
+            _toastInGameplay = gameplay;
+            if (gameplay) UIFactory.Anchor(rt, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 250), new Vector2(920, 116));
+            else UIFactory.Anchor(rt, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -16), new Vector2(1000, 118));
             _toastPanel.gameObject.SetActive(true);
             _toastTimer = seconds;
-            _toastPanel.transform.SetAsLastSibling();
+            _toastAge = 0f;
+            ApplyToastFade(gameplay ? -1f : 1f);
+        }
+
+        public void HideToast()
+        {
+            _toastTimer = 0f;
+            if (_toastPanel != null) _toastPanel.gameObject.SetActive(false);
+        }
+
+        private void ApplyToastFade(float slideSign)
+        {
+            float fadeIn = UIContext.ReducedMotion ? 1f : Mathf.Clamp01(_toastAge / ToastFade);
+            float fadeOut = Mathf.Clamp01(_toastTimer / ToastFade);
+            float a = Mathf.Min(fadeIn, fadeOut);
+            _toastGroup.alpha = a;
+            if (!UIContext.ReducedMotion)
+                _toastPanel.rectTransform.localScale = Vector3.one * Mathf.Lerp(0.94f, 1f, UITween.EaseOutCubic(fadeIn));
         }
 
         private CanvasScaler _scaler;
+
+        private Vector2Int _scalerScreen;
 
         private void UpdateScalerMatch()
         {
             if (_scaler == null) _scaler = Canvas.GetComponent<CanvasScaler>();
             var px = Canvas.pixelRect;
+            var size = new Vector2Int((int)px.width, (int)px.height);
+            if (size == _scalerScreen) return; // only on resize, rotation or render-target change
+            _scalerScreen = size;
             float aspect = px.width / Mathf.Max(1f, px.height);
             float match = aspect > 0.62f ? 1f : 0f; // tablets match height, phones match width
             if (!Mathf.Approximately(_scaler.matchWidthOrHeight, match)) _scaler.matchWidthOrHeight = match;
@@ -137,7 +178,9 @@ namespace ArrowCanvas.UI
             if (_toastTimer > 0f)
             {
                 _toastTimer -= Time.unscaledDeltaTime;
+                _toastAge += Time.unscaledDeltaTime;
                 if (_toastTimer <= 0f) _toastPanel.gameObject.SetActive(false);
+                else ApplyToastFade(0f);
             }
             if (Input.GetKeyDown(KeyCode.Escape)) Back();
         }
@@ -204,6 +247,7 @@ namespace ArrowCanvas.UI
         public T ShowOverlay<T>(object arg = null) where T : UIScreen
         {
             var overlay = Get<T>();
+            if (_toastInGameplay) HideToast(); // e.g. "Blocked!" is stale once a dialog opens; achievements stay
             _overlays.Remove(overlay);
             _overlays.Add(overlay);
             overlay.transform.SetAsLastSibling();

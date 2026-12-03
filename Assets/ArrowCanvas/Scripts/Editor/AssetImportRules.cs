@@ -4,7 +4,7 @@ using UnityEngine;
 namespace ArrowCanvas.EditorTools
 {
     /// <summary>
-    /// Import settings for the art/audio pack: UI sprites without mipmaps, compressed backgrounds, decompressed
+    /// Import settings for the art/audio pack: UI sprites without mipmaps, ASTC-compressed textures, decompressed
     /// short SFX and streamed music. Applied automatically to anything under Assets/ArrowCanvas/Art.
     /// </summary>
     public sealed class AssetImportRules : AssetPostprocessor
@@ -26,15 +26,23 @@ namespace ArrowCanvas.EditorTools
             ti.isReadable = false;
             ti.spritePixelsPerUnit = 100;
 
+            // Android formats chosen for memory: every sprite in GameConfig is resident while the game runs.
             int maxSize = 512;
             var compression = TextureImporterCompression.Compressed;
-            if (assetPath.Contains("/Backgrounds/")) maxSize = 2048;
+            var androidFormat = TextureImporterFormat.ASTC_6x6;
+            if (assetPath.Contains("/Backgrounds/"))
+            {
+                maxSize = 2048;
+                androidFormat = TextureImporterFormat.ASTC_8x8; // soft gradients: 2 bpp, about half of 6x6
+            }
             else if (assetPath.Contains("/Reference/") || assetPath.Contains("/Publishing/") || assetPath.Contains("/Previews/")) maxSize = 1024;
-            else if (assetPath.Contains("/Icons/") || assetPath.Contains("/Generated/Icons/"))
+            else if (assetPath.Contains("/Generated/Icons/") || assetPath.Contains("/Icons/"))
             {
                 maxSize = 256;
-                compression = TextureImporterCompression.Uncompressed; // tiny white masks; keep edges clean
+                compression = TextureImporterCompression.CompressedHQ;
+                androidFormat = TextureImporterFormat.ASTC_4x4; // white masks: crisp edges at a quarter of RGBA32
             }
+            else if (assetPath.Contains("/Silhouettes/")) maxSize = 256; // shown only as small locked gallery tiles
             else if (assetPath.Contains("/Branding/")) maxSize = 1024;
             ti.maxTextureSize = maxSize;
             ti.textureCompression = compression;
@@ -42,9 +50,7 @@ namespace ArrowCanvas.EditorTools
             var android = ti.GetPlatformTextureSettings("Android");
             android.overridden = true;
             android.maxTextureSize = maxSize;
-            android.format = compression == TextureImporterCompression.Uncompressed
-                ? TextureImporterFormat.RGBA32
-                : TextureImporterFormat.ASTC_6x6;
+            android.format = androidFormat;
             ti.SetPlatformTextureSettings(android);
         }
 

@@ -12,7 +12,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'Assets', 
 EN = {
     # common / splash / toasts
     "common.cancel": "Cancel", "common.close": "Close",
-    "splash.tagline": "Curve. Think. Escape.",
+    "splash.tagline": "Curve. Think. Escape.", "app.wordmark": "ARROWCANVAS",
     "toast.level_locked": "Finish the previous level to unlock this one.",
     "toast.chapter_locked": "Complete the previous chapter first.",
     "toast.achievement": "Achievement unlocked: {0}",
@@ -36,6 +36,7 @@ EN = {
     # HUD
     "hud.level": "Level {0}", "hud.daily": "Daily {0}", "hud.demo": "Practice {0}", "hud.picture": "Picture",
     "hud.arrows_left": "arrows left", "hud.combo": "Combo x{0}!", "hud.blocked": "Blocked! {0} chances left",
+    "hud.blocked_last": "Blocked! Last chance - look carefully",
     # hints / restart
     "hint.none": "No safe move found - nothing was charged.",
     "hint.need_title": "Need a hint?", "hint.need_body": "A hint costs {0} coins and you have {1}.",
@@ -45,7 +46,8 @@ EN = {
     "restart.confirm": "Restart",
     # pause
     "pause.title": "Paused", "pause.resume": "Resume", "pause.restart": "Restart", "pause.settings": "Settings",
-    "pause.home": "Home",
+    "pause.home": "Home", "pause.music": "Music", "pause.sounds": "Sounds", "pause.vibration": "Vibration",
+    "pause.toggle": "{0}: {1}",
     # complete
     "complete.title": "Level complete!", "complete.perfect": "Perfect clear!",
     "complete.time": "Time {0}", "complete.accuracy_perfect": "No mistakes, no hints",

@@ -1,13 +1,13 @@
 # ArrowCanvas: Tap Escape
 
-Offline 2D curved-arrow escape puzzle for Android (portrait), built with **Unity 6000.0.73f1 (Unity 6 LTS)**.
+Offline 2D curved-arrow escape puzzle for Android (portrait), built with **Unity 6000.6.10f1** (originally 6000.0.73f1).
 Tap arrows whose exit path is clear; winding arrows glide out like ribbons. Three modes: **Classic Journey** (200
 bundled, solver-verified levels), **Daily Challenge** (deterministic per local date) and **Picture Puzzles**
 (25 silhouette milestones with collectible reveals). Monetized with optional Google AdMob ads.
 
 ## Quick start
 
-1. Open the folder in **Unity Hub** with editor **6000.0.73f1** (Android Build Support installed).
+1. Open the folder in **Unity Hub** with editor **6000.6.10f1** (Android Build Support installed).
 2. Open `Assets/ArrowCanvas/Scenes/Main.unity` and press **Play**.
    (`Phase1Demo.unity` boots straight into a demo puzzle.)
 3. Editor tools live in the **ArrowCanvas** menu:
@@ -24,6 +24,7 @@ space to reset the view. Ads use an editor mock (configurable no-fill / early-cl
 
 ```bash
 Unity.exe -batchmode -nographics -quit -projectPath . -executeMethod ArrowCanvas.EditorTools.ProjectSetup.RunFromCommandLine
+Unity.exe -batchmode -nographics -quit -projectPath . -executeMethod ArrowCanvas.EditorTools.ProjectSetup.RunAssetsFromCommandLine   # same, but levels untouched
 Unity.exe -batchmode -nographics -projectPath . -executeMethod ArrowCanvas.EditorTools.ContentValidationReport.RunFromCommandLine
 Unity.exe -batchmode -nographics -projectPath . -runTests -testPlatform EditMode -testResults TestResults/editmode.xml
 Unity.exe -batchmode -projectPath . -runTests -testPlatform PlayMode -testResults TestResults/playmode.xml
@@ -47,6 +48,7 @@ Assets/ArrowCanvas/
   Tests/EditMode, Tests/PlayMode
 Docs/                   architecture, schema, AdMob setup, content reports, screenshots
 Tools/build_localization.py   source of the localization tables
+Tools/icons/                  redrawn icon SVGs + build_icons.sh (macOS sips) → Art/Generated/Icons
 ```
 
 See `DEVELOPMENT_STATUS.md`, `ASSET_MANIFEST.md`, `TEST_RESULTS.md`, `RELEASE_CHECKLIST.md`, `Docs/ARCHITECTURE.md`,

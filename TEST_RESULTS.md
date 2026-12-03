@@ -1,6 +1,9 @@
 # Test Results
 
-Environment: Windows 11, Unity 6000.0.73f1 batch mode, 2026-10-13. Raw NUnit XML: `TestResults/*.xml`.
+Latest run: macOS, Unity 6000.6.10f1 batch mode, 2026-12-03, after the UI/UX and asset-memory pass: EditMode
+79/79, PlayMode 15/15 (+ capture test passed; all 27 screens re-rendered and reviewed). Android build not re-run.
+
+Original run: Windows 11, Unity 6000.0.73f1 batch mode, 2026-10-13. Raw NUnit XML: `TestResults/*.xml`.
 **No physical Android device testing has been performed.**
 
 | Suite | Result |

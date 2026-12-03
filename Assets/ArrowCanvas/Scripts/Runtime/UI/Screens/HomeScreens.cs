@@ -9,12 +9,12 @@ namespace ArrowCanvas.UI.Screens
     public sealed class SplashScreen : UIScreen
     {
         public override string BackgroundName => "splash";
-        private Image _bar;
+        private Image _bar, _logo;
         private float _t;
 
         protected override void Build()
         {
-            var logo = UIFactory.Art(Root, "Logo", UIContext.Config?.GetSprite("logo_stacked"));
+            var logo = _logo = UIFactory.Art(Root, "Logo", UIContext.Config?.GetSprite("logo_stacked"));
             UIFactory.Anchor(logo.rectTransform, new Vector2(0.5f, 0.56f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(620, 650));
             var track = UIFactory.Image(Root, "Track", UIFactory.RoundedSmall, ThemeRole.Surface, 0.8f);
             UIFactory.Anchor(track.rectTransform, new Vector2(0.5f, 0.25f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(520, 22));
@@ -35,6 +35,15 @@ namespace ArrowCanvas.UI.Screens
             _t += Time.unscaledDeltaTime;
             float p = Mathf.Clamp01(_t / 0.9f);
             _bar.rectTransform.sizeDelta = new Vector2(520f * UITween.EaseOutCubic(p), 0);
+            // Logo fades and settles in; with reduced motion it simply appears.
+            float a = UIContext.ReducedMotion ? 1f : UITween.EaseOutCubic(Mathf.Clamp01(_t / 0.35f));
+            var c = _logo.color;
+            if (!Mathf.Approximately(c.a, a))
+            {
+                c.a = a;
+                _logo.color = c;
+                _logo.rectTransform.localScale = Vector3.one * Mathf.Lerp(0.92f, 1f, a);
+            }
         }
 
         public override bool OnBack() => true;
@@ -71,9 +80,18 @@ namespace ArrowCanvas.UI.Screens
             UIFactory.Stretch(body, 48, 48, 150, 40);
             UIFactory.Vertical(body, 26, null, TextAnchor.UpperCenter);
 
-            var logo = UIFactory.Art(body, "Logo", UIContext.Config?.GetSprite("logo_horizontal"));
-            UIFactory.Size(logo, -1, 250);
-            UIFactory.Spacer(body, 10, 0.4f);
+            // Symbol + live wordmark instead of the pre-rendered horizontal logo: that PNG is cropped at the top and
+            // its white lettering disappears on the light theme. The text follows the theme's text colour.
+            var logo = UIFactory.Rect(body, "Logo");
+            UIFactory.Horizontal(logo, 22, null, TextAnchor.MiddleCenter);
+            UIFactory.Size(logo, -1, 200);
+            var symbol = UIFactory.Art(logo, "Symbol", UIContext.Config?.GetSprite("symbol"));
+            UIFactory.Size(symbol, 170, 170);
+            var wordmark = UIFactory.Text(logo, "app.wordmark", TextSize.Hero, ThemeRole.Text, TextAlignmentOptions.MidlineLeft, true);
+            wordmark.textWrappingMode = TextWrappingModes.NoWrap;
+            wordmark.overflowMode = TextOverflowModes.Overflow;
+            wordmark.characterSpacing = 4f;
+            UIFactory.Spacer(body, 10, 0.5f);
 
             UIFactory.Button(body, "home.continue", ButtonStyle.Primary, () => GameManager.Instance.Continue(), "play", 190, TextSize.Title);
             _continueSub = UIFactory.Text(body, null, TextSize.Small, ThemeRole.MutedText);
@@ -84,7 +102,7 @@ namespace ArrowCanvas.UI.Screens
             ScreenKit.RowButton(body, "calendar", "home.daily", () => _dailySub, () => Screens.Show<DailyCalendarScreen>(), ThemeRole.Reward);
             ScreenKit.RowButton(body, "gallery", "home.pictures", () => _pictureSub, () => Screens.Show<PictureCategoriesScreen>(), ThemeRole.Secondary);
 
-            UIFactory.Spacer(body, 10, 1);
+            UIFactory.Spacer(body, 10, 0.6f);
             var bottom = UIFactory.Rect(body, "BottomRow");
             UIFactory.Horizontal(bottom, 20, null, TextAnchor.MiddleCenter, true);
             UIFactory.Size(bottom, -1, 130);

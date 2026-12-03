@@ -39,6 +39,24 @@ namespace ArrowCanvas.EditorTools
         }
 
         /// <summary>Batch-mode entry: Unity.exe -batchmode -executeMethod ArrowCanvas.EditorTools.ProjectSetup.RunFromCommandLine -quit</summary>
+        /// <summary>
+        /// Batch-mode entry that re-applies settings, import rules, config and scenes WITHOUT regenerating levels:
+        /// Unity.exe -batchmode -executeMethod ArrowCanvas.EditorTools.ProjectSetup.RunAssetsFromCommandLine -quit
+        /// </summary>
+        public static void RunAssetsFromCommandLine()
+        {
+            try
+            {
+                RunAll(false);
+                Debug.Log("[Setup] Assets, config and scenes refreshed (levels untouched).");
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                EditorApplication.Exit(1);
+            }
+        }
+
         public static void RunFromCommandLine()
         {
             try
@@ -91,7 +109,7 @@ namespace ArrowCanvas.EditorTools
             PlayerSettings.SetScriptingBackend(android, ScriptingImplementation.IL2CPP);
             PlayerSettings.SetApiCompatibilityLevel(android, ApiCompatibilityLevel.NET_Standard);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64 | AndroidArchitecture.ARMv7;
-            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel24;
+            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26; // Unity 6.6 minimum (Android 8.0)
             PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
             PlayerSettings.SetManagedStrippingLevel(android, ManagedStrippingLevel.Low);
             PlayerSettings.stripEngineCode = true;
@@ -129,9 +147,9 @@ namespace ArrowCanvas.EditorTools
             var bg = AssetDatabase.LoadAssetAtPath<Texture2D>(GeneratedArt + "/AppIcon/adaptive_background.png");
             if (legacy == null) return;
             PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { legacy }, IconKind.Application);
-            SetPlatformIcons(UnityEditor.Android.AndroidPlatformIconKind.Legacy, legacy, null);
-            SetPlatformIcons(UnityEditor.Android.AndroidPlatformIconKind.Round, legacy, null);
+            // Unity 6.6 removed the Legacy/Round Android icon kinds; with min SDK 26 every device uses adaptive icons.
             if (fg != null && bg != null) SetPlatformIcons(UnityEditor.Android.AndroidPlatformIconKind.Adaptive, bg, fg);
+            else Debug.LogWarning("[Setup] Adaptive icon layers missing in " + GeneratedArt + "/AppIcon; Android icon not set.");
         }
 
         private static void SetPlatformIcons(PlatformIconKind kind, Texture2D layer0, Texture2D layer1)
@@ -207,21 +225,19 @@ namespace ArrowCanvas.EditorTools
                 else cfg.sprites.Add(new NamedSprite { name = name, sprite = s });
             }
 
-            AddSprite("logo_horizontal", ArtPack + "/Branding/arrowcanvas_logo_horizontal.png");
+            // Only art the game actually shows: everything listed here is loaded with the config and stays resident.
             AddSprite("logo_stacked", ArtPack + "/Branding/arrowcanvas_logo_stacked.png");
             AddSprite("symbol", ArtPack + "/Branding/arrowcanvas_symbol.png");
             foreach (var theme in new[] { "Dark", "Light" })
                 foreach (var f in Directory.GetFiles($"{ArtPack}/Backgrounds/{theme}", "*.png"))
                 {
                     string stem = Path.GetFileNameWithoutExtension(f).Replace("_1080x1920", "");
+                    if (stem == "gameplay") continue; // gameplay shows the board camera, never a background image
                     AddSprite($"bg_{theme.ToLowerInvariant()}_{stem}", f.Replace('\\', '/'));
                 }
             foreach (var f in Directory.GetFiles(GeneratedArt + "/Icons", "icon_*.png"))
                 AddSprite(Path.GetFileNameWithoutExtension(f), f.Replace('\\', '/'));
-            foreach (var f in Directory.GetFiles(ArtPack + "/Gameplay/Effects", "fx_*.png"))
-                AddSprite(Path.GetFileNameWithoutExtension(f), f.Replace('\\', '/'));
-            foreach (var f in Directory.GetFiles(ArtPack + "/UI/Badges", "badge_*.png"))
-                AddSprite(Path.GetFileNameWithoutExtension(f), f.Replace('\\', '/'));
+            AddSprite("fx_blocked_flash", ArtPack + "/Gameplay/Effects/fx_blocked_flash.png");
             AddSprite("frame_locked", ArtPack + "/UI/Frames/gallery_frame_locked.png");
             AddSprite("frame_unlocked", ArtPack + "/UI/Frames/gallery_frame_unlocked.png");
             AddSprite("frame_featured", ArtPack + "/UI/Frames/gallery_frame_featured.png");
