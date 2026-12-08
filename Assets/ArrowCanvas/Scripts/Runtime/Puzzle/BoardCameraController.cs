@@ -29,6 +29,13 @@ namespace ArrowCanvas.Gameplay
         {
             Camera = cam;
             Camera.orthographic = true;
+            // Until the first board is fitted, hold the camera where it is. A zero target would shrink the
+            // orthographic size towards 0 on the menus, which degenerates the projection ("Screen position out of
+            // view frustum") and, under URP, the UI camera stacked on it.
+            if (Camera.orthographicSize <= 0.01f) Camera.orthographicSize = 5f;
+            _targetSize = _fitSize = Camera.orthographicSize;
+            _minSize = _fitSize;
+            _targetCenter = _fitCenter = Camera.transform.position;
         }
 
         /// <summary>Insets are the HUD heights in screen pixels (top bar and bottom bar, including safe areas).</summary>
@@ -149,7 +156,7 @@ namespace ArrowCanvas.Gameplay
 
         private void LateUpdate()
         {
-            if (Camera == null) return;
+            if (Camera == null || _targetSize <= 0.01f) return;
             float k = 1f - Mathf.Exp(-14f * Time.unscaledDeltaTime);
             Camera.orthographicSize = Mathf.Lerp(Camera.orthographicSize, _targetSize, k);
             var p = Camera.transform.position;

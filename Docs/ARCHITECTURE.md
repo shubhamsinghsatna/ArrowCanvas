@@ -27,7 +27,7 @@ builder code; systems otherwise receive dependencies via constructors.
 | CampaignProgression, CurrencyManager, RewardManager, StarsManager*, AchievementManager | `Runtime/Progression` (*stars live in CampaignProgression + `EconomyRules.Stars`) |
 | ScreenManager, GameplayHUD, MainMenu, ChapterMap, Calendar, Gallery, Settings, ThemeManager | `Runtime/UI` |
 | SaveManager, AudioManager, HapticManager, LocalizationManager, Notifications, Share | `Runtime/Services` |
-| AdsManager, IAdsService, EditorMockAdsService, AdMobAdsService, AdPlacementController, AdRewardCoordinator, AdFrequencyLimiter, ConsentManager | `Runtime/Ads` |
+| AdsManager, IAdsService, EditorMockAdsService, LevelPlayAdsService, RewardedShowFlow, AdPlacementController, AdRewardCoordinator, AdFrequencyLimiter, ConsentManager | `Runtime/Ads` |
 | PuzzleLevelEditorWindow, BulkLevelGenerator, LevelValidator, SilhouetteImporter, ContentValidationReport | `Scripts/Editor` |
 
 ## Puzzle rules (exact)

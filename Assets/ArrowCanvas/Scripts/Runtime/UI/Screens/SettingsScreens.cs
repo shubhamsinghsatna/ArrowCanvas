@@ -212,12 +212,28 @@ namespace ArrowCanvas.UI.Screens
             info.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
             ScreenKit.Label(_list, "privacy.ads", TextSize.Heading, ThemeRole.Text, TextAlignmentOptions.MidlineLeft, true, 80);
+            // US privacy choice, honoured by the ad SDK immediately and remembered on this device.
+            SettingsWidgets.Toggle(_list, "privacy.do_not_sell", "privacy.do_not_sell_desc", () => s.Ads.DoNotSell, v =>
+            {
+                s.Ads.DoNotSell = v;
+                s.ApplyAnalyticsPrivacy(); // also limits ad personalisation signals from analytics
+                s.Save.Save();
+            });
+            // Anonymous usage statistics (Firebase Analytics); on by default, can be switched off at any time.
+            SettingsWidgets.Toggle(_list, "privacy.analytics", "privacy.analytics_desc", () => s.Save.Data.settings.analyticsEnabled, v =>
+            {
+                s.Save.Data.settings.analyticsEnabled = v;
+                s.ApplyAnalyticsPrivacy();
+                s.Save.Save();
+            });
+            // The consent-form button only appears where a consent form applies (e.g. EEA/UK with a CMP installed).
             var consent = s.Ads.Consent;
-            var optionsBtn = UIFactory.Button(_list, "privacy.ad_options", ButtonStyle.Secondary, () =>
-                consent.ShowPrivacyOptions(_ => Screens.Toast(UIContext.T("privacy.updated"))), "privacy", 120);
-            optionsBtn.interactable = consent.PrivacyOptionsRequired;
-            ScreenKit.Label(_list, consent.PrivacyOptionsRequired ? "privacy.ad_options_desc" : "privacy.ad_options_not_required",
-                TextSize.Caption, ThemeRole.MutedText, TextAlignmentOptions.MidlineLeft, false, 80);
+            if (consent.PrivacyOptionsRequired)
+            {
+                UIFactory.Button(_list, "privacy.ad_options", ButtonStyle.Secondary, () =>
+                    consent.ShowPrivacyOptions(_ => Screens.Toast(UIContext.T("privacy.updated"))), "privacy", 120);
+                ScreenKit.Paragraph(_list, "privacy.ad_options_desc", TextSize.Caption, ThemeRole.MutedText, TextAlignmentOptions.MidlineLeft);
+            }
             UIFactory.Button(_list, "privacy.policy", ButtonStyle.Surface, () => Application.OpenURL(PrivacyPolicyUrl), "info", 110);
 
             ScreenKit.Label(_list, "privacy.data", TextSize.Heading, ThemeRole.Text, TextAlignmentOptions.MidlineLeft, true, 80);

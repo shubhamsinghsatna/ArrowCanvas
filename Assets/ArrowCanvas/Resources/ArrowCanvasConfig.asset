@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ArrowCanvasConfig
   m_EditorClassIdentifier: 
   arrowMaterial: {fileID: 2100000, guid: 335dbd1f0dc66474d84a216bebb95981, type: 2}
+  spriteMaterial: {fileID: 2100000, guid: c41ece0f905e04ffd9d7d4153a5afc68, type: 2}
   font: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   animation:
     escapeSpeed: 16
@@ -82,9 +83,9 @@ MonoBehaviour:
     tapPopScale: 1.12
     completionRippleDuration: 0.9
     reducedMotionEscapeDuration: 0.18
-  arrowHalfWidth: 0.2
-  arrowHeadLength: 0.46
-  arrowHeadHalfWidth: 0.36
+  arrowHalfWidth: 0.11
+  arrowHeadLength: 0.32
+  arrowHeadHalfWidth: 0.27
   cornerRadius: 0.42
   sprites:
   - name: logo_stacked

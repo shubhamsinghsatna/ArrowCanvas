@@ -121,6 +121,7 @@ namespace ArrowCanvas.Gameplay
         private void RebuildRest()
         {
             _builder.Clear();
+            _builder.AddArrowShadow(_restPath, 0f, _restLength, _style, BoardView.ShadowOffset, BoardView.ShadowColor);
             _builder.AddArrow(_restPath, 0f, _restLength, _style);
             _builder.ApplyTo(_mainMesh);
         }
@@ -137,7 +138,7 @@ namespace ArrowCanvas.Gameplay
             _builder.Clear();
             var glowStyle = ArrowStyle.Scaled(_style, widthScale, color);
             if (_escaping) return;
-            _builder.AddArrow(_restPath, 0f, _restLength, glowStyle);
+            _builder.AddFlatArrow(_restPath, 0f, _restLength, glowStyle);
             _builder.ApplyTo(_glowMesh);
             _glowBlock.SetColor(TintId, new Color(1f, 1f, 1f, alpha));
             _glowBlock.SetFloat(SoftId, 1f);
@@ -276,6 +277,7 @@ namespace ArrowCanvas.Gameplay
             float s = eased * (_escapeDistance + 0.0f);
             float end = Mathf.Min(s + _restLength, _escapePath.TotalLength);
             _builder.Clear();
+            _builder.AddArrowShadow(_escapePath, s, end, _style, BoardView.ShadowOffset, BoardView.ShadowColor);
             _builder.AddArrow(_escapePath, s, end, _style);
             _builder.ApplyTo(_mainMesh);
             float fade = t < 0.7f ? 1f : 1f - (t - 0.7f) / 0.3f;

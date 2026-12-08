@@ -180,7 +180,7 @@ namespace ArrowCanvas.Tests.Play
             Assert.AreEqual(HintResult.Shown, Gameplay.RequestHint());
             Assert.AreEqual(hints - 1, Services.Currency.FreeHints);
             Assert.IsTrue(Gameplay.Session.Board.Evaluate(Gameplay.View.HintIndex).CanEscape);
-            Assert.AreEqual(HintResult.Shown, Gameplay.RequestHint());
+            Assert.AreEqual(HintResult.AlreadyShown, Gameplay.RequestHint(), "repeated tap points at the same arrow again");
             Assert.AreEqual(hints - 1, Services.Currency.FreeHints, "same highlighted hint is not charged twice");
         }
 

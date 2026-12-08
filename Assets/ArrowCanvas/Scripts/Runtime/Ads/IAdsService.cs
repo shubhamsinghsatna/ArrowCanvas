@@ -44,6 +44,45 @@ namespace ArrowCanvas.Ads
         event Action<bool> FullScreenStateChanged;
     }
 
+    /// <summary>
+    /// Optional: services that draw a banner over the game report its on-screen height, so menu screens can make
+    /// room for it instead of having their bottom buttons covered.
+    /// </summary>
+    public interface IBannerLayout
+    {
+        /// <summary>Height of the visible banner in screen pixels (0 when no banner is showing).</summary>
+        float BannerHeightPixels { get; }
+        event Action BannerLayoutChanged;
+    }
+
+    /// <summary>Revenue reported by the mediation SDK for one ad impression (USD).</summary>
+    public readonly struct AdRevenue
+    {
+        public readonly string Network, Format, AdUnitName, Placement;
+        public readonly double RevenueUsd;
+
+        public AdRevenue(string network, string format, string adUnitName, string placement, double revenueUsd)
+        {
+            Network = network;
+            Format = format;
+            AdUnitName = adUnitName;
+            Placement = placement;
+            RevenueUsd = revenueUsd;
+        }
+    }
+
+    /// <summary>Optional: services that report per-impression revenue (for analytics / ROAS).</summary>
+    public interface IAdRevenueSource
+    {
+        event Action<AdRevenue> ImpressionRevenue;
+    }
+
+    /// <summary>Optional: services that accept privacy signals (US "do not sell/share", child-directed treatment).</summary>
+    public interface IAdsPrivacy
+    {
+        void ApplyPrivacy(bool doNotSell, bool childDirected);
+    }
+
     /// <summary>Used when no SDK is compiled in and not running in the editor: ads are simply never available.</summary>
     public sealed class NullAdsService : IAdsService
     {

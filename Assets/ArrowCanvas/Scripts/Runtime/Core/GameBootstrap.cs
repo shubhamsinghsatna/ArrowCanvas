@@ -31,7 +31,6 @@ namespace ArrowCanvas.Core
             Application.targetFrameRate = 60;
             QualitySettings.vSyncCount = 0;
             Screen.sleepTimeout = SleepTimeout.SystemSetting;
-            Input.multiTouchEnabled = true;
 
             var clock = new SystemClock();
             var save = string.IsNullOrEmpty(SaveDirectoryOverride)
@@ -52,11 +51,12 @@ namespace ArrowCanvas.Core
             cam.transform.position = new Vector3(0f, 0f, -10f);
             cam.nearClipPlane = 0.1f;
             cam.farClipPlane = 50f;
+            cam.eventMask = 0; // no OnMouse* handlers in the game: skip legacy mouse-event raycasts
 
             var uiGo = new GameObject("UI");
             uiGo.transform.SetParent(transform, false);
             var screens = uiGo.AddComponent<ScreenManager>();
-            screens.Initialize();
+            screens.Initialize(cam); // URP: the UI is drawn by a camera stacked on this one
             screens.HighContrast = Services.Theme.HighContrast;
 
             var gameplayGo = new GameObject("Gameplay");
@@ -78,6 +78,11 @@ namespace ArrowCanvas.Core
             Services.Content.GetCampaignLevel(Services.Campaign.ContinueLevel);
             yield return null;
             Services.Ads.Start();
+            // Analytics privacy first, then Remote Config (cached values apply at once, fresh ones when fetched).
+            Services.ApplyAnalyticsPrivacy();
+            Services.Analytics.Service.SetUserProperty("app_version", Application.version);
+            Services.Updates.Evaluate();
+            Services.RemoteConfig.Refresh(_ => Services.Updates.Evaluate());
             if (!SkipSplashDelay) yield return new WaitForSecondsRealtime(Services.Save.Data.settings.reducedMotion ? 0.2f : 0.9f);
             Ready = true;
             if (startDemoIndex >= 0) Manager.PlayDemo(startDemoIndex);

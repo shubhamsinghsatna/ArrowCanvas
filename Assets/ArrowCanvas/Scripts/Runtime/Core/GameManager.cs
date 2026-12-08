@@ -35,6 +35,9 @@ namespace ArrowCanvas.Core
             Screens.ScreenChanged += OnScreenChanged;
             services.Events.Subscribe<ThemeChangedEvent>(_ => OnThemeChanged());
             services.Events.Subscribe<LanguageChangedEvent>(_ => Screens.RefreshAll());
+            services.Updates.PromptReady += _ => TryShowUpdatePrompt();
+            if (services.Ads.Service is Ads.IBannerLayout banner)
+                Screens.BottomInsetSource = () => banner.BannerHeightPixels;
             services.Events.Subscribe<AchievementUnlockedEvent>(e =>
                 Screens.Toast(services.Localization.Format("toast.achievement", services.Localization.Get("achievement." + e.Id + ".name"))));
         }
@@ -51,6 +54,7 @@ namespace ArrowCanvas.Core
 
         private void OnScreenChanged(UIScreen current)
         {
+            TryShowUpdatePrompt();
             bool banner = current != null && current.AllowsMenuBanner && Screens.TopOverlay == null &&
                           Services.State.State == GameState.Menu;
             Services.Ads.Placements.SetMenuBannerVisible(banner);
@@ -144,6 +148,7 @@ namespace ArrowCanvas.Core
             Gameplay.AttachHud(hud);
             Services.State.Force(GameState.Playing);
             Gameplay.Begin(request, resume);
+            Services.Analytics.LevelStart(request.Mode, request.LevelNumber, request.DateKey, request.Level.Tier, resume);
         }
 
         public void Replay()
@@ -208,13 +213,37 @@ namespace ArrowCanvas.Core
         private void OnLevelCompleted(LevelResult result)
         {
             LastResult = result;
+            Services.Analytics.LevelComplete(result);
+            if (result.Mode == LevelMode.Daily) Services.Analytics.DailyCompleted(result.DateKey, Services.Daily.CurrentStreak);
             Services.Ads.Placements.SetMenuBannerVisible(false);
             bool showReveal = !string.IsNullOrEmpty(result.PictureId);
             if (showReveal) Screens.ShowOverlay<PictureRevealOverlay>(result);
             else Screens.ShowOverlay<LevelCompleteOverlay>(result);
         }
 
-        private void OnLevelFailed() => Screens.ShowOverlay<LevelFailedOverlay>();
+        private void OnLevelFailed()
+        {
+            var req = Gameplay.Request;
+            var session = Gameplay.Session;
+            if (req != null && session != null)
+                Services.Analytics.LevelFailed(req.Mode, req.LevelNumber, req.DateKey, session.Board.RemainingCount, session.HintsUsed);
+            Screens.ShowOverlay<LevelFailedOverlay>();
+        }
+
+        // ------------------------------------------------------------------ store update prompt
+
+        /// <summary>
+        /// Shows a pending update prompt, but only on a menu screen with no other dialog open: never mid-level and
+        /// never on top of a result dialog.
+        /// </summary>
+        private void TryShowUpdatePrompt()
+        {
+            var pending = Services.Updates.Pending;
+            if (pending == ArrowCanvas.Config.UpdateDecision.None) return;
+            if (Services.State.State != GameState.Menu || Screens.TopOverlay != null) return;
+            if (Screens.Current == null || Screens.Current is SplashScreen) return;
+            Screens.ShowOverlay<UpdateOverlay>(pending);
+        }
 
         // ------------------------------------------------------------------ app lifecycle
 
@@ -225,8 +254,16 @@ namespace ArrowCanvas.Core
             {
                 if (Services.State.State == GameState.Playing) Gameplay.PersistSnapshot();
                 Services.Save.Save();
+                _pausedAt = Time.realtimeSinceStartup;
+            }
+            else if (Time.realtimeSinceStartup - _pausedAt > 600f)
+            {
+                // Back after a while (e.g. from the store): pick up any newly published version requirement.
+                Services.RemoteConfig.Refresh(_ => Services.Updates.Evaluate());
             }
         }
+
+        private float _pausedAt;
 
         private void OnApplicationFocus(bool focus)
         {

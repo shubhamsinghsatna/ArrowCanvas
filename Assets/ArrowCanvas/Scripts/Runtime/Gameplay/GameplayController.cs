@@ -27,6 +27,8 @@ namespace ArrowCanvas.Gameplay
     public enum HintResult
     {
         Shown,
+        /// <summary>The safe arrow is already highlighted (e.g. tutorial guidance); it is flashed again, nothing is charged.</summary>
+        AlreadyShown,
         NoMoveAvailable,
         Busy,
         NeedsPayment
@@ -114,6 +116,7 @@ namespace ArrowCanvas.Gameplay
             _visualOccupancy = new int[request.Level.width * request.Level.height];
             _view.gameObject.SetActive(true);
             _view.Build(request.Level, Session.Board, _s.Theme.Palette, _s.Save.Data.settings.reducedMotion);
+            _view.PlayIntro();
             _camera.ReducedMotion = _s.Save.Data.settings.reducedMotion;
             _camera.Fit(_view.LocalBounds, _hud?.TopInsetPixels ?? 0f, _hud?.BottomInsetPixels ?? 0f, true);
             _hud?.Setup(request, Session);
@@ -368,13 +371,21 @@ namespace ArrowCanvas.Gameplay
         /// Finds a safe move first; nothing is charged if none exists. Payment order: free starter hints, then coins.
         /// Returns NeedsPayment when the player can neither use a free hint nor afford coins (UI offers an ad).
         /// </summary>
-        public HintResult RequestHint(bool paidByAd = false)
+        /// <param name="paidByAd">The hint was earned by a rewarded ad (free).</param>
+        /// <param name="payWithCoins">The player chose to spend coins. Coins are never spent silently: once the free
+        /// hints are used up, <see cref="HintResult.NeedsPayment"/> lets the HUD offer "watch an ad" or "use coins".</param>
+        public HintResult RequestHint(bool paidByAd = false, bool payWithCoins = false)
         {
             if (!CanInteract || _view.IsAnimating) return HintResult.Busy;
             int hint = Session.FindHint();
             if (hint < 0) return HintResult.NoMoveAvailable;
-            if (_view.HintIndex == hint) return HintResult.Shown; // already highlighted, never charge twice
-            if (!paidByAd && !_s.Currency.TryConsumeFreeHint() && !_s.Currency.TrySpend(EconomyRules.HintCost))
+            if (_view.HintIndex == hint)
+            {
+                _view.FlashHint(); // already highlighted: point at it again, never charge twice
+                _s.Audio.Play(Sfx.Hint);
+                return HintResult.AlreadyShown;
+            }
+            if (!paidByAd && !_s.Currency.TryConsumeFreeHint() && !(payWithCoins && _s.Currency.TrySpend(EconomyRules.HintCost)))
                 return HintResult.NeedsPayment;
             Session.RegisterHintUsed();
             _view.ShowHint(hint);
@@ -387,6 +398,24 @@ namespace ArrowCanvas.Gameplay
 
         public bool CanUseHintNow => CanInteract && !_view.IsAnimating;
 
+        /// <summary>
+        /// Checks whether a new hint can be given, without charging anything: Busy, NoMoveAvailable, AlreadyShown (the
+        /// highlighted arrow is flashed again) or NeedsPayment (a hint is available once paid by ad, saved hint or coins).
+        /// </summary>
+        public HintResult CheckHint()
+        {
+            if (!CanInteract || _view.IsAnimating) return HintResult.Busy;
+            int hint = Session.FindHint();
+            if (hint < 0) return HintResult.NoMoveAvailable;
+            if (_view.HintIndex == hint)
+            {
+                _view.FlashHint();
+                _s.Audio.Play(Sfx.Hint);
+                return HintResult.AlreadyShown;
+            }
+            return HintResult.NeedsPayment;
+        }
+
         public void Restart()
         {
             if (Session == null) return;
@@ -398,6 +427,7 @@ namespace ArrowCanvas.Gameplay
             Session.Restart();
             Array.Clear(_visualOccupancy, 0, _visualOccupancy.Length);
             _view.Build(Request.Level, Session.Board, _s.Theme.Palette, _s.Save.Data.settings.reducedMotion);
+            _view.PlayIntro();
             _camera.ResetZoom(true);
             _hud?.Setup(Request, Session);
             _hud?.UpdateStatus(Session, false);

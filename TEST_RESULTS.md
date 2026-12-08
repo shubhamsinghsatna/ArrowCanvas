@@ -61,5 +61,4 @@ overflow, oversized hint-glow arrowhead, practice title, canvas layer.
 ## Not yet verified (requires hardware or external setup)
 
 Real-device frame rate / memory / thermal on budget phones, touch feel, haptics, notifications permission,
-Android share sheet, back button, safe areas on notched devices, AdMob SDK + UMP consent with test ads (plugin not
-installed in this environment), signed release upload.
+Android share sheet, back button, safe areas on notched devices, LevelPlay ads on a device with test devices / Test Suite, signed release upload.

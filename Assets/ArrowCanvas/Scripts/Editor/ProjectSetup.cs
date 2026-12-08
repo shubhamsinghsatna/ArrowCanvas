@@ -9,6 +9,9 @@ using UnityEditor.Build;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
+#if ARROWCANVAS_URP
+using UnityEngine.Rendering.Universal;
+#endif
 
 namespace ArrowCanvas.EditorTools
 {
@@ -26,6 +29,10 @@ namespace ArrowCanvas.EditorTools
         public const string ConfigPath = ResourcesDir + "/ArrowCanvasConfig.asset";
         public const string AdsConfigPath = ResourcesDir + "/AdsConfig.asset";
         public const string MaterialPath = Root + "/Materials/ArrowStroke.mat";
+        public const string SpriteMaterialPath = Root + "/Materials/SpriteUnlit.mat";
+        public const string RenderingDir = Root + "/Rendering";
+        public const string UrpAssetPath = RenderingDir + "/ArrowCanvas_URP.asset";
+        public const string UrpRendererPath = RenderingDir + "/ArrowCanvas_URP_Renderer.asset";
         public const string MainScenePath = Root + "/Scenes/Main.unity";
         public const string DemoScenePath = Root + "/Scenes/Phase1Demo.unity";
         public const string PackageName = "in.tfptechnologies.arrowcanvas";
@@ -74,6 +81,8 @@ namespace ArrowCanvas.EditorTools
         public static void RunAll(bool generateContent)
         {
             ConfigurePlayerSettings();
+            ConfigureInputHandling();
+            ConfigureRenderPipeline();
             ImportTmpEssentials();
             ReimportArt();
             CreateMaterial();
@@ -130,7 +139,7 @@ namespace ArrowCanvas.EditorTools
             {
                 QualitySettings.SetQualityLevel(i, false);
                 QualitySettings.antiAliasing = 0; // arrows use analytic shader AA
-                QualitySettings.shadows = ShadowQuality.Disable;
+                QualitySettings.shadows = UnityEngine.ShadowQuality.Disable;
                 QualitySettings.vSyncCount = 0;
                 QualitySettings.realtimeReflectionProbes = false;
             }
@@ -181,6 +190,119 @@ namespace ArrowCanvas.EditorTools
             AssetDatabase.ImportAsset(Root + "/Art", ImportAssetOptions.ImportRecursive | ImportAssetOptions.ForceUpdate);
         }
 
+        // ------------------------------------------------------------------ render pipeline
+
+        /// <summary>
+        /// Universal Render Pipeline (the Built-In pipeline is deprecated from Unity 6.5). The game is unlit 2D: one
+        /// forward renderer with lighting, shadows, HDR, MSAA and depth/opaque textures off, SRP batcher on. The UI is
+        /// drawn by a UI camera stacked on the board camera (see ScreenManager), not by the overlay-canvas path.
+        /// </summary>
+        [MenuItem("ArrowCanvas/Setup/Configure Render Pipeline (URP)", priority = 5)]
+        public static void ConfigureRenderPipeline()
+        {
+#if ARROWCANVAS_URP
+            Directory.CreateDirectory(RenderingDir);
+            var rendererData = AssetDatabase.LoadAssetAtPath<UniversalRendererData>(UrpRendererPath);
+            if (rendererData == null)
+            {
+                rendererData = ScriptableObject.CreateInstance<UniversalRendererData>();
+                AssetDatabase.CreateAsset(rendererData, UrpRendererPath);
+            }
+            var asset = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(UrpAssetPath);
+            if (asset == null)
+            {
+                asset = UniversalRenderPipelineAsset.Create(rendererData);
+                AssetDatabase.CreateAsset(asset, UrpAssetPath);
+            }
+            asset.msaaSampleCount = 1;
+            asset.supportsHDR = false;
+            asset.supportsCameraDepthTexture = false;
+            asset.supportsCameraOpaqueTexture = false;
+            asset.renderScale = 1f;
+            asset.shadowDistance = 0f;
+            asset.useSRPBatcher = true;
+            var so = new SerializedObject(asset);
+            SetInt(so, "m_MainLightRenderingMode", (int)LightRenderingMode.Disabled);
+            SetInt(so, "m_AdditionalLightsRenderingMode", (int)LightRenderingMode.Disabled);
+            SetBool(so, "m_MainLightShadowsSupported", false);
+            SetBool(so, "m_AdditionalLightShadowsSupported", false);
+            SetBool(so, "m_SoftShadowsSupported", false);
+            SetBool(so, "m_SupportsTerrainHoles", false);
+            so.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(asset);
+            EditorUtility.SetDirty(rendererData);
+
+            GraphicsSettings.defaultRenderPipeline = asset;
+            int current = QualitySettings.GetQualityLevel();
+            for (int i = 0; i < QualitySettings.names.Length; i++)
+            {
+                QualitySettings.SetQualityLevel(i, false);
+                QualitySettings.renderPipeline = asset;
+            }
+            QualitySettings.SetQualityLevel(current, true);
+
+            CreateSpriteMaterial();
+            var cfg = AssetDatabase.LoadAssetAtPath<GameConfig>(ConfigPath);
+            if (cfg != null)
+            {
+                cfg.spriteMaterial = AssetDatabase.LoadAssetAtPath<Material>(SpriteMaterialPath);
+                EditorUtility.SetDirty(cfg);
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log("[Setup] Universal Render Pipeline assigned (unlit 2D profile).");
+#else
+            Debug.LogWarning("[Setup] URP package (com.unity.render-pipelines.universal) is not installed.");
+#endif
+        }
+
+#if ARROWCANVAS_URP
+        private static void SetInt(SerializedObject so, string name, int value)
+        {
+            var p = so.FindProperty(name);
+            if (p != null) p.intValue = value;
+            else Debug.LogWarning("[Setup] URP property not found: " + name);
+        }
+
+        private static void SetBool(SerializedObject so, string name, bool value)
+        {
+            var p = so.FindProperty(name);
+            if (p != null) p.boolValue = value;
+            else Debug.LogWarning("[Setup] URP property not found: " + name);
+        }
+
+        public static void CreateSpriteMaterial()
+        {
+            var shader = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default");
+            if (shader == null) throw new Exception("URP Sprite-Unlit-Default shader not found.");
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(SpriteMaterialPath);
+            if (mat == null)
+            {
+                mat = new Material(shader) { name = "SpriteUnlit" };
+                AssetDatabase.CreateAsset(mat, SpriteMaterialPath);
+            }
+            mat.shader = shader;
+            EditorUtility.SetDirty(mat);
+        }
+#endif
+
+        // ------------------------------------------------------------------ input
+
+        /// <summary>Input System package only (the legacy Input Manager is marked for deprecation).</summary>
+        [MenuItem("ArrowCanvas/Setup/Configure Input (Input System)", priority = 6)]
+        public static void ConfigureInputHandling()
+        {
+            var settings = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset");
+            if (settings == null || settings.Length == 0) return;
+            var so = new SerializedObject(settings[0]);
+            var handler = so.FindProperty("activeInputHandler");
+            if (handler != null && handler.intValue != 1)
+            {
+                handler.intValue = 1; // 0 = Input Manager, 1 = Input System package, 2 = both
+                so.ApplyModifiedPropertiesWithoutUndo();
+                Debug.Log("[Setup] Active input handling set to the Input System package (editor restart needed when interactive).");
+            }
+        }
+
         public static void CreateMaterial()
         {
             Directory.CreateDirectory(Path.GetDirectoryName(MaterialPath));
@@ -216,6 +338,7 @@ namespace ArrowCanvas.EditorTools
                 AssetDatabase.CreateAsset(cfg, ConfigPath);
             }
             cfg.arrowMaterial = AssetDatabase.LoadAssetAtPath<Material>(MaterialPath);
+            cfg.spriteMaterial = AssetDatabase.LoadAssetAtPath<Material>(SpriteMaterialPath);
             cfg.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
             cfg.sprites = new List<NamedSprite>();
             void AddSprite(string name, string path)

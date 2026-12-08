@@ -1,10 +1,20 @@
 # Development Status
 
-Engine: **Unity 6000.0.73f1 (Unity 6 LTS)**, built-in 2D renderer (no lighting needed; cheaper than URP on budget
-GPUs), Gamma colour space, legacy Input Manager, IL2CPP ARMv7+ARM64, min SDK 26, target SDK auto (36 installed).
-Packages: `com.unity.ugui 2.0.0` (uGUI + TextMeshPro), `com.unity.test-framework 1.6.0`,
-`com.unity.mobile.notifications 2.4.3`, `com.unity.2d.sprite`, IDE integrations. Google Mobile Ads: optional, see
-`Docs/ADMOB_SETUP.md`. Code: Logic 23 files / ~3.0k lines, Runtime 40 / ~7.3k, Editor 9 / ~1.7k, Tests 9 / ~1.8k.
+Engine: **Unity 6000.6.10f1** (built originally on 6000.0.73f1). Rendering: **Universal Render Pipeline 17.6** (2026-12-08), unlit 2D profile
+(forward; lights, shadows, HDR, MSAA, depth/opaque textures off; SRP batcher on; `Assets/ArrowCanvas/Rendering`,
+assigned automatically). The UI canvas is drawn by a UI camera stacked on the board camera, because URP's
+overlay-canvas path drew nothing on an Adreno 619 / Vulkan test phone in the first attempt. The arrow shader keeps a
+Built-In fallback SubShader. 🟡 To verify on device. Input: **Input System
+1.20** (enhanced touch, Input System UI module) replacing the deprecated Input Manager. Gamma colour space,
+IL2CPP ARMv7+ARM64, min SDK 26, target SDK auto (36 installed).
+Arrow look (2026-12-08): smaller arrows (half width 0.11, head 0.32 × 0.27, rounder heads `_HeadRound` 0.085) with
+candy gloss shading (top-left highlight from a world-space dome normal in UV2). Eyes were tried and removed at the
+user's request. Old-format plugin .meta files from the Firebase package are re-saved automatically by
+`Editor/PluginMetaUpgrader.cs` (menu ArrowCanvas > Setup > Upgrade Old Plugin Meta Files).
+Packages: `com.unity.inputsystem 1.20.2`, `com.unity.ugui 2.6.0`
+(uGUI + TextMeshPro), `com.unity.services.levelplay 9.7.0` (ads, see `Docs/LEVELPLAY_SETUP.md`),
+`com.unity.mobile.notifications 2.5.0`, `com.unity.test-framework 1.8.0`, `com.unity.2d.sprite`, IDE integrations.
+Code: Logic 23 files / ~3.0k lines, Runtime 40 / ~7.3k, Editor 9 / ~1.7k, Tests 9 / ~1.8k.
 
 Legend: ✅ done & verified in this environment · 🟡 implemented, needs device/external verification · ⬜ not done
 
@@ -22,7 +32,7 @@ Legend: ✅ done & verified in this environment · 🟡 implemented, needs devic
 ## Phase 3 – Campaign
 - ✅ 8 intro levels (3 hand-authored + 5 generated, each with tutorial text) + 24 × 8 chapters, pattern B,B,I,I,I,A,A,E
 - ✅ Exactly 200 bundled level files, all solver-verified (`Docs/CONTENT_VALIDATION.md`: PASSED, 0 errors, 0 warnings)
-- ✅ Difficulty rises across chapters (mean score 178 → 654; boards 7×9 → 21×26, 3 → 101 arrows)
+- ✅ Difficulty rises across chapters; harder curve since 2026-12-04 (chapter mean score 247 → 754, was 179 → 655; arrows free at start about 35 % → 15 %; boards 8×11 → 22×26, 19 → 106 arrows). Levels 1–8 unchanged.
 - ✅ Chapter map, level select, stars / best time / mistakes / hints per level, unlocking, replay
 - 🟡 Chapter 15 & 22 picture finales score slightly below their chapter's Advanced levels (thin silhouettes); acceptable, can be hand-tuned
 
@@ -46,10 +56,15 @@ Legend: ✅ done & verified in this environment · 🟡 implemented, needs devic
 - ✅ Localization architecture (307 EN strings, no hard-coded UI text); 🟡 Hindi scaffold hidden until a Devanagari font + native review
 - ✅ Statistics + 13 achievements; local save with atomic writes, backup recovery, migrations, export/import, reset
 
-## Phase 7 – AdMob
-- ✅ `IAdsService`, `EditorMockAdsService`, `NullAdsService`, `AdMobAdsService`, `AdPlacementController`, `AdRewardCoordinator` (idempotent ledger), `AdFrequencyLimiter`, `ConsentManager` (UMP)
+## Phase 7 – Ads (Unity LevelPlay)
+- ✅ `IAdsService`, `EditorMockAdsService`, `NullAdsService`, `LevelPlayAdsService` (+ `RewardedShowFlow`), `AdPlacementController`, `AdRewardCoordinator` (idempotent ledger), `AdFrequencyLimiter`, `ConsentManager` (UMP)
 - ✅ Rewarded: extra chance, hint, double coins, daily bonus · Interstitial pacing rules · menu-only banners
-- 🟡 `AdMobAdsService`/UMP code is compiled only when the plugin is installed — **not compiled or device-tested here** (plugin not downloaded). Install per `Docs/ADMOB_SETUP.md` and verify with test ads.
+- 🟡 LevelPlay 9.7.0 integrated (rewarded, interstitial, menu banner with layout inset, US do-not-sell toggle); compiled and unit-tested in the editor — **not yet device-tested**. Networks: ironSource Ads, Unity Ads, AdMob (App ID set; see `Docs/LEVELPLAY_SETUP.md`).
+
+## Analytics & Remote Config (Firebase)
+- ✅ `GameAnalytics` events (levels, hints, rewarded/interstitial ads, ad revenue from LevelPlay impressions, daily, pictures, purchases, update prompts), player opt-out in Privacy; console logging until the SDK is installed
+- ✅ Remote Config store-update prompts (`update_latest_version` optional / `update_min_version` required), rules unit-tested (`UpdatePolicyTests`), shown on menus only
+- 🟡 Firebase SDK not imported yet and the Firebase-specific code is not compiled until it is: follow `Docs/FIREBASE_SETUP.md`, then verify in DebugView
 
 ## Phase 8 – Android release prep
 - ✅ Player settings (portrait, IL2CPP, ARM64, SDK levels, icons incl. adaptive, splash colours/logo, AAB)

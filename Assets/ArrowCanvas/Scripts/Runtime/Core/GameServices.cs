@@ -1,5 +1,7 @@
 using System;
 using ArrowCanvas.Ads;
+using ArrowCanvas.Analytics;
+using ArrowCanvas.RemoteConfig;
 using ArrowCanvas.Modes;
 using ArrowCanvas.Progression;
 using ArrowCanvas.Services;
@@ -86,6 +88,9 @@ namespace ArrowCanvas.Core
         public AdsManager Ads { get; private set; }
         public NotificationService Notifications { get; private set; }
         public GameStateMachine State { get; private set; }
+        public GameAnalytics Analytics { get; private set; }
+        public IRemoteConfig RemoteConfig { get; private set; }
+        public UpdateChecker Updates { get; private set; }
 
         public static GameServices Create(MonoBehaviour host, IClock clock = null, SaveManager save = null)
         {
@@ -113,7 +118,10 @@ namespace ArrowCanvas.Core
             s.Journey = new JourneyManager(s.Content, s.Campaign);
             s.Daily = new DailyChallengeManager(s.Content, s.Save, s.Clock);
             s.Pictures = new PicturePuzzleManager(s.Content, s.Save);
-            s.Ads = new AdsManager(host, data.ads, s.Clock, () => s.Save.Save());
+            s.Analytics = new GameAnalytics(CreateAnalytics());
+            s.Ads = new AdsManager(host, data.ads, s.Clock, () => s.Save.Save(), s.Analytics);
+            s.RemoteConfig = CreateRemoteConfig();
+            s.Updates = new UpdateChecker(s.RemoteConfig, s.Save, s.Clock, s.Analytics);
             s.Notifications = new NotificationService();
             s.Notifications.Initialize();
             s.Save.DataReplaced += _ => s.OnDataReplaced();
@@ -130,11 +138,34 @@ namespace ArrowCanvas.Core
             Theme.Apply(data.themes.selected, data.settings.highContrast);
             Audio.Init(Config, data.settings);
             Haptics = new HapticManager(data.settings);
-            Ads = new AdsManager(Audio, data.ads, Clock, () => Save.Save());
+            Ads = new AdsManager(Audio, data.ads, Clock, () => Save.Save(), Analytics);
             PushUIContext();
             Events.Publish(new ProgressChangedEvent());
             Events.Publish(new CoinsChangedEvent { Coins = data.profile.coins });
         }
+
+        /// <summary>Firebase Analytics on devices when the SDK is installed; console logging otherwise.</summary>
+        private static IAnalyticsService CreateAnalytics()
+        {
+#if ARROWCANVAS_FIREBASE_ANALYTICS && !UNITY_EDITOR
+            return new FirebaseAnalyticsService();
+#else
+            return new LogAnalyticsService();
+#endif
+        }
+
+        private static IRemoteConfig CreateRemoteConfig()
+        {
+#if ARROWCANVAS_FIREBASE_REMOTECONFIG && !UNITY_EDITOR
+            return new FirebaseRemoteConfigService();
+#else
+            return new DefaultRemoteConfig();
+#endif
+        }
+
+        /// <summary>Privacy choices for analytics: the player's toggle and the US "do not sell/share" opt-out.</summary>
+        public void ApplyAnalyticsPrivacy() =>
+            Analytics.Service.ApplyPrivacy(Save.Data.settings.analyticsEnabled, !Save.Data.ads.doNotSell);
 
         public void PushUIContext()
         {

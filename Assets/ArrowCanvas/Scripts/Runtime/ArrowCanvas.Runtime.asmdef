@@ -5,7 +5,11 @@
         "ArrowCanvas.Logic",
         "Unity.TextMeshPro",
         "UnityEngine.UI",
-        "Unity.Notifications.Android"
+        "Unity.Notifications.Android",
+        "Unity.LevelPlay",
+        "Unity.InputSystem",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
@@ -24,6 +28,16 @@
             "name": "com.unity.mobile.notifications",
             "expression": "",
             "define": "ARROWCANVAS_NOTIFICATIONS"
+        },
+        {
+            "name": "com.unity.services.levelplay",
+            "expression": "",
+            "define": "ARROWCANVAS_LEVELPLAY"
+        },
+        {
+            "name": "com.unity.render-pipelines.universal",
+            "expression": "",
+            "define": "ARROWCANVAS_URP"
         }
     ],
     "noEngineReferences": false

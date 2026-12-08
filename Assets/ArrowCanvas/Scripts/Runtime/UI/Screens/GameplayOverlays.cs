@@ -174,6 +174,7 @@ namespace ArrowCanvas.UI.Screens
             }
             int total = reward.Total;
             UITween.Run(_coins.gameObject, 0.8f, t => _coins.text = "+" + Mathf.RoundToInt(total * t));
+            if (reward.Stars > 0) ConfettiBurst.Play(Root, new Vector2(0f, 260f), CelebrationColors(), reward.Perfect ? 64 : 42);
             if (total > 0) Services.Audio.Play(Sfx.Coin);
             var parts = new List<string> { loc.Format("complete.time", loc.FormatTime(_result.TimeMs)) };
             parts.Add(reward.Perfect ? loc.Get("complete.accuracy_perfect") : loc.Format("complete.accuracy", _result.Mistakes, _result.HintsUsed));
@@ -188,6 +189,14 @@ namespace ArrowCanvas.UI.Screens
                 nextLabel.Key = hasNext ? "complete.next" : "complete.continue";
                 nextLabel.Refresh();
             }
+        }
+
+        /// <summary>Confetti in the theme's arrow colours plus the reward gold.</summary>
+        public static Color[] CelebrationColors()
+        {
+            var p = UIContext.Palette;
+            if (p == null) return new[] { Color.white };
+            return new[] { p.ArrowColor(0), p.ArrowColor(1), p.ArrowColor(2), p.ArrowColor(3), p.ArrowColor(4), p.Reward };
         }
 
         private void OnDouble()
@@ -301,6 +310,7 @@ namespace ArrowCanvas.UI.Screens
                 ? loc.Get(_result.Mode == LevelMode.Daily ? "reveal.special_unlocked" : "reveal.unlocked")
                 : loc.Get("reveal.already");
             Services.Audio.Play(Sfx.PictureUnlock);
+            ConfettiBurst.Play(Root, new Vector2(0f, 120f), LevelCompleteOverlay.CelebrationColors(), 70);
             var art = _art.gameObject;
             var ring = _ring.gameObject;
             UITween.Run(art, 0.7f, t => art.transform.localScale = Vector3.one * UITween.EaseOutBack(t));

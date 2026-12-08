@@ -3,7 +3,7 @@
 Offline 2D curved-arrow escape puzzle for Android (portrait), built with **Unity 6000.6.10f1** (originally 6000.0.73f1).
 Tap arrows whose exit path is clear; winding arrows glide out like ribbons. Three modes: **Classic Journey** (200
 bundled, solver-verified levels), **Daily Challenge** (deterministic per local date) and **Picture Puzzles**
-(25 silhouette milestones with collectible reveals). Monetized with optional Google AdMob ads.
+(25 silhouette milestones with collectible reveals). Monetized with ads through Unity LevelPlay (optional rewarded ads, paced interstitials, menu banners).
 
 ## Quick start
 
@@ -40,16 +40,17 @@ Assets/ArrowCanvas/
   Resources/            ArrowCanvasConfig, AdsConfig, Levels/Campaign (200 json), Levels/DailyFallback (7),
                         Pictures/picture_catalog.json, Localization/en.json + hi.json
   Scenes/               Main.unity (build scene), Phase1Demo.unity
-  Shaders/              ArrowStroke.shader (analytic anti-aliased strokes)
+  Shaders/              ArrowStroke.shader (analytic anti-aliased strokes; URP + Built-In fallback)
+  Rendering/            URP pipeline asset + renderer (Setup > Configure Render Pipeline (URP); auto-assigned)
   Scripts/Logic/        pure C# (no UnityEngine): puzzle model, solver, generator, difficulty, campaign plan,
                         daily challenge, economy rules, save data + migrations       -> ArrowCanvas.Logic.asmdef
   Scripts/Runtime/      Core, Services, Ads, Progression, Modes, Puzzle (rendering/input), Gameplay, UI
   Scripts/Editor/       setup, import rules, silhouette importer, bulk generator, validator, level editor, build
   Tests/EditMode, Tests/PlayMode
-Docs/                   architecture, schema, AdMob setup, content reports, screenshots
+Docs/                   architecture, schema, LevelPlay ads setup, content reports, screenshots
 Tools/build_localization.py   source of the localization tables
 Tools/icons/                  redrawn icon SVGs + build_icons.sh (macOS sips) → Art/Generated/Icons
 ```
 
 See `DEVELOPMENT_STATUS.md`, `ASSET_MANIFEST.md`, `TEST_RESULTS.md`, `RELEASE_CHECKLIST.md`, `Docs/ARCHITECTURE.md`,
-`Docs/LEVEL_SCHEMA.md` and `Docs/ADMOB_SETUP.md`.
+`Docs/LEVEL_SCHEMA.md`, `Docs/LEVELPLAY_SETUP.md` and `Docs/FIREBASE_SETUP.md`.

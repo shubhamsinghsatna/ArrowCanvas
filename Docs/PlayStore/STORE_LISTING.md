@@ -56,7 +56,7 @@ Relax, think, and escape. How many perfect clears can you collect?
 ```
 
 > Keep claims accurate if you change the game: level count (200), pictures (25), themes (6), offline play.
-> When AdMob is added you may add: "Free to play. Optional ads give bonus rewards." Never claim "no ads" once ads exist.
+> The ads build (LevelPlay) must add to the full description: "Free to play. Optional ads give bonus rewards." Never claim "no ads" once ads exist.
 
 ---
 
@@ -93,14 +93,15 @@ Screenshots are in-engine renders of the real game. Replace them with captures f
 | Section | Answer |
 |---|---|
 | Privacy policy | https://shubhamsinghsatna.github.io/ArrowCanvas/privacy-policy.html |
-| Ads | **No** for this build (the AdMob plugin is not installed yet). Change to **Yes** in the release where AdMob is added. |
+| Ads | **Yes** from the LevelPlay build on (version code 2+). The first upload without ads may say No. |
 | App access | All functionality available without special access |
 | Content rating (IARC questionnaire) | Category "Puzzle/Game"; answer **No** to violence, fear, sexuality, language, drugs, gambling, user interaction, sharing location, digital purchases. Expected rating: **Everyone / PEGI 3 / IARC 3+** |
 | Target audience | **13 and over** (e.g. 13–15, 16–17, 18+). Choosing under-13 brings Families policy requirements for ads. |
 | News app | No |
 | COVID-19 tracing | No |
 | Data safety (build without ads) | **No data collected, no data shared.** Data is not encrypted in transit (no network use) → answer as not applicable; users can't request deletion because nothing leaves the device (uninstall deletes it). |
-| Data safety (once AdMob is added) | Collected & shared for **Advertising/marketing** and **Analytics/Fraud prevention**: *Device or other IDs* (advertising ID), *App info and performance* (crash logs, diagnostics), *Approximate location* (from IP, by Google). Processed by Google Mobile Ads SDK; encrypted in transit: Yes; deletion: via Google ad settings. Follow Google's AdMob Data safety guide when you add the SDK. |
+| Data safety (LevelPlay build) | Collected & shared for **Advertising or marketing**, **Analytics** and **Fraud prevention, security and compliance**: *Device or other IDs* (advertising ID / app set ID), *App info and performance* (crash logs, diagnostics), *App activity* (ad interactions), *Approximate location* (from IP). Processed by the ad SDKs (Unity LevelPlay, Unity Ads, ironSource Ads, Google Mobile Ads via the AdMob adapter); encrypted in transit: Yes; deletion: users manage it through the networks' controls and the device ad settings. Cross-check with Unity's and Google's current Data safety guidance for the exact SDK versions you ship. |
+| Data safety (Firebase, once installed) | Add: **App activity** (app interactions) and **App info and performance** (diagnostics), **Device or other IDs** (Firebase app-instance ID); purpose **Analytics**; collected, not shared for advertising by Firebase; users can turn analytics off in the app. See `Docs/FIREBASE_SETUP.md`. |
 | Government app / Financial features / Health | No |
 
 ## Release notes for 1.0.0 (max 500)

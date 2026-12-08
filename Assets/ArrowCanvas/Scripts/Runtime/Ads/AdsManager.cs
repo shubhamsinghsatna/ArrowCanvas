@@ -1,4 +1,5 @@
 using System;
+using ArrowCanvas.Analytics;
 using ArrowCanvas.Core;
 using ArrowCanvas.Economy;
 using ArrowCanvas.Persistence;
@@ -38,11 +39,13 @@ namespace ArrowCanvas.Ads
         private readonly RewardLedger _ledger;
         private readonly AdFrequencyLimiter _limiter;
         private readonly Action _persist;
+        private readonly GameAnalytics _analytics;
         private bool _inFlight;
         private int _nonce;
 
-        public AdRewardCoordinator(IAdsService ads, RewardLedger ledger, AdFrequencyLimiter limiter, Action persist)
+        public AdRewardCoordinator(IAdsService ads, RewardLedger ledger, AdFrequencyLimiter limiter, Action persist, GameAnalytics analytics = null)
         {
+            _analytics = analytics;
             _ads = ads;
             _ledger = ledger;
             _limiter = limiter;
@@ -58,20 +61,24 @@ namespace ArrowCanvas.Ads
             string tx = $"{placement}|{contextKey}";
             if (_ledger.WasGranted(tx))
             {
+                Debug.Log($"[Ads] {placement}: already rewarded for '{contextKey}', not shown again.");
                 onNotGranted?.Invoke(RewardedOutcome.Unavailable);
                 return;
             }
             if (_inFlight || !_ads.IsRewardedReady)
             {
+                Debug.Log($"[Ads] {placement}: no rewarded ad ready ({(_inFlight ? "another ad is showing" : "not loaded")}).");
                 _ads.LoadRewarded();
                 onNotGranted?.Invoke(RewardedOutcome.Unavailable);
                 return;
             }
+            Debug.Log($"[Ads] {placement}: showing rewarded ad.");
             _inFlight = true;
             _nonce++;
             _ads.ShowRewarded(outcome =>
             {
                 _inFlight = false;
+                _analytics?.RewardedAd(placement, outcome);
                 _limiter.RewardedShown();
                 if (outcome == RewardedOutcome.Rewarded && _ledger.TryMarkGranted(tx))
                 {
@@ -95,10 +102,12 @@ namespace ArrowCanvas.Ads
         private readonly IAdsService _ads;
         private readonly AdFrequencyLimiter _limiter;
         private readonly AdsConfig _config;
+        private readonly GameAnalytics _analytics;
         private bool _bannerWanted;
 
-        public AdPlacementController(IAdsService ads, AdFrequencyLimiter limiter, AdsConfig config)
+        public AdPlacementController(IAdsService ads, AdFrequencyLimiter limiter, AdsConfig config, GameAnalytics analytics = null)
         {
+            _analytics = analytics;
             _ads = ads;
             _limiter = limiter;
             _config = config;
@@ -109,6 +118,7 @@ namespace ArrowCanvas.Ads
         {
             _limiter.LevelCompleted();
             var decision = _limiter.Check(completedCampaignLevels, true);
+            Debug.Log($"[Ads] Level end: interstitial {decision}, {(_ads.IsInterstitialReady ? "ad ready" : "no ad loaded")}.");
             if (decision != InterstitialDecision.Allowed || !_ads.IsInterstitialReady)
             {
                 if (decision == InterstitialDecision.Allowed) _ads.LoadInterstitial();
@@ -116,6 +126,7 @@ namespace ArrowCanvas.Ads
                 return;
             }
             _limiter.InterstitialShown();
+            _analytics?.InterstitialShown();
             _ads.ShowInterstitial(onDone);
         }
 
@@ -140,26 +151,67 @@ namespace ArrowCanvas.Ads
         public AdPlacementController Placements { get; }
         public AdsConfig Config { get; }
         public bool Initialized => Service.IsInitialized;
+        private readonly AdsSave _save;
 
-        public AdsManager(MonoBehaviour host, AdsSave save, IClock clock, Action persist)
+        /// <summary>US privacy choice ("Do not sell or share my personal information"), persisted and applied live.</summary>
+        public bool DoNotSell
+        {
+            get => _save.doNotSell;
+            set
+            {
+                _save.doNotSell = value;
+                ApplyPrivacy();
+            }
+        }
+
+        private void ApplyPrivacy()
+        {
+            if (Service is IAdsPrivacy privacy) privacy.ApplyPrivacy(_save.doNotSell, Config.tagForChildDirectedTreatment);
+        }
+
+        public AdsManager(MonoBehaviour host, AdsSave save, IClock clock, Action persist, GameAnalytics analytics = null)
         {
             Config = AdsConfig.Load();
-#if ARROWCANVAS_ADMOB && !UNITY_EDITOR
-            Service = new AdMobAdsService(Config);
-#elif UNITY_EDITOR
+            _save = save;
+#if UNITY_EDITOR
             Service = new EditorMockAdsService(host, Config);
+#elif ARROWCANVAS_LEVELPLAY && UNITY_ANDROID
+            Service = new LevelPlayAdsService(host, Config);
 #else
             Service = new NullAdsService();
 #endif
             Consent = new ConsentManager(save);
-            Limiter = new AdFrequencyLimiter(Config.frequency, save.frequency, clock);
-            Rewards = new AdRewardCoordinator(Service, new RewardLedger(save.grantedTransactions), Limiter, persist);
-            Placements = new AdPlacementController(Service, Limiter, Config);
+            Limiter = new AdFrequencyLimiter(EffectiveFrequency(Config), save.frequency, clock);
+            Rewards = new AdRewardCoordinator(Service, new RewardLedger(save.grantedTransactions), Limiter, persist, analytics);
+            Placements = new AdPlacementController(Service, Limiter, Config, analytics);
+            if (analytics != null && Service is IAdRevenueSource revenue)
+                revenue.ImpressionRevenue += r => analytics.AdImpression(r.Network, r.Format, r.AdUnitName, r.Placement, r.RevenueUsd);
+        }
+
+        /// <summary>
+        /// The configured pacing, except in development builds on a device with relaxed pacing enabled: then an
+        /// interstitial may follow every completed level, so testers see one without playing ten levels first.
+        /// </summary>
+        public static AdFrequencyConfig EffectiveFrequency(AdsConfig config)
+        {
+            if (config.relaxedInterstitialPacingInDevelopmentBuilds && Debug.isDebugBuild && !Application.isEditor)
+            {
+                Debug.Log("[Ads] Development build: relaxed interstitial pacing (after every completed level).");
+                return new AdFrequencyConfig
+                {
+                    minCompletedCampaignLevels = 0,
+                    minLevelsBetweenInterstitials = 1,
+                    minSecondsBetweenInterstitials = 0,
+                    quietSecondsAfterRewarded = 0
+                };
+            }
+            return config.frequency;
         }
 
         /// <summary>Consent first, then SDK init. Gameplay starts regardless; ads simply stay unavailable on failure.</summary>
         public void Start(Action<bool> onReady = null)
         {
+            ApplyPrivacy(); // privacy flags must be set before the SDK initialises
             Consent.Gather(canRequest =>
             {
                 if (!canRequest)

@@ -98,39 +98,46 @@ namespace ArrowCanvas.Content
             if (slot.IsPicture)
             {
                 // Square board; the builder enlarges it until the silhouette holds PictureTargetCells(slot) cells.
-                int size = 11 + c * 11 / 23;                       // starting size 11 .. 22
-                Set(s, size, size, 2, 3 + c / 5, 35 + c, 97, 82);
-                s.MinLongestChain = 4 + c / 3;
-                s.MaxAttempts = 14;
+                int size = 12 + c * 11 / 23;                       // starting size 12 .. 23
+                // Short arrows keep the arrow count (and difficulty) high once the board reaches its 26x26 cap.
+                Set(s, size, size, 2, 3 + c / 6, 40 + c, 98, 84);
+                s.MinLongestChain = 5 + c / 3;
+                s.MaxInitialFreePercent = 40;
+                s.MaxAttempts = 16;
                 return s;
             }
 
+            // Harder curve (2026-12): fewer arrows free at the start, longer dependency chains, denser and slightly
+            // larger boards from the first chapter on, while difficulty still rises steadily to chapter 24.
             int tierIndex = (int)slot.Tier;                          // 0..2 for regular chapter levels
-            int width = 7 + c * 12 / 23 + tierIndex;                 // 7 .. 21
+            int width = Math.Min(22, 8 + c * 13 / 23 + tierIndex);   // 8 .. 22
             int height = Math.Min(26, width + width / 4 + 1);
-            int maxLen = 3 + c / 3 + tierIndex;                      // 3 .. 12
-            int turn = Math.Min(75, 15 + c * 2 + tierIndex * 8);
+            int maxLen = 4 + c / 3 + tierIndex;                      // 4 .. 13
+            int turn = Math.Min(80, 25 + c * 2 + tierIndex * 8);
             int fill;
             switch (slot.Tier)
             {
-                case DifficultyTier.Beginner: fill = Math.Min(85, 62 + c); break;
-                case DifficultyTier.Intermediate: fill = Math.Min(92, 72 + c); break;
-                default: fill = Math.Min(96, 80 + c); break;
+                case DifficultyTier.Beginner: fill = Math.Min(90, 72 + c); break;
+                case DifficultyTier.Intermediate: fill = Math.Min(95, 80 + c); break;
+                default: fill = Math.Min(97, 86 + c); break;
             }
-            Set(s, width, height, 2, maxLen, turn, fill, fill - 15);
+            Set(s, width, height, 2, maxLen, turn, fill, fill - 12);
+            s.MaxAttempts = 14;
             switch (slot.Tier)
             {
                 case DifficultyTier.Beginner:
-                    s.OutwardBiasPercent = Math.Max(0, 50 - c * 2);
-                    s.MinInitialFreePercent = 15;
+                    s.OutwardBiasPercent = Math.Max(0, 30 - c * 2);
+                    s.MinLongestChain = 2 + c / 6;
+                    s.MaxInitialFreePercent = Math.Max(30, 50 - c);
                     break;
                 case DifficultyTier.Intermediate:
-                    s.OutwardBiasPercent = Math.Max(0, 25 - c);
-                    s.MinLongestChain = 2 + c / 6;
+                    s.OutwardBiasPercent = Math.Max(0, 10 - c);
+                    s.MinLongestChain = 3 + c / 5;
+                    s.MaxInitialFreePercent = Math.Max(24, 38 - c);
                     break;
                 default:
-                    s.MinLongestChain = 3 + c / 4;
-                    s.MaxInitialFreePercent = 45;
+                    s.MinLongestChain = 4 + c / 3;
+                    s.MaxInitialFreePercent = Math.Max(18, 28 - c / 2);
                     break;
             }
             return s;
@@ -140,7 +147,7 @@ namespace ArrowCanvas.Content
 
         /// <summary>Playable cells inside the silhouette for a picture slot (grows across chapters).</summary>
         public static int PictureTargetCells(LevelSlot slot) =>
-            slot.IsTutorial ? 55 : 80 + slot.ChapterIndex * 17;     // 80 .. 471
+            slot.IsTutorial ? 55 : 95 + slot.ChapterIndex * 17;     // 95 .. 486
 
         private static void Set(GeneratorSettings s, int w, int h, int minLen, int maxLen, int turn, int fill, int minFill)
         {
@@ -160,14 +167,14 @@ namespace ArrowCanvas.Content
         public static int TargetScore(LevelSlot slot)
         {
             if (slot.IsTutorial) return 30 + slot.LevelNumber * 12;
-            int chapterBase = 90 + slot.ChapterIndex * 22;
+            int chapterBase = 130 + slot.ChapterIndex * 26;
             int tierBonus;
             switch (slot.Tier)
             {
-                case DifficultyTier.Beginner: tierBonus = slot.Offset * 8; break;
-                case DifficultyTier.Intermediate: tierBonus = 40 + (slot.Offset - 2) * 10; break;
-                case DifficultyTier.Advanced: tierBonus = 85 + (slot.Offset - 5) * 15; break;
-                default: tierBonus = 130; break;
+                case DifficultyTier.Beginner: tierBonus = slot.Offset * 12; break;
+                case DifficultyTier.Intermediate: tierBonus = 55 + (slot.Offset - 2) * 14; break;
+                case DifficultyTier.Advanced: tierBonus = 115 + (slot.Offset - 5) * 20; break;
+                default: tierBonus = 170; break;
             }
             return chapterBase + tierBonus;
         }

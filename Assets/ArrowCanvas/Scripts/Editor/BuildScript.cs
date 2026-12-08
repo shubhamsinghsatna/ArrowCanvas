@@ -46,8 +46,45 @@ namespace ArrowCanvas.EditorTools
             EditorApplication.Exit(ok ? 0 : 1);
         }
 
+        private const string AdMobAdapterDeps = "Assets/LevelPlay/Editor/ISAdMobAdapterDependencies.xml";
+        private const string MediatedNetworkSettings = "Assets/LevelPlay/Resources/LevelPlayMediatedNetworkSettings.asset";
+
+        /// <summary>
+        /// The Google Mobile Ads SDK (pulled in by LevelPlay's AdMob adapter) crashes the app on launch when the AdMob
+        /// App ID is missing from the manifest. LevelPlay writes it from Mediated Network Settings, so refuse to build
+        /// without it rather than ship a build that cannot start.
+        /// </summary>
+        public static string CheckAdMobAppId()
+        {
+            if (!File.Exists(AdMobAdapterDeps)) return null;
+            var settings = AssetDatabase.LoadAssetAtPath<ScriptableObject>(MediatedNetworkSettings);
+            if (settings != null)
+            {
+                var so = new SerializedObject(settings);
+                bool enabled = so.FindProperty("EnableAdmob")?.boolValue ?? false;
+                string id = so.FindProperty("AdmobAndroidAppId")?.stringValue ?? string.Empty;
+                if (enabled && id.StartsWith("ca-app-pub-") && id.Contains("~")) return null;
+            }
+            return "The LevelPlay AdMob adapter is installed but no AdMob Android App ID is set, so the app would crash on launch.\n\n" +
+                   "Open Ads Mediation > Developer Settings > Mediated Network Settings, tick AdMob and paste the App ID " +
+                   "(ca-app-pub-...~...), or remove the AdMob adapter in Ads Mediation > Network Manager.";
+        }
+
         public static bool Build(bool appBundle, bool development, string outputPath)
         {
+            // URP-only shaders are stripped (and render magenta) when no pipeline asset is assigned.
+            if (!RenderPipelineAutoSetup.EnsureAssigned())
+            {
+                Debug.LogError("[Build] No URP render pipeline asset could be assigned; arrows would render magenta. Run ArrowCanvas > Setup > Configure Render Pipeline (URP).");
+                return false;
+            }
+            string admobProblem = CheckAdMobAppId();
+            if (admobProblem != null)
+            {
+                Debug.LogError("[Build] " + admobProblem);
+                if (!Application.isBatchMode) EditorUtility.DisplayDialog("AdMob App ID missing", admobProblem, "OK");
+                return false;
+            }
             if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
                 EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
             EditorUserBuildSettings.buildAppBundle = appBundle;

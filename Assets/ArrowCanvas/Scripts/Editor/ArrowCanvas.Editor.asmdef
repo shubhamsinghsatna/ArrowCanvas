@@ -6,7 +6,9 @@
         "ArrowCanvas.Runtime",
         "Unity.TextMeshPro",
         "Unity.TextMeshPro.Editor",
-        "UnityEngine.UI"
+        "UnityEngine.UI",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime"
     ],
     "includePlatforms": [
         "Editor"
@@ -17,6 +19,12 @@
     "precompiledReferences": [],
     "autoReferenced": true,
     "defineConstraints": [],
-    "versionDefines": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.render-pipelines.universal",
+            "expression": "",
+            "define": "ARROWCANVAS_URP"
+        }
+    ],
     "noEngineReferences": false
 }

@@ -48,12 +48,14 @@ namespace ArrowCanvas.Core
         public const string ResourcePath = "ArrowCanvasConfig";
 
         public Material arrowMaterial;
+        [Tooltip("Unlit sprite material for world-space sprites (URP's default sprite material is lit).")]
+        public Material spriteMaterial;
         public TMPro.TMP_FontAsset font;
         public AnimationTuning animation = new AnimationTuning();
         [Tooltip("Arrow stroke half width in cells.")]
-        public float arrowHalfWidth = 0.2f;
-        public float arrowHeadLength = 0.46f;
-        public float arrowHeadHalfWidth = 0.36f;
+        public float arrowHalfWidth = 0.11f;
+        public float arrowHeadLength = 0.32f;
+        public float arrowHeadHalfWidth = 0.27f;
         public float cornerRadius = 0.42f;
         public List<NamedSprite> sprites = new List<NamedSprite>();
         public List<NamedClip> clips = new List<NamedClip>();

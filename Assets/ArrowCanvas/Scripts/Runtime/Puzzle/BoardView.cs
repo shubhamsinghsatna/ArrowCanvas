@@ -37,6 +37,15 @@ namespace ArrowCanvas.Gameplay
         private float _rippleTime = -1f;
         private Vector2 _rippleOrigin;
 
+        /// <summary>Soft drop shadow under every arrow (shared with <see cref="ArrowView"/>), set from the theme.</summary>
+        public static Color ShadowColor = new Color(0f, 0f, 0f, 0.4f);
+        public static readonly Vector2 ShadowOffset = new Vector2(0.035f, -0.065f);
+
+        private const float IntroDuration = 0.5f;
+        private float _introTime = -1f;
+        private MaterialPropertyBlock _introBlock;
+        private static readonly int TintId = Shader.PropertyToID("_Tint");
+
         public int Width => _board?.Width ?? 0;
         public int Height => _board?.Height ?? 0;
         public int AnimatingCount { get; private set; }
@@ -78,6 +87,7 @@ namespace ArrowCanvas.Gameplay
             _board = board;
             _palette = palette;
             _reducedMotion = reducedMotion;
+            ShadowColor = ShadowFor(palette);
             _hintIndex = -1;
             _inspectIndex = -1;
             _rippleTime = -1f;
@@ -109,10 +119,40 @@ namespace ArrowCanvas.Gameplay
             Color = _palette.ArrowColor(theme)
         };
 
+        private static Color ShadowFor(ThemePalette palette) =>
+            palette != null && palette.IsLight ? new Color(0.1f, 0.12f, 0.2f, 0.18f) : new Color(0f, 0f, 0f, 0.42f);
+
+        /// <summary>
+        /// Level-start animation: the board settles in from slightly smaller while fading up (skipped with reduced
+        /// motion). Picking stays exact because it is computed in board-local space.
+        /// </summary>
+        public void PlayIntro()
+        {
+            if (_reducedMotion || GameBootstrap.SkipSplashDelay) // tests capture/act immediately
+            {
+                _introTime = -1f;
+                SetBoardAlpha(1f);
+                transform.localScale = Vector3.one;
+                return;
+            }
+            _introTime = 0f;
+            SetBoardAlpha(0f);
+            transform.localScale = Vector3.one * 0.9f;
+        }
+
+        private void SetBoardAlpha(float alpha)
+        {
+            _introBlock ??= new MaterialPropertyBlock();
+            _introBlock.SetColor(TintId, new Color(1f, 1f, 1f, alpha));
+            _staticRenderer.SetPropertyBlock(_introBlock);
+            _backgroundRenderer.SetPropertyBlock(_introBlock);
+        }
+
         public void ApplyTheme(ThemePalette palette, bool reducedMotion)
         {
             _palette = palette;
             _reducedMotion = reducedMotion;
+            ShadowColor = ShadowFor(palette);
             if (_board == null) return;
             for (int i = 0; i < _styles.Count; i++) _styles[i] = StyleFor(_board.GetArrow(i).Theme);
             foreach (var kv in _active) kv.Value.SetStyle(_styles[kv.Key]);
@@ -124,8 +164,12 @@ namespace ArrowCanvas.Gameplay
         {
             if (_board == null) return;
             _builder.Clear();
+            // Rounded panel floating on a soft shadow.
             var panelMin = new Vector2(-Width * 0.5f - 0.3f, -Height * 0.5f - 0.3f);
-            _builder.AddQuad(panelMin, -panelMin, _palette.BoardPanel);
+            var shadow = ShadowFor(_palette);
+            shadow.a *= 0.9f;
+            _builder.AddRoundedRect(panelMin - new Vector2(0.35f, 0.35f), -panelMin + new Vector2(0.35f, 0.35f), 0.9f, shadow, 1f, new Vector2(0f, -0.14f));
+            _builder.AddRoundedRect(panelMin, -panelMin, 0.5f, _palette.BoardPanel);
             bool hasMask = !string.IsNullOrEmpty(_level.pictureMask);
             var maskTint = new Color(_palette.Primary.r, _palette.Primary.g, _palette.Primary.b, 0.07f);
             for (int y = 0; y < Height; y++)
@@ -154,6 +198,20 @@ namespace ArrowCanvas.Gameplay
         private void LateUpdate()
         {
             if (_board == null) return;
+
+            if (_introTime >= 0f)
+            {
+                _introTime += Time.unscaledDeltaTime;
+                float t = Mathf.Clamp01(_introTime / IntroDuration);
+                transform.localScale = Vector3.one * Mathf.LerpUnclamped(0.9f, 1f, UITween.EaseOutBack(t));
+                SetBoardAlpha(Mathf.Clamp01(t * 2.2f));
+                if (t >= 1f)
+                {
+                    _introTime = -1f;
+                    transform.localScale = Vector3.one;
+                    SetBoardAlpha(1f);
+                }
+            }
 
             // Return arrows that finished their effects to the static batch.
             _releaseBuffer.Clear();
@@ -193,6 +251,12 @@ namespace ArrowCanvas.Gameplay
         {
             _staticDirty = false;
             _builder.Clear();
+            // All shadows first, then all arrows, so no shadow ever darkens a neighbouring arrow.
+            for (int i = 0; i < _paths.Count; i++)
+            {
+                if (_board.IsRemoved(i) || _active.ContainsKey(i)) continue;
+                _builder.AddArrowShadow(_paths[i], 0f, _paths[i].TotalLength, _styles[i], ShadowOffset, ShadowColor);
+            }
             for (int i = 0; i < _paths.Count; i++)
             {
                 if (_board.IsRemoved(i) || _active.ContainsKey(i)) continue;
@@ -279,6 +343,8 @@ namespace ArrowCanvas.Gameplay
                 var go = new GameObject("BlockMarker");
                 go.transform.SetParent(transform, false);
                 marker = go.AddComponent<SpriteRenderer>();
+                // Explicit unlit sprite material: the board has no lights, and URP's default sprite material is lit.
+                if (_config.spriteMaterial != null) marker.sharedMaterial = _config.spriteMaterial;
                 marker.sortingOrder = 60;
                 _markers.Add(marker);
                 _markerTimes.Add(0f);
@@ -311,6 +377,12 @@ namespace ArrowCanvas.Gameplay
         }
 
         public int HintIndex => _hintIndex;
+
+        /// <summary>Flashes the currently hinted arrow so a repeated hint tap visibly points at it again.</summary>
+        public void FlashHint()
+        {
+            if (_hintIndex >= 0 && !_board.IsRemoved(_hintIndex)) Acquire(_hintIndex).Flash(_palette.Reward);
+        }
 
         public void SetInspect(int index)
         {

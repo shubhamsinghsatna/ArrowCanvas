@@ -39,8 +39,10 @@ EN = {
     "hud.blocked_last": "Blocked! Last chance - look carefully",
     # hints / restart
     "hint.none": "No safe move found - nothing was charged.",
-    "hint.need_title": "Need a hint?", "hint.need_body": "A hint costs {0} coins and you have {1}.",
-    "hint.watch_ad": "Watch an ad for a hint", "hint.open_shop": "Open the shop",
+    "hint.no_ad_title": "No ad available right now",
+    "hint.no_ad_body": "Hints come from a short ad. While none is available you can use a saved hint (you have {0}) or {1} coins (you have {2}).",
+    "hint.use_saved": "Use a saved hint", "hint.use_coins": "Use coins", "hint.open_shop": "Get hints in the shop",
+    "hint.badge_ad": "AD", "hint.already": "Tap the glowing arrow - it's free to go.",
     "restart.title": "Restart puzzle?",
     "restart.body": "The board resets. Restarting is always free and never repeats rewards.",
     "restart.confirm": "Restart",
@@ -128,7 +130,7 @@ EN = {
     "howto.step3.title": "Mind your hearts",
     "howto.step3.body": "Tapping a blocked arrow costs one of your 3 chances. Restarting is always free.",
     "howto.step4.title": "Hints",
-    "howto.step4.body": "Hints highlight an arrow that is safe to tap. You start with 3 free hints.",
+    "howto.step4.body": "Hints highlight an arrow that is safe to tap. Watch a short ad for each hint; saved hints and coins work when no ad is available.",
     "howto.step5.title": "Zoom and inspect",
     "howto.step5.body": "Pinch to zoom, drag to pan, double-tap empty space to reset. Long-press to inspect without risk.",
     "howto.step6.title": "Reveal pictures",
@@ -138,12 +140,20 @@ EN = {
     # privacy
     "privacy.title": "Privacy, ads & data",
     "privacy.body": "ArrowCanvas works fully offline. There are no accounts and no game servers: your progress is "
-                    "stored only on this device.\n\nThe free version shows ads from Google AdMob. Google may use "
-                    "device identifiers to show and measure ads, depending on your consent choices. Ads are optional "
-                    "for every reward and are never shown during a puzzle.",
+                    "stored only on this device.\n\nThe free version shows ads through Unity LevelPlay and its "
+                    "ad partners, which may use your device's advertising ID to show and measure ads. Ads are "
+                    "optional for every reward and are never shown during a puzzle.",
     "privacy.ads": "Ad preferences", "privacy.ad_options": "Privacy & consent options",
-    "privacy.ad_options_desc": "Review or change how Google may use your data for ads.",
-    "privacy.ad_options_not_required": "Consent options are not required in your region.",
+    "privacy.ad_options_desc": "Review or change how ad partners may use your data.",
+    "privacy.do_not_sell": "Do not sell or share my info",
+    "privacy.do_not_sell_desc": "Limits ads to non-personalised ones (US privacy laws).",
+    "privacy.analytics": "Share anonymous usage statistics",
+    "privacy.analytics_desc": "Helps us balance levels and fix problems. No account or name.",
+    "update.available_title": "Update available",
+    "update.available_body": "A new version of ArrowCanvas is ready with fixes and improvements. Update now?",
+    "update.required_title": "Update required",
+    "update.required_body": "This version is no longer supported. Please update to keep playing - your progress is kept.",
+    "update.now": "Update", "update.later": "Later",
     "privacy.policy": "Privacy policy", "privacy.updated": "Preferences updated.",
     "privacy.data": "Your data", "privacy.export": "Export backup",
     "privacy.exported": "Backup copied to clipboard and saved on device.",

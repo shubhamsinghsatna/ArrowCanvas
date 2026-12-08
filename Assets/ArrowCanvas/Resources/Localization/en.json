@@ -424,12 +424,20 @@
    "v": "Sunday special"
   },
   {
-   "k": "hint.need_body",
-   "v": "A hint costs {0} coins and you have {1}."
+   "k": "hint.already",
+   "v": "Tap the glowing arrow - it's free to go."
   },
   {
-   "k": "hint.need_title",
-   "v": "Need a hint?"
+   "k": "hint.badge_ad",
+   "v": "AD"
+  },
+  {
+   "k": "hint.no_ad_body",
+   "v": "Hints come from a short ad. While none is available you can use a saved hint (you have {0}) or {1} coins (you have {2})."
+  },
+  {
+   "k": "hint.no_ad_title",
+   "v": "No ad available right now"
   },
   {
    "k": "hint.none",
@@ -437,11 +445,15 @@
   },
   {
    "k": "hint.open_shop",
-   "v": "Open the shop"
+   "v": "Get hints in the shop"
   },
   {
-   "k": "hint.watch_ad",
-   "v": "Watch an ad for a hint"
+   "k": "hint.use_coins",
+   "v": "Use coins"
+  },
+  {
+   "k": "hint.use_saved",
+   "v": "Use a saved hint"
   },
   {
    "k": "home.continue",
@@ -541,7 +553,7 @@
   },
   {
    "k": "howto.step4.body",
-   "v": "Hints highlight an arrow that is safe to tap. You start with 3 free hints."
+   "v": "Hints highlight an arrow that is safe to tap. Watch a short ad for each hint; saved hints and coins work when no ad is available."
   },
   {
    "k": "howto.step4.title",
@@ -781,23 +793,35 @@
   },
   {
    "k": "privacy.ad_options_desc",
-   "v": "Review or change how Google may use your data for ads."
-  },
-  {
-   "k": "privacy.ad_options_not_required",
-   "v": "Consent options are not required in your region."
+   "v": "Review or change how ad partners may use your data."
   },
   {
    "k": "privacy.ads",
    "v": "Ad preferences"
   },
   {
+   "k": "privacy.analytics",
+   "v": "Share anonymous usage statistics"
+  },
+  {
+   "k": "privacy.analytics_desc",
+   "v": "Helps us balance levels and fix problems. No account or name."
+  },
+  {
    "k": "privacy.body",
-   "v": "ArrowCanvas works fully offline. There are no accounts and no game servers: your progress is stored only on this device.\n\nThe free version shows ads from Google AdMob. Google may use device identifiers to show and measure ads, depending on your consent choices. Ads are optional for every reward and are never shown during a puzzle."
+   "v": "ArrowCanvas works fully offline. There are no accounts and no game servers: your progress is stored only on this device.\n\nThe free version shows ads through Unity LevelPlay and its ad partners, which may use your device's advertising ID to show and measure ads. Ads are optional for every reward and are never shown during a puzzle."
   },
   {
    "k": "privacy.data",
    "v": "Your data"
+  },
+  {
+   "k": "privacy.do_not_sell",
+   "v": "Do not sell or share my info"
+  },
+  {
+   "k": "privacy.do_not_sell_desc",
+   "v": "Limits ads to non-personalised ones (US privacy laws)."
   },
   {
    "k": "privacy.export",
@@ -1226,6 +1250,30 @@
   {
    "k": "tutorial.level8",
    "v": "Picture puzzle! These arrows form a hidden picture. Clear them all to reveal it."
+  },
+  {
+   "k": "update.available_body",
+   "v": "A new version of ArrowCanvas is ready with fixes and improvements. Update now?"
+  },
+  {
+   "k": "update.available_title",
+   "v": "Update available"
+  },
+  {
+   "k": "update.later",
+   "v": "Later"
+  },
+  {
+   "k": "update.now",
+   "v": "Update"
+  },
+  {
+   "k": "update.required_body",
+   "v": "This version is no longer supported. Please update to keep playing - your progress is kept."
+  },
+  {
+   "k": "update.required_title",
+   "v": "Update required"
   },
   {
    "k": "weekday.0",

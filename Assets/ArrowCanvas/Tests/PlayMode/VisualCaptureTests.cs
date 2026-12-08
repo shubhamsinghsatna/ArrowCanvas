@@ -43,6 +43,15 @@ namespace ArrowCanvas.Tests.Play
             cam.targetTexture = _rt;
             _boot = new GameObject("GameBootstrap").AddComponent<GameBootstrap>();
             cam.cullingMask = ~(1 << 5);
+            if (_boot.Manager.Screens.UICamera != null)
+            {
+                // URP: the game already stacks its UI camera on this camera, so rendering it draws board + UI.
+                // Give it the same target so the camera-space canvas is laid out at the capture resolution.
+                _boot.Manager.Screens.UICamera.targetTexture = _rt;
+                _uiCam = null;
+            }
+            else
+            {
             var uiGo = new GameObject("CaptureUICamera");
             uiGo.transform.SetParent(_camGo.transform.parent, false);
             uiGo.transform.position = new Vector3(1000f, 0f, -10f); // far from the board, never moved by gameplay
@@ -58,6 +67,7 @@ namespace ArrowCanvas.Tests.Play
             canvas.worldCamera = _uiCam;
             canvas.planeDistance = 5f;
             canvas.sortingOrder = 1000;
+            }
             float timeout = Time.realtimeSinceStartup + 10f;
             while (!_boot.Ready && Time.realtimeSinceStartup < timeout) yield return null;
             // Make the profile interesting: progress, stars, coins, pictures and dailies.
@@ -111,9 +121,9 @@ namespace ArrowCanvas.Tests.Play
             // In batch mode the camera-space canvas geometry lags one manual render behind; render twice.
             for (int pass = 0; pass < 2; pass++)
             {
-                cam.Render();
                 Canvas.ForceUpdateCanvases();
-                _uiCam.Render();
+                cam.Render(); // with URP this renders the whole stack (board, then the game's UI camera)
+                if (_uiCam != null) _uiCam.Render();
             }
             var prev = RenderTexture.active;
             RenderTexture.active = _rt;

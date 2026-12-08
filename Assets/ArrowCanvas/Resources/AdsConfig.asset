@@ -12,17 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c5f341625af04c4eb911f6c6632ea40, type: 3}
   m_Name: AdsConfig
   m_EditorClassIdentifier: 
-  useTestAds: 1
-  androidRewardedId: 
-  androidInterstitialId: 
-  androidBannerId: 
+  androidAppKey: 2a23f3be5
+  androidRewardedAdUnitId: gd5v6madpo8l8k73
+  androidInterstitialAdUnitId: no7mfqtrrphnomlk
+  androidBannerAdUnitId: np6nqsj5hkrn5dz1
+  launchTestSuiteInDevelopmentBuilds: 0
+  adapterDebugInDevelopmentBuilds: 1
+  relaxedInterstitialPacingInDevelopmentBuilds: 1
   enableMenuBanners: 1
-  editorSimulateNoFill: 0
-  editorSimulateEarlyClose: 0
   tagForChildDirectedTreatment: 0
-  testDeviceIds: []
   frequency:
     minCompletedCampaignLevels: 10
     minLevelsBetweenInterstitials: 3
     minSecondsBetweenInterstitials: 180
     quietSecondsAfterRewarded: 120
+  editorSimulateNoFill: 0
+  editorSimulateEarlyClose: 0

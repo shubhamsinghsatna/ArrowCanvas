@@ -4,6 +4,12 @@ using ArrowCanvas.Core;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
+#if ARROWCANVAS_URP
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+#endif
 using UnityEngine.UI;
 
 namespace ArrowCanvas.UI
@@ -71,7 +77,10 @@ namespace ArrowCanvas.UI
         public UIScreen TopOverlay => _overlays.Count > 0 ? _overlays[_overlays.Count - 1] : null;
         public event Action<UIScreen> ScreenChanged;
 
-        public void Initialize()
+        /// <summary>Camera drawing the UI when it is stacked on the board camera (URP); null for an overlay canvas.</summary>
+        public Camera UICamera { get; private set; }
+
+        public void Initialize(Camera worldCamera = null)
         {
             var canvasGo = new GameObject("UICanvas", typeof(RectTransform)) { layer = 5 }; // UI layer
             canvasGo.transform.SetParent(transform, false);
@@ -84,11 +93,17 @@ namespace ArrowCanvas.UI
             float aspect = Screen.width / (float)Mathf.Max(1, Screen.height);
             scaler.matchWidthOrHeight = aspect > 0.62f ? 1f : 0f; // tablets match height, phones match width
             canvasGo.AddComponent<GraphicRaycaster>();
+#if ARROWCANVAS_URP
+            if (worldCamera != null && GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset)
+                UseStackedUICamera(worldCamera);
+#endif
 
             if (FindAnyObjectByType<EventSystem>() == null)
             {
-                var es = new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+                var es = new GameObject("EventSystem", typeof(EventSystem));
                 es.transform.SetParent(transform, false);
+                // Input System UI module; created from code, so it needs its default UI actions assigned explicitly.
+                es.AddComponent<InputSystemUIInputModule>().AssignDefaultActions();
             }
 
             var bg = UIFactory.Rect(canvasGo.transform, "ScreenBackground");
@@ -106,6 +121,41 @@ namespace ArrowCanvas.UI
             _toastLayer.gameObject.AddComponent<SafeAreaFitter>();
             BuildToast();
         }
+
+#if ARROWCANVAS_URP
+        /// <summary>
+        /// URP: draw the canvas with a dedicated orthographic UI camera stacked (Overlay) on the board camera, instead
+        /// of URP's "Screen Space - Overlay" path, which drew nothing on some Vulkan devices (Adreno 619) with no
+        /// error. The UI is then ordinary geometry in the camera stack: board first, UI on top, one render target.
+        /// </summary>
+        private void UseStackedUICamera(Camera worldCamera)
+        {
+            const int uiLayer = 5;
+            var camGo = new GameObject("UICamera") { layer = uiLayer };
+            camGo.transform.SetParent(transform, false);
+            camGo.transform.position = new Vector3(0f, 0f, -500f); // far from the board; culling keeps them apart anyway
+            UICamera = camGo.AddComponent<Camera>();
+            UICamera.orthographic = true;
+            UICamera.orthographicSize = 5f;
+            UICamera.nearClipPlane = 0.01f;
+            UICamera.farClipPlane = 10f;
+            UICamera.cullingMask = 1 << uiLayer;
+            UICamera.clearFlags = CameraClearFlags.Depth;
+            UICamera.allowHDR = false;
+            UICamera.allowMSAA = false;
+            UICamera.eventMask = 0; // uGUI input goes through the EventSystem, not legacy OnMouse* raycasts
+            var uiData = UICamera.GetUniversalAdditionalCameraData();
+            uiData.renderType = CameraRenderType.Overlay;
+            uiData.renderShadows = false;
+            var baseData = worldCamera.GetUniversalAdditionalCameraData();
+            if (!baseData.cameraStack.Contains(UICamera)) baseData.cameraStack.Add(UICamera);
+            worldCamera.cullingMask &= ~(1 << uiLayer);
+
+            Canvas.renderMode = RenderMode.ScreenSpaceCamera;
+            Canvas.worldCamera = UICamera;
+            Canvas.planeDistance = 1f;
+        }
+#endif
 
         private void BuildToast()
         {
@@ -175,6 +225,7 @@ namespace ArrowCanvas.UI
         private void Update()
         {
             UpdateScalerMatch();
+            ApplyBottomInsetFromSource();
             if (_toastTimer > 0f)
             {
                 _toastTimer -= Time.unscaledDeltaTime;
@@ -182,7 +233,9 @@ namespace ArrowCanvas.UI
                 if (_toastTimer <= 0f) _toastPanel.gameObject.SetActive(false);
                 else ApplyToastFade(0f);
             }
-            if (Input.GetKeyDown(KeyCode.Escape)) Back();
+            // Android's back button arrives as the Escape key in the Input System.
+            var keyboard = Keyboard.current;
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame) Back();
         }
 
         public T Get<T>() where T : UIScreen
@@ -280,6 +333,11 @@ namespace ArrowCanvas.UI
             screen.Group.blocksRaycasts = true;
             if (!screen.IsOverlay) UpdateBackground(screen);
             screen.OnShow(arg);
+            if (animate && !UIContext.ReducedMotion)
+            {
+                Canvas.ForceUpdateCanvases(); // lay out first so the stagger runs top to bottom
+                ButtonFeedback.PlayEntranceFor(screen.Root);
+            }
             if (animate)
             {
                 var rt = screen.Root;
@@ -327,6 +385,33 @@ namespace ArrowCanvas.UI
         }
 
         public bool HighContrast { get; set; }
+
+        /// <summary>
+        /// Keeps screens clear of a native banner drawn over the bottom of the game: the screen layer is raised by
+        /// the banner's height (screen pixels; 0 removes the inset). Overlays and toasts are unaffected.
+        /// </summary>
+        /// <summary>
+        /// Optional provider of the banner's reserved height (screen pixels), polled every frame so the menus follow
+        /// the banner however and whenever it appears (no reliance on event timing).
+        /// </summary>
+        public Func<float> BottomInsetSource;
+        private float _appliedInset = -1f;
+
+        private void ApplyBottomInsetFromSource()
+        {
+            if (BottomInsetSource == null || _screenLayer == null) return;
+            float px = BottomInsetSource();
+            if (Mathf.Abs(px - _appliedInset) < 0.5f) return;
+            _appliedInset = px;
+            SetBottomInsetPixels(px);
+            Debug.Log($"[UI] Screens raised by {px:0}px for the banner (canvas scale {(Canvas != null ? Canvas.scaleFactor : 0f):0.###}).");
+        }
+
+        public void SetBottomInsetPixels(float pixels)
+        {
+            float units = Canvas != null && Canvas.scaleFactor > 0f ? pixels / Canvas.scaleFactor : 0f;
+            _screenLayer.offsetMin = new Vector2(_screenLayer.offsetMin.x, units);
+        }
 
         /// <summary>Re-applies theme/language to everything built so far.</summary>
         public void RefreshAll()

@@ -109,7 +109,6 @@ namespace ArrowCanvas.UI.Screens
             UIFactory.Button(bottom, "home.themes", ButtonStyle.Surface, () => Screens.Show<ShopScreen>(), "shop", 120, TextSize.Small);
             UIFactory.Button(bottom, "home.stats", ButtonStyle.Surface, () => Screens.Show<StatisticsScreen>(), "statistics", 120, TextSize.Small);
             UIFactory.Button(bottom, "home.howto", ButtonStyle.Surface, () => Screens.Show<HowToPlayScreen>(), "info", 120, TextSize.Small);
-            UIFactory.Spacer(body, 90, 0); // room for the optional menu banner
         }
 
         public override void OnShow(object arg) => Refresh();

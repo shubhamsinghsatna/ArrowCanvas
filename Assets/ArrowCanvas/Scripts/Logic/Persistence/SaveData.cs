@@ -48,6 +48,9 @@ namespace ArrowCanvas.Persistence
         public long totalCoinsEarned;
         public bool tutorialSeen;
         public bool consentFlowCompleted;
+        /// <summary>Latest store version the optional "update available" prompt was shown for, and when (Unix s).</summary>
+        public string lastUpdatePromptVersion = string.Empty;
+        public long lastUpdatePromptUnix;
     }
 
     [Serializable]
@@ -195,6 +198,8 @@ namespace ArrowCanvas.Persistence
         public bool highContrast;
         public bool showCombo = true;
         public string language = "en";
+        /// <summary>Anonymous usage analytics (Firebase). Players can turn it off in Privacy, ads &amp; data.</summary>
+        public bool analyticsEnabled = true;
     }
 
     [Serializable]
@@ -219,5 +224,7 @@ namespace ArrowCanvas.Persistence
         public List<string> grantedTransactions = new List<string>();
         /// <summary>0 unknown, 1 obtained/not required, 2 declined/limited.</summary>
         public int consentStatus;
+        /// <summary>US privacy: "Do not sell or share my personal information" (CCPA/CPRA opt-out), passed to the ad SDK.</summary>
+        public bool doNotSell;
     }
 }

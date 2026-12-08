@@ -35,7 +35,9 @@ namespace ArrowCanvas.Content
             GenerationResult best = null;
             ulong bestSeed = 0;
             int bestCost = int.MaxValue;
-            for (int k = 0; k < CandidatesPerLevel; k++)
+            // Picture finales are capped by board size and silhouette shape, so search wider for a hard layout.
+            int candidates = slot.IsPicture ? CandidatesPerLevel * 2 : CandidatesPerLevel;
+            for (int k = 0; k < candidates; k++)
             {
                 ulong seed = CampaignPlan.CandidateSeed(levelNumber, k);
                 var r = LevelGenerator.Generate(settings, seed);

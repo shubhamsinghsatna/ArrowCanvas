@@ -27,3 +27,19 @@ crashlytics-build.properties
 /.gradle/
 *.tmp
 .vscode/
+
+# Firebase SDK: desktop/editor-only native libraries (FirebaseCppApp bundle is >100 MB, over GitHub's file limit;
+# not used by Android builds). Re-import the Firebase .unitypackage to restore them on a fresh clone.
+/Assets/Firebase/Plugins/x86_64/
+/Assets/Firebase/Plugins/x86_64.meta
+
+# Firebase project config (API key etc.): kept out of this public repository. Put google-services.json in Assets/
+# locally (Docs/FIREBASE_SETUP.md); the other two files are generated from it.
+/Assets/google-services.json
+/Assets/google-services.json.meta
+/Assets/StreamingAssets/google-services-desktop.json
+/Assets/StreamingAssets/google-services-desktop.json.meta
+/Assets/Plugins/Android/FirebaseApp.androidlib/res/values/google-services.xml
+/Assets/Plugins/Android/FirebaseApp.androidlib/res/values/google-services.xml.meta
+
+.DS_Store

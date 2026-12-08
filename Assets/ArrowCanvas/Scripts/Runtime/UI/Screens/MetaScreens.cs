@@ -104,6 +104,7 @@ namespace ArrowCanvas.UI.Screens
                 new DialogButton("shop.buy", ButtonStyle.Reward, "coin", () =>
                 {
                     if (!s.Currency.TrySpend(theme.price)) return;
+                    s.Analytics.ThemePurchased(theme.id, theme.price);
                     data.owned.Add(theme.id);
                     s.Audio.Play(Sfx.ThemeUnlock);
                     Select(theme.id);

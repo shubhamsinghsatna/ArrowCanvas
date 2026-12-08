@@ -45,12 +45,52 @@ namespace ArrowCanvas.UI
     /// <summary>Code-first uGUI builder. Every visual is theme-tinted and every label is a localization key.</summary>
     public static class UIFactory
     {
-        private static Sprite _rounded, _roundedSmall, _circle, _ring;
+        private static Sprite _rounded, _roundedSmall, _circle, _ring, _elevated;
 
         public static Sprite Rounded => _rounded ??= MakeRounded(96, 40, "RoundedLarge");
         public static Sprite RoundedSmall => _roundedSmall ??= MakeRounded(64, 18, "RoundedSmall");
         public static Sprite Circle => _circle ??= MakeRounded(128, 64, "Circle", false);
         public static Sprite Ring => _ring ??= MakeRing(128, 10);
+        /// <summary>Rounded card with a soft drop shadow baked into an 8-unit margin (cards, pills, buttons, dialogs).</summary>
+        public static Sprite Elevated => _elevated ??= MakeElevated();
+
+        public const int ElevationMargin = 8;
+
+        /// <summary>
+        /// White rounded rectangle (radius 40) inset by <see cref="ElevationMargin"/>, over a black soft shadow shifted
+        /// down. Tinting the Image colours the card while the shadow stays black (black x tint = black), so one Image
+        /// draws both. 9-sliced, so it stretches to any size without distorting the corners or the shadow.
+        /// </summary>
+        private static Sprite MakeElevated()
+        {
+            const int size = 160, radius = 40, margin = ElevationMargin;
+            const float blur = 9f, drop = 3.5f, shadowAlpha = 0.30f;
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false) { name = "Elevated", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            var px = new Color32[size * size];
+            float lo = margin + radius, hi = size - margin - radius;
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    float fx = x + 0.5f, fy = y + 0.5f;
+                    // Signed distance to the rounded body (negative inside).
+                    float cx = Mathf.Clamp(fx, lo, hi), cy = Mathf.Clamp(fy, lo, hi);
+                    float body = Vector2.Distance(new Vector2(fx, fy), new Vector2(cx, cy)) - radius;
+                    float a = Mathf.Clamp01(0.5f - body);
+                    // Shadow: same shape shifted down, blurred.
+                    float sy = Mathf.Clamp(fy + drop, lo, hi);
+                    float sd = Vector2.Distance(new Vector2(fx, fy + drop), new Vector2(cx, sy)) - radius;
+                    float s = shadowAlpha * (1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((sd + blur * 0.35f) / blur)));
+                    float outA = a + s * (1f - a);
+                    float rgb = outA > 0f ? a / outA : 0f;
+                    byte c = (byte)(rgb * 255f);
+                    px[y * size + x] = new Color32(c, c, c, (byte)(outA * 255f));
+                }
+            tex.SetPixels32(px);
+            tex.Apply(false, true);
+            float border = margin + radius;
+            return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect,
+                new Vector4(border, border, border, border));
+        }
 
         private static Sprite MakeRounded(int size, int radius, string name, bool sliced = true)
         {
@@ -144,8 +184,29 @@ namespace ArrowCanvas.UI
 
         public static Image Panel(Transform parent, string name, ThemeRole role = ThemeRole.Surface, float alpha = 1f)
         {
-            var img = Image(parent, name, Rounded, role, alpha, true);
+            var img = Image(parent, name, Elevated, role, alpha, true);
             return img;
+        }
+
+        private static TMP_FontAsset _ellipsisCheckedFont;
+        private static TextOverflowModes _ellipsisMode = TextOverflowModes.Ellipsis;
+
+        /// <summary>
+        /// Ellipsis when the font (or one of its fallbacks) can draw U+2026, otherwise plain truncation. Checked once
+        /// per font: without this TMP logs "The character used for Ellipsis is not available..." for every label
+        /// (the static LiberationSans SDF atlas has no "…" and its dynamic fallback cannot always add it).
+        /// </summary>
+        private static TextOverflowModes EllipsisOverflow(TMP_FontAsset font)
+        {
+            if (font == null) return TextOverflowModes.Truncate;
+            if (font != _ellipsisCheckedFont)
+            {
+                _ellipsisCheckedFont = font;
+                bool has = font.HasCharacter('\u2026', true, true);
+                _ellipsisMode = has ? TextOverflowModes.Ellipsis : TextOverflowModes.Truncate;
+                if (!has) Debug.Log($"[UI] Font '{font.name}' has no ellipsis glyph; long labels are truncated instead.");
+            }
+            return _ellipsisMode;
         }
 
         public static TextMeshProUGUI Text(Transform parent, string key, float size, ThemeRole role = ThemeRole.Text,
@@ -157,7 +218,7 @@ namespace ArrowCanvas.UI
             t.fontSize = size;
             t.alignment = align;
             t.textWrappingMode = TextWrappingModes.Normal;
-            t.overflowMode = TextOverflowModes.Ellipsis;
+            t.overflowMode = EllipsisOverflow(t.font);
             t.raycastTarget = false;
             if (bold) t.fontStyle = FontStyles.Bold;
             Themed.Attach(t, role);
@@ -198,7 +259,7 @@ namespace ArrowCanvas.UI
         public static Button Button(Transform parent, string labelKey, ButtonStyle style, UnityAction onClick,
             string icon = null, float height = 128f, float fontSize = TextSize.Body, Func<string> formatter = null)
         {
-            var bg = Image(parent, "Button_" + (labelKey ?? icon), Rounded, Fill(style), style == ButtonStyle.Ghost ? 0.55f : 1f, true);
+            var bg = Image(parent, "Button_" + (labelKey ?? icon), style == ButtonStyle.Ghost ? Rounded : Elevated, Fill(style), style == ButtonStyle.Ghost ? 0.55f : 1f, true);
             var btn = bg.gameObject.AddComponent<Button>();
             btn.targetGraphic = bg;
             var colors = btn.colors;
