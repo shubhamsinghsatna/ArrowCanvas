@@ -29,6 +29,9 @@ namespace ArrowCanvas.Core
         private void Awake()
         {
             Application.targetFrameRate = 60;
+            // Keep running (and playing sound) when a system overlay takes window focus, e.g. MIUI's volume panel
+            // or the notification shade. Leaving the app still pauses it (onPause); the level timer stops on focus loss.
+            Application.runInBackground = true;
             QualitySettings.vSyncCount = 0;
             Screen.sleepTimeout = SleepTimeout.SystemSetting;
 

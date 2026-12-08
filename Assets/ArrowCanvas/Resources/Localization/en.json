@@ -952,12 +952,8 @@
    "v": "Music volume"
   },
   {
-   "k": "settings.mute_music",
-   "v": "Mute music"
-  },
-  {
-   "k": "settings.mute_sfx",
-   "v": "Mute effects"
+   "k": "settings.music_on",
+   "v": "Music"
   },
   {
    "k": "settings.off",
@@ -974,6 +970,10 @@
   {
    "k": "settings.sfx",
    "v": "Effects volume"
+  },
+  {
+   "k": "settings.sfx_on",
+   "v": "Sound effects"
   },
   {
    "k": "settings.title",

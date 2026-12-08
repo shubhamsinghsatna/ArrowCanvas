@@ -109,6 +109,7 @@ namespace ArrowCanvas.EditorTools
             PlayerSettings.colorSpace = ColorSpace.Gamma; // exact hex colours for 2D UI/arrows and cheaper on budget GPUs
 
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
+            PlayerSettings.runInBackground = true; // volume panel / notification shade must not pause the game and its sound
             PlayerSettings.allowedAutorotateToPortrait = true;
             PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
             PlayerSettings.allowedAutorotateToLandscapeLeft = false;

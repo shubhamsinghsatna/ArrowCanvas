@@ -107,8 +107,9 @@ namespace ArrowCanvas.UI.Screens
             SettingsWidgets.Slider(_list, "settings.music", st.musicVolume, v => { st.musicVolume = v; Changed(); });
             SettingsWidgets.Slider(_list, "settings.sfx", st.sfxVolume, v => { st.sfxVolume = v; Changed(); });
             SettingsWidgets.Slider(_list, "settings.ui", st.uiVolume, v => { st.uiVolume = v; Changed(); });
-            SettingsWidgets.Toggle(_list, "settings.mute_music", null, () => st.musicMuted, v => { st.musicMuted = v; Changed(); });
-            SettingsWidgets.Toggle(_list, "settings.mute_sfx", null, () => st.sfxMuted, v => { st.sfxMuted = v; Changed(); });
+            // "On" means the sound plays (same as the pause menu); a green "On" next to "Mute ..." read as sound on.
+            SettingsWidgets.Toggle(_list, "settings.music_on", null, () => !st.musicMuted, v => { st.musicMuted = !v; Changed(); });
+            SettingsWidgets.Toggle(_list, "settings.sfx_on", null, () => !st.sfxMuted, v => { st.sfxMuted = !v; Changed(); });
             SettingsWidgets.Toggle(_list, "settings.haptics", null, () => st.hapticsEnabled, v => { st.hapticsEnabled = v; Changed(); });
 
             ScreenKit.Label(_list, "settings.more", TextSize.Heading, ThemeRole.Text, TextAlignmentOptions.MidlineLeft, true, 80);

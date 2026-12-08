@@ -112,8 +112,8 @@ EN = {
     "stats.fastest": "Fastest clear", "stats.achievements": "Achievements", "stats.done": "Done",
     # settings
     "settings.title": "Settings", "settings.audio": "Sound", "settings.music": "Music volume",
-    "settings.sfx": "Effects volume", "settings.ui": "Button sounds", "settings.mute_music": "Mute music",
-    "settings.mute_sfx": "Mute effects", "settings.haptics": "Vibration", "settings.on": "On", "settings.off": "Off",
+    "settings.sfx": "Effects volume", "settings.ui": "Button sounds", "settings.music_on": "Music",
+    "settings.sfx_on": "Sound effects", "settings.haptics": "Vibration", "settings.on": "On", "settings.off": "Off",
     "settings.more": "More", "settings.howto": "How to play", "settings.privacy": "Privacy, ads & data",
     # how to play
     "howto.title": "How to play",
