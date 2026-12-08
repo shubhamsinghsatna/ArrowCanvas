@@ -280,6 +280,19 @@ changing an ad network: *Assets › External Dependency Manager › Android Reso
 `Assets/Settings/Build Profiles/Android™.asset` changes that only set a deploy target (they contain a phone serial),
 `google-services.json`, keystores, passwords, `Builds/`, `Library/`.
 
+### 8.7 Freeing disk space
+`Library/` grows to about 10 GB, mostly the IL2CPP/Gradle build cache in `Library/Bee`. Close the Unity editor, then:
+```bash
+Tools/clean_project.sh -n        # dry run: list what would go and how much space it frees
+Tools/clean_project.sh --light   # build caches only (~9 GB); the editor reopens without a re-import
+Tools/clean_project.sh           # everything Unity regenerates: Library, Temp, Logs, IDE project files, ...
+```
+Add `--builds` to also delete `Builds/` (APK/AAB) and `--user-settings` for the editor layout. Only git-ignored
+paths are deleted, and the script refuses to run while the editor has the project open. It never touches
+`google-services.json`, keystores or `Assets/Firebase/Plugins/x86_64` (none of them regenerate). After a full clean
+the next open re-imports everything and re-downloads packages (internet, several minutes); the first Android build
+after any clean is slower.
+
 ---
 
 ## 9. Testing

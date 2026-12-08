@@ -51,6 +51,7 @@ Assets/ArrowCanvas/
   Tests/EditMode, Tests/PlayMode
 Docs/                   architecture, schema, LevelPlay ads setup, content reports, screenshots
 Tools/build_localization.py   source of the localization tables
+Tools/clean_project.sh        frees disk space: deletes regenerable git-ignored caches (Library, Logs, ...); -h for options
 Tools/icons/                  redrawn icon SVGs + build_icons.sh (macOS sips) → Art/Generated/Icons
 ```
 
