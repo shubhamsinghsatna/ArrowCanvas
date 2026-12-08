@@ -8,21 +8,25 @@ using ArrowCanvas.Services;
 
 namespace ArrowCanvas.Progression
 {
-    /// <summary>Soft currency (coins) and the free starter hint inventory.</summary>
+    /// <summary>Soft currency (coins) and the daily free-hint allowance.</summary>
     public sealed class CurrencyManager
     {
         private readonly SaveManager _save;
         private readonly EventBus _events;
+        private readonly IClock _clock;
 
-        public CurrencyManager(SaveManager save, EventBus events)
+        public CurrencyManager(SaveManager save, EventBus events, IClock clock = null)
         {
             _save = save;
             _events = events;
+            _clock = clock ?? new SystemClock();
         }
 
         private PlayerProfile Profile => _save.Data.profile;
+        private string TodayKey => DailyChallenge.DateKey(_clock.LocalNow.Date);
         public int Coins => Profile.coins;
-        public int FreeHints => Profile.freeHints;
+        /// <summary>Free hints left today (<see cref="EconomyRules.FreeHintsPerDay"/> per local date).</summary>
+        public int FreeHints => DailyHintAllowance.Remaining(Profile, TodayKey);
 
         public void Add(int amount)
         {
@@ -46,10 +50,9 @@ namespace ArrowCanvas.Progression
 
         public bool TryConsumeFreeHint()
         {
-            if (Profile.freeHints <= 0) return false;
-            Profile.freeHints--;
+            if (!DailyHintAllowance.TryConsume(Profile, TodayKey)) return false;
             _save.MarkDirty();
-            _events.Publish(new HintsChangedEvent { FreeHints = Profile.freeHints });
+            _events.Publish(new HintsChangedEvent { FreeHints = FreeHints });
             return true;
         }
     }

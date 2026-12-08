@@ -32,7 +32,6 @@ namespace ArrowCanvas.Persistence
         {
             var data = new SaveData { createdUnix = nowUnix, lastSavedUnix = nowUnix };
             data.profile.coins = EconomyRules.StartingCoins;
-            data.profile.freeHints = EconomyRules.FreeStarterHints;
             data.themes.owned.Add(ThemeCatalog.DefaultThemeId);
             data.themes.owned.Add("calm_light");
             data.themes.selected = ThemeCatalog.DefaultThemeId;
@@ -44,7 +43,11 @@ namespace ArrowCanvas.Persistence
     public sealed class PlayerProfile
     {
         public int coins;
+        /// <summary>Legacy saved-hint inventory (hints were once sold); no longer used.</summary>
         public int freeHints;
+        /// <summary>Date key of <see cref="freeHintsUsedToday"/> (see <see cref="Economy.DailyHintAllowance"/>).</summary>
+        public string freeHintDay = string.Empty;
+        public int freeHintsUsedToday;
         public long totalCoinsEarned;
         public bool tutorialSeen;
         public bool consentFlowCompleted;

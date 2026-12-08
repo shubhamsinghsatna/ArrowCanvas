@@ -39,9 +39,9 @@ EN = {
     "hud.blocked_last": "Blocked! Last chance - look carefully",
     # hints / restart
     "hint.none": "No safe move found - nothing was charged.",
-    "hint.no_ad_title": "No ad available right now",
-    "hint.no_ad_body": "Hints come from a short ad. While none is available you can use a saved hint (you have {0}) or {1} coins (you have {2}).",
-    "hint.use_saved": "Use a saved hint", "hint.use_coins": "Use coins", "hint.open_shop": "Get hints in the shop",
+    "hint.free_left": "Free hint used - {0} left today",
+    "hint.free_last": "That was today's last free hint - more hints with a short ad",
+    "hint.no_ad": "No ad available right now - try again in a moment.",
     "hint.badge_ad": "AD", "hint.already": "Tap the glowing arrow - it's free to go.",
     "restart.title": "Restart puzzle?",
     "restart.body": "The board resets. Restarting is always free and never repeats rewards.",
@@ -101,7 +101,7 @@ EN = {
     "shop.price": "{0} coins", "shop.select": "Select", "shop.selected": "Selected", "shop.buy": "Buy",
     "shop.confirm_title": "Unlock theme?", "shop.confirm_theme": "Unlock {0} for {1} coins?",
     "shop.need_coins": "You need {0} more coins.", "shop.boosts": "Boosts",
-    "shop.hint_pack": "{0} hints", "shop.hints_owned": "You own {0} hints", "shop.free_coins": "Free daily coins",
+    "shop.free_coins": "Free daily coins",
     "theme.midnight_neon": "Midnight Neon", "theme.calm_light": "Calm Light", "theme.ocean_blue": "Ocean Blue",
     "theme.sunset_glow": "Sunset Glow", "theme.royal_gold": "Royal Gold", "theme.forest_mint": "Forest Mint",
     # stats
@@ -114,11 +114,6 @@ EN = {
     "settings.title": "Settings", "settings.audio": "Sound", "settings.music": "Music volume",
     "settings.sfx": "Effects volume", "settings.ui": "Button sounds", "settings.mute_music": "Mute music",
     "settings.mute_sfx": "Mute effects", "settings.haptics": "Vibration", "settings.on": "On", "settings.off": "Off",
-    "settings.accessibility": "Accessibility", "settings.reduced_motion": "Reduced motion",
-    "settings.reduced_motion_desc": "Shorter, calmer animations without shaking or ripples.",
-    "settings.high_contrast": "High contrast", "settings.high_contrast_desc": "Stronger colours and plain backgrounds.",
-    "settings.combo": "Show combo messages", "settings.language": "Language",
-    "settings.coming_soon": "coming soon", "settings.language_soon": "This language is not available yet.",
     "settings.more": "More", "settings.howto": "How to play", "settings.privacy": "Privacy, ads & data",
     # how to play
     "howto.title": "How to play",
@@ -130,7 +125,7 @@ EN = {
     "howto.step3.title": "Mind your hearts",
     "howto.step3.body": "Tapping a blocked arrow costs one of your 3 chances. Restarting is always free.",
     "howto.step4.title": "Hints",
-    "howto.step4.body": "Hints highlight an arrow that is safe to tap. Watch a short ad for each hint; saved hints and coins work when no ad is available.",
+    "howto.step4.body": "Hints highlight an arrow that is safe to tap. You get 3 free hints every day; after that, watch a short ad for each hint.",
     "howto.step5.title": "Zoom and inspect",
     "howto.step5.body": "Pinch to zoom, drag to pan, double-tap empty space to reset. Long-press to inspect without risk.",
     "howto.step6.title": "Reveal pictures",
@@ -187,7 +182,7 @@ TUTORIAL = [
     "Tapping a blocked arrow costs a heart. You have 3 per puzzle - look before you tap.",
     "Plan the order: clearing one arrow often frees several others.",
     "Bigger board! Pinch to zoom, drag to pan, double-tap empty space to reset. Long-press to inspect.",
-    "Stuck? The hint button highlights a safe arrow. You start with 3 free hints.",
+    "Stuck? The hint button highlights a safe arrow. You get 3 free hints every day.",
     "Picture puzzle! These arrows form a hidden picture. Clear them all to reveal it.",
 ]
 for i, t in enumerate(TUTORIAL):

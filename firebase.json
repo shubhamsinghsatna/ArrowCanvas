@@ -1,0 +1,5 @@
+{
+  "remoteconfig": {
+    "template": "Docs/Firebase/remoteconfig.template.json"
+  }
+}

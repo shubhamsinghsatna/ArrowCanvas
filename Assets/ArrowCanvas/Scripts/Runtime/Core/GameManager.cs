@@ -37,7 +37,11 @@ namespace ArrowCanvas.Core
             services.Events.Subscribe<LanguageChangedEvent>(_ => Screens.RefreshAll());
             services.Updates.PromptReady += _ => TryShowUpdatePrompt();
             if (services.Ads.Service is Ads.IBannerLayout banner)
+            {
                 Screens.BottomInsetSource = () => banner.BannerHeightPixels;
+                Screens.BannerSlotSource = () => banner.BannerOnlyPixels;
+                Screens.BannerAnchorSink = banner.SetBannerAnchor;
+            }
             services.Events.Subscribe<AchievementUnlockedEvent>(e =>
                 Screens.Toast(services.Localization.Format("toast.achievement", services.Localization.Get("achievement." + e.Id + ".name"))));
         }

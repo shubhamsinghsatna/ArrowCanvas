@@ -111,40 +111,6 @@ namespace ArrowCanvas.UI.Screens
             SettingsWidgets.Toggle(_list, "settings.mute_sfx", null, () => st.sfxMuted, v => { st.sfxMuted = v; Changed(); });
             SettingsWidgets.Toggle(_list, "settings.haptics", null, () => st.hapticsEnabled, v => { st.hapticsEnabled = v; Changed(); });
 
-            ScreenKit.Label(_list, "settings.accessibility", TextSize.Heading, ThemeRole.Text, TextAlignmentOptions.MidlineLeft, true, 80);
-            SettingsWidgets.Toggle(_list, "settings.reduced_motion", "settings.reduced_motion_desc", () => st.reducedMotion, v =>
-            {
-                st.reducedMotion = v;
-                Changed();
-                s.PushUIContext();
-                GameManager.Instance.Gameplay.ApplyTheme();
-            });
-            SettingsWidgets.Toggle(_list, "settings.high_contrast", "settings.high_contrast_desc", () => st.highContrast, v =>
-            {
-                st.highContrast = v;
-                Changed();
-                s.Theme.Apply(s.Save.Data.themes.selected, v);
-            });
-            SettingsWidgets.Toggle(_list, "settings.combo", null, () => st.showCombo, v => { st.showCombo = v; Changed(); });
-
-            ScreenKit.Label(_list, "settings.language", TextSize.Heading, ThemeRole.Text, TextAlignmentOptions.MidlineLeft, true, 80);
-            foreach (var lang in LocalizationManager.SupportedLanguages)
-            {
-                var table = LocalizationManager.LoadTable(lang);
-                if (table == null) continue;
-                bool usable = table.fontReady;
-                string code = lang;
-                var btn = UIFactory.Button(_list, null, s.Localization.Language == lang ? ButtonStyle.Primary : ButtonStyle.Surface, () =>
-                {
-                    if (!usable) { Screens.Toast(UIContext.T("settings.language_soon")); return; }
-                    st.language = code;
-                    s.Save.Save();
-                    s.Localization.SetLanguage(code);
-                    Refresh();
-                }, null, 110, TextSize.Body, () => usable ? table.displayName : table.displayName + " — " + UIContext.T("settings.coming_soon"));
-                btn.interactable = true;
-            }
-
             ScreenKit.Label(_list, "settings.more", TextSize.Heading, ThemeRole.Text, TextAlignmentOptions.MidlineLeft, true, 80);
             ScreenKit.RowButton(_list, "info", "settings.howto", null, () => Screens.Show<HowToPlayScreen>(), ThemeRole.Primary, 140);
             ScreenKit.RowButton(_list, "privacy", "settings.privacy", null, () => Screens.Show<PrivacyScreen>(), ThemeRole.Secondary, 140);

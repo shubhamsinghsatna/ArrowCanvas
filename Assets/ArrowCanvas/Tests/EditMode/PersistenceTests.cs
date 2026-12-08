@@ -38,7 +38,7 @@ namespace ArrowCanvas.Tests
             var m = NewManager();
             m.Load();
             Assert.AreEqual(SaveLoadSource.NewProfile, m.LoadSource);
-            Assert.AreEqual(3, m.Data.profile.freeHints);
+            Assert.AreEqual(Economy.EconomyRules.FreeHintsPerDay, Economy.DailyHintAllowance.Remaining(m.Data.profile, "2026-10-13"));
             m.Data.profile.coins = 777;
             m.Save();
             var again = NewManager();

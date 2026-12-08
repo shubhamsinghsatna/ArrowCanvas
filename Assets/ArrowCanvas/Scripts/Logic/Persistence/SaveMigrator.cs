@@ -67,12 +67,19 @@ namespace ArrowCanvas.Persistence
                 data.themes.selected = ThemeCatalog.DefaultThemeId;
             if (data.profile.coins < 0) data.profile.coins = 0;
             if (data.profile.freeHints < 0) data.profile.freeHints = 0;
+            data.profile.freeHintDay ??= string.Empty;
+            if (data.profile.freeHintsUsedToday < 0) data.profile.freeHintsUsedToday = 0;
             if (data.campaign.highestUnlocked < 1) data.campaign.highestUnlocked = 1;
             if (data.createdUnix <= 0) data.createdUnix = nowUnix;
             data.settings.musicVolume = Clamp01(data.settings.musicVolume);
             data.settings.sfxVolume = Clamp01(data.settings.sfxVolume);
             data.settings.uiVolume = Clamp01(data.settings.uiVolume);
-            if (string.IsNullOrEmpty(data.settings.language)) data.settings.language = "en";
+            // Accessibility and language options were removed from Settings: reset them so nobody is stuck with a
+            // choice they can no longer change.
+            data.settings.reducedMotion = false;
+            data.settings.highContrast = false;
+            data.settings.showCombo = true;
+            data.settings.language = "en";
         }
 
         private static float Clamp01(float v) => float.IsNaN(v) ? 1f : v < 0f ? 0f : v > 1f ? 1f : v;

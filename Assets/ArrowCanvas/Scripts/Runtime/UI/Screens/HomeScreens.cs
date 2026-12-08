@@ -53,7 +53,10 @@ namespace ArrowCanvas.UI.Screens
     {
         public override string BackgroundName => "home";
         public override bool AllowsMenuBanner => true;
-        private TextMeshProUGUI _continueSub, _streakText;
+        private TextMeshProUGUI _continueSub;
+        private RectTransform _body, _bottomRow;
+        private float _bannerSlotUnits = -1f;
+        private const float BottomRowHeight = 130f, BottomRowMargin = 36f, BodyGap = 14f;
         private string _journeySub = string.Empty, _dailySub = string.Empty, _pictureSub = string.Empty;
 
         protected override void Build()
@@ -64,20 +67,13 @@ namespace ArrowCanvas.UI.Screens
             top.pivot = new Vector2(0.5f, 1);
             top.sizeDelta = new Vector2(0, 140);
             UIFactory.Horizontal(top, 16, new RectOffset(36, 36, 24, 10), TextAnchor.MiddleLeft);
-            var streak = UIFactory.Panel(top, "Streak", ThemeRole.SurfaceRaised, 0.9f);
-            UIFactory.Size(streak, 230, 92);
-            var sRow = UIFactory.Rect(streak.transform, "Row");
-            UIFactory.Stretch(sRow, 18, 18, 0, 0);
-            UIFactory.Horizontal(sRow, 8, null, TextAnchor.MiddleCenter);
-            UIFactory.Icon(sRow, "fire", ThemeRole.Error, 50);
-            _streakText = UIFactory.Text(sRow, null, TextSize.Body, ThemeRole.Text, TextAlignmentOptions.MidlineLeft, true);
-            UIFactory.Size(_streakText, 130, 80);
             UIFactory.Spacer(top);
             CoinPill.Create(top);
             UIFactory.IconButton(top, "settings", ButtonStyle.Surface, () => Screens.Show<SettingsScreen>(), 96);
 
             var body = UIFactory.Rect(Root, "Body");
-            UIFactory.Stretch(body, 48, 48, 150, 40);
+            _body = body;
+            UIFactory.Stretch(body, 48, 48, 150, BottomRowMargin + BottomRowHeight + BodyGap);
             UIFactory.Vertical(body, 26, null, TextAnchor.UpperCenter);
 
             // Symbol + live wordmark instead of the pre-rendered horizontal logo: that PNG is cropped at the top and
@@ -102,16 +98,44 @@ namespace ArrowCanvas.UI.Screens
             ScreenKit.RowButton(body, "calendar", "home.daily", () => _dailySub, () => Screens.Show<DailyCalendarScreen>(), ThemeRole.Reward);
             ScreenKit.RowButton(body, "gallery", "home.pictures", () => _pictureSub, () => Screens.Show<PictureCategoriesScreen>(), ThemeRole.Secondary);
 
-            UIFactory.Spacer(body, 10, 0.6f);
-            var bottom = UIFactory.Rect(body, "BottomRow");
+            // Bottom row docked to the bottom edge; the menu banner (when shown) sits in a slot just above it.
+            var bottom = UIFactory.Rect(Root, "BottomRow");
+            _bottomRow = bottom;
+            bottom.anchorMin = new Vector2(0f, 0f);
+            bottom.anchorMax = new Vector2(1f, 0f);
+            bottom.pivot = new Vector2(0.5f, 0f);
+            bottom.offsetMin = new Vector2(48f, BottomRowMargin);
+            bottom.offsetMax = new Vector2(-48f, BottomRowMargin + BottomRowHeight);
             UIFactory.Horizontal(bottom, 20, null, TextAnchor.MiddleCenter, true);
-            UIFactory.Size(bottom, -1, 130);
             UIFactory.Button(bottom, "home.themes", ButtonStyle.Surface, () => Screens.Show<ShopScreen>(), "shop", 120, TextSize.Small);
             UIFactory.Button(bottom, "home.stats", ButtonStyle.Surface, () => Screens.Show<StatisticsScreen>(), "statistics", 120, TextSize.Small);
             UIFactory.Button(bottom, "home.howto", ButtonStyle.Surface, () => Screens.Show<HowToPlayScreen>(), "info", 120, TextSize.Small);
         }
 
         public override void OnShow(object arg) => Refresh();
+
+        public override bool HostsBanner => true;
+        private static readonly Vector3[] Corners = new Vector3[4];
+
+        /// <summary>Opens (or closes) the space between the menu and the bottom row for the banner.</summary>
+        public override void SetBannerSlot(float canvasUnits)
+        {
+            if (_body == null || Mathf.Abs(canvasUnits - _bannerSlotUnits) < 0.5f) return;
+            _bannerSlotUnits = canvasUnits;
+            _body.offsetMin = new Vector2(_body.offsetMin.x, BottomRowMargin + BottomRowHeight + BodyGap + canvasUnits);
+        }
+
+        /// <summary>Top edge of the bottom row in screen pixels (from the bottom): where the banner's bottom goes.</summary>
+        public override float BannerAnchorPixels()
+        {
+            if (_bottomRow == null) return 0f;
+            var corners = Corners;
+            _bottomRow.GetWorldCorners(corners);
+            var canvas = Screens.Canvas;
+            var cam = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
+            float gap = 8f * (canvas != null ? canvas.scaleFactor : 1f);
+            return RectTransformUtility.WorldToScreenPoint(cam, corners[1]).y + gap;
+        }
 
         public override void Refresh()
         {
@@ -125,7 +149,6 @@ namespace ArrowCanvas.UI.Screens
                 int lvl = s.Campaign.ContinueLevel;
                 _continueSub.text = loc.Format("home.continue_level", lvl, ChapterName(lvl));
             }
-            _streakText.text = s.Daily.CurrentStreak.ToString();
             _journeySub = loc.Format("home.journey_sub", s.Campaign.CompletedCount, CampaignPlan.TotalLevels, s.Campaign.TotalStars);
             _dailySub = s.Daily.IsCompleted(s.Daily.TodayKey) ? loc.Get("home.daily_done") : loc.Get("home.daily_ready");
             _pictureSub = loc.Format("home.pictures_sub", s.Save.Data.pictures.unlocked.Count, PictureCatalogDefaults.Campaign.Length);

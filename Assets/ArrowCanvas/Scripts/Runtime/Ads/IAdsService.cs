@@ -50,8 +50,15 @@ namespace ArrowCanvas.Ads
     /// </summary>
     public interface IBannerLayout
     {
-        /// <summary>Height of the visible banner in screen pixels (0 when no banner is showing).</summary>
+        /// <summary>Space to leave at the bottom for the banner in its default place, screen pixels (0 when hidden).</summary>
         float BannerHeightPixels { get; }
+        /// <summary>Height of the banner itself plus a small margin, screen pixels (0 when hidden).</summary>
+        float BannerOnlyPixels { get; }
+        /// <summary>
+        /// Moves the banner so its bottom edge is this many screen pixels above the bottom of the screen (e.g. just
+        /// above a menu's bottom row); 0 or less puts it back in its default place at the bottom.
+        /// </summary>
+        void SetBannerAnchor(float bottomPixels);
         event Action BannerLayoutChanged;
     }
 

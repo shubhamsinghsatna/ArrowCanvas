@@ -82,8 +82,45 @@ namespace ArrowCanvas.RemoteConfig
                         else Debug.Log("[RemoteConfig] Fetched" + (changed ? " (new values active)." : " (no changes)."));
                         if (changed) Updated?.Invoke();
                         onDone?.Invoke(changed);
+                        ListenForRealtimeUpdates();
                     });
                 }));
+            });
+        }
+
+        private bool _listening;
+
+        /// <summary>
+        /// Real-time Remote Config: when a new template is published in the Firebase console, the backend pushes it
+        /// to running apps within seconds (no waiting for the fetch interval), so a store-update prompt shows on the
+        /// next menu screen.
+        /// </summary>
+        private void ListenForRealtimeUpdates()
+        {
+            if (_listening) return;
+            _listening = true;
+            try
+            {
+                Rc.OnConfigUpdateListener += OnConfigUpdate;
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[RemoteConfig] Real-time updates unavailable: " + e.Message);
+            }
+        }
+
+        private void OnConfigUpdate(object sender, ConfigUpdateEventArgs args)
+        {
+            if (args.Error != RemoteConfigError.None)
+            {
+                Debug.LogWarning("[RemoteConfig] Real-time update error: " + args.Error);
+                return;
+            }
+            Rc.ActivateAsync().ContinueWithOnMainThread(task =>
+            {
+                if (task.IsFaulted || task.IsCanceled) return;
+                Debug.Log("[RemoteConfig] Real-time update: " + string.Join(", ", args.UpdatedKeys));
+                Updated?.Invoke();
             });
         }
     }

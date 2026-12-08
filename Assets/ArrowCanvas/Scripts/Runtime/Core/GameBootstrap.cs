@@ -52,6 +52,8 @@ namespace ArrowCanvas.Core
             cam.nearClipPlane = 0.1f;
             cam.farClipPlane = 50f;
             cam.eventMask = 0; // no OnMouse* handlers in the game: skip legacy mouse-event raycasts
+            // Unity plays nothing without an AudioListener, and Main.unity's camera has none: every sound was silent.
+            if (FindAnyObjectByType<AudioListener>() == null) cam.gameObject.AddComponent<AudioListener>();
 
             var uiGo = new GameObject("UI");
             uiGo.transform.SetParent(transform, false);

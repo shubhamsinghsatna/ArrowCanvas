@@ -13,9 +13,6 @@ namespace ArrowCanvas.UI.Screens
     /// <summary>Coin and theme shop: cosmetic themes, hint packs and an optional daily ad bonus.</summary>
     public sealed class ShopScreen : UIScreen
     {
-        public const int HintPackSize = 3;
-        public const int HintPackPrice = 300;
-
         public override string BackgroundName => "shop";
         public override bool AllowsMenuBanner => true;
         private RectTransform _list;
@@ -38,12 +35,12 @@ namespace ArrowCanvas.UI.Screens
             ScreenKit.Label(_list, "shop.themes_note", TextSize.Caption, ThemeRole.MutedText, TextAlignmentOptions.MidlineLeft, false, 50);
             foreach (var theme in ThemeCatalog.Themes) BuildTheme(theme);
 
-            ScreenKit.Label(_list, "shop.boosts", TextSize.Heading, ThemeRole.Text, TextAlignmentOptions.MidlineLeft, true, 80);
-            ScreenKit.RowButton(_list, "hint", null, () => UIContext.F("shop.hints_owned", s.Currency.FreeHints), BuyHints,
-                ThemeRole.Reward, 170, () => UIContext.F("shop.price", HintPackPrice), () => UIContext.F("shop.hint_pack", HintPackSize));
             if (s.Daily.CanClaimAdBonus)
+            {
+                ScreenKit.Label(_list, "shop.boosts", TextSize.Heading, ThemeRole.Text, TextAlignmentOptions.MidlineLeft, true, 80);
                 ScreenKit.RowButton(_list, "gift", "shop.free_coins", () => UIContext.T("ads.optional_note"), WatchForCoins,
                     ThemeRole.Positive, 170, () => "+" + EconomyRules.DailyAdBonus);
+            }
             LocalizedText.RefreshAll();
         }
 
@@ -119,21 +116,6 @@ namespace ArrowCanvas.UI.Screens
             s.Save.Data.themes.selected = id;
             s.Save.Save();
             s.Theme.Apply(id, s.Save.Data.settings.highContrast);
-            Refresh();
-        }
-
-        private void BuyHints()
-        {
-            var s = Services;
-            if (!s.Currency.TrySpend(HintPackPrice))
-            {
-                Screens.Toast(s.Localization.Format("shop.need_coins", HintPackPrice - s.Currency.Coins));
-                return;
-            }
-            s.Save.Data.profile.freeHints += HintPackSize;
-            s.Events.Publish(new HintsChangedEvent { FreeHints = s.Save.Data.profile.freeHints });
-            s.Save.Save();
-            s.Audio.Play(Sfx.Coin);
             Refresh();
         }
 

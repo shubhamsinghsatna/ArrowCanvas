@@ -268,8 +268,111 @@ namespace ArrowCanvas.Ads
         /// is added explicitly. Density and insets come from Android itself rather than Screen.dpi.
         /// </summary>
         public float BannerHeightPixels => _bannerShowing ? _reservedPixels : 0f;
+        public float BannerOnlyPixels => _bannerShowing ? _bannerOnlyPixels : 0f;
 
-        private float _reservedPixels;
+        private float _reservedPixels, _bannerOnlyPixels;
+
+        // Where the banner's bottom edge should be (screen px from the bottom; 0 = LevelPlay's own bottom placement).
+        private float _anchorPixels, _appliedAnchorPixels = -1f;
+        private bool _anchorPending;
+        private int _anchorAttempts;
+
+        public void SetBannerAnchor(float bottomPixels)
+        {
+            _anchorPixels = Mathf.Max(0f, bottomPixels);
+            ScheduleAnchor(0.15f); // coalesces the stream of values while a screen animates in
+        }
+
+        private void ScheduleAnchor(float delay)
+        {
+            if (_anchorPending) return;
+            _anchorPending = true;
+            After(delay, () =>
+            {
+                _anchorPending = false;
+                if (_banner == null || !_bannerShowing) { _appliedAnchorPixels = -1f; return; }
+                if (Mathf.Abs(_anchorPixels - _appliedAnchorPixels) < 1f) return;
+                _anchorAttempts = 0;
+                ApplyAnchor();
+            });
+        }
+
+        /// <summary>
+        /// LevelPlay fixes the banner's position when the ad object is created, so moving it would mean destroying
+        /// and reloading it. Instead the native banner view is shifted with View.setTranslationY: no reload, no
+        /// layout pass, and translation 0 restores LevelPlay's own placement.
+        /// </summary>
+        private void ApplyAnchor()
+        {
+            float target = _anchorPixels;
+#if UNITY_ANDROID && !UNITY_EDITOR
+            float screenHeight = Screen.height;
+            try
+            {
+                using (var player = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+                {
+                    var activity = player.GetStatic<AndroidJavaObject>("currentActivity");
+                    activity.Call("runOnUiThread", new AndroidJavaRunnable(() =>
+                    {
+                        bool applied = false;
+                        try
+                        {
+                            using (var content = activity.Call<AndroidJavaObject>("findViewById", 0x01020002)) // android.R.id.content
+                            {
+                                int contentHeight = content.Call<int>("getHeight");
+                                int count = content.Call<int>("getChildCount");
+                                for (int i = 0; i < count; i++)
+                                {
+                                    using (var child = content.Call<AndroidJavaObject>("getChildAt", i))
+                                    using (var cls = child.Call<AndroidJavaObject>("getClass"))
+                                    {
+                                        if (!cls.Call<string>("getName").Contains("Banner")) continue;
+                                        if (target <= 0f) { child.Call("setTranslationY", 0f); applied = true; continue; }
+                                        if (child.Call<int>("getHeight") <= 0 || contentHeight <= 0) continue; // not laid out yet
+                                        // Unity draws into the whole content view: convert screen px to view px.
+                                        float bottomFromBottom = target * contentHeight / Mathf.Max(1f, screenHeight);
+                                        float layoutBottom = child.Call<int>("getBottom");
+                                        child.Call("setTranslationY", contentHeight - bottomFromBottom - layoutBottom);
+                                        applied = true;
+                                    }
+                                }
+                            }
+                        }
+                        catch (Exception e)
+                        {
+                            Debug.LogWarning("[Ads] Could not move the banner: " + e.Message);
+                        }
+                        finally
+                        {
+                            activity.Dispose();
+                        }
+                        _anchorApplied = applied;
+                    }));
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[Ads] Could not move the banner: " + e.Message);
+                return;
+            }
+            // The UI thread reports back asynchronously; check, and retry while the banner view is not laid out yet.
+            After(0.4f, () =>
+            {
+                if (_anchorApplied)
+                {
+                    _appliedAnchorPixels = target;
+                    _anchorApplied = false;
+                    Debug.Log(target > 0f ? $"[Ads] Banner placed above the menu's bottom row ({target:0}px from the bottom)."
+                                          : "[Ads] Banner back in its default place.");
+                }
+                else if (++_anchorAttempts < 8 && _bannerShowing) ApplyAnchor();
+            });
+#else
+            _appliedAnchorPixels = target;
+#endif
+        }
+
+        private volatile bool _anchorApplied;
 
         /// <summary>Measured once per show (JNI calls), then read every frame by the menus.</summary>
         private float MeasureReservedPixels()
@@ -279,6 +382,7 @@ namespace ArrowCanvas.Ads
             float navBar = navBarBottom * windowToScreen;
             float alreadyInset = Screen.safeArea.yMin; // part of the nav bar Unity's safe area already excludes
             float total = banner + Mathf.Max(0f, navBar - alreadyInset);
+            _bannerOnlyPixels = banner;
             Debug.Log($"[Ads] Banner shown: reserving {total:0}px (density {density:0.##}, navBar {navBar:0}px, " +
                       $"safeArea.yMin {alreadyInset:0}px, screen {Screen.width}x{Screen.height}, window->screen {windowToScreen:0.###}).");
             return total;
@@ -335,6 +439,8 @@ namespace ArrowCanvas.Ads
                 _reservedPixels = MeasureReservedPixels();
                 _banner.ShowAd();
                 _banner.ResumeAutoRefresh();
+                _appliedAnchorPixels = -1f;
+                ScheduleAnchor(0.3f); // put it above the menu's bottom row if the current screen wants that
             }
             else if (_banner != null)
             {

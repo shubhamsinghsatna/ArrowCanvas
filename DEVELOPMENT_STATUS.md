@@ -50,7 +50,11 @@ Legend: ✅ done & verified in this environment · 🟡 implemented, needs devic
 
 ## Phase 6 – UI, audio, economy
 - ✅ All 16 screens + pause/complete/failed/reveal/dialog overlays (screenshots in `Docs/Screenshots`)
-- ✅ Coins, hints (3 free, 120 coins, no charge when no move, disabled during animation), chances, extra chance, hint packs
+- ✅ Coins (themes only), hints: 3 free per day (local date), then one rewarded ad per hint; hints are never sold
+  (2026-12-08: coin hints and hint packs removed), no charge when no move, disabled during animation; chances, extra chance
+- ✅ 2026-12-08: Settings has no Accessibility or Language sections (saved values reset to defaults); Home's fire/streak
+  pill removed; sound fixed (Main.unity's camera had no AudioListener, so everything was silent); Remote Config
+  real-time updates + `Docs/Firebase/remoteconfig.template.json` (publish via console or `firebase deploy --only remoteconfig`)
 - ✅ Six cosmetic themes (shop), high contrast, reduced motion, colour-independent feedback (shapes/text)
 - ✅ Separate music / SFX / UI channels, mute + volumes; haptics (soft / warning / celebration) with toggle
 - ✅ Localization architecture (307 EN strings, no hard-coded UI text); 🟡 Hindi scaffold hidden until a Devanagari font + native review

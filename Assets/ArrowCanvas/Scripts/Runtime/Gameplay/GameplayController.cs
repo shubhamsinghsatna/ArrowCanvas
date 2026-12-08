@@ -374,7 +374,7 @@ namespace ArrowCanvas.Gameplay
         /// <param name="paidByAd">The hint was earned by a rewarded ad (free).</param>
         /// <param name="payWithCoins">The player chose to spend coins. Coins are never spent silently: once the free
         /// hints are used up, <see cref="HintResult.NeedsPayment"/> lets the HUD offer "watch an ad" or "use coins".</param>
-        public HintResult RequestHint(bool paidByAd = false, bool payWithCoins = false)
+        public HintResult RequestHint(bool paidByAd = false)
         {
             if (!CanInteract || _view.IsAnimating) return HintResult.Busy;
             int hint = Session.FindHint();
@@ -385,8 +385,8 @@ namespace ArrowCanvas.Gameplay
                 _s.Audio.Play(Sfx.Hint);
                 return HintResult.AlreadyShown;
             }
-            if (!paidByAd && !_s.Currency.TryConsumeFreeHint() && !(payWithCoins && _s.Currency.TrySpend(EconomyRules.HintCost)))
-                return HintResult.NeedsPayment;
+            if (!paidByAd && !_s.Currency.TryConsumeFreeHint())
+                return HintResult.NeedsPayment; // today's free hints are used up: the caller offers a rewarded ad
             Session.RegisterHintUsed();
             _view.ShowHint(hint);
             _s.Audio.Play(Sfx.Hint);

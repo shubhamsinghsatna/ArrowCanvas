@@ -8,8 +8,8 @@ namespace ArrowCanvas.Economy
     public static class EconomyRules
     {
         public const int StartingCoins = 100;
-        public const int FreeStarterHints = 3;
-        public const int HintCost = 120;
+        /// <summary>Free hints every day (local date); after that each hint is a rewarded ad. Hints are never sold.</summary>
+        public const int FreeHintsPerDay = 3;
         public const int MaxMistakes = 3;
         public const int PerfectBonus = 10;
         public const int DailyBonus = 50;
@@ -42,6 +42,26 @@ namespace ArrowCanvas.Economy
 
         public static bool IsPerfect(int mistakes, int hintsUsed, bool usedExtraChance) =>
             mistakes == 0 && hintsUsed == 0 && !usedExtraChance;
+    }
+
+    /// <summary>The daily free-hint allowance, stored on the profile as (date key, hints used that date).</summary>
+    public static class DailyHintAllowance
+    {
+        public static int Remaining(Persistence.PlayerProfile profile, string todayKey) =>
+            profile.freeHintDay == todayKey ? Math.Max(0, EconomyRules.FreeHintsPerDay - profile.freeHintsUsedToday) : EconomyRules.FreeHintsPerDay;
+
+        /// <summary>Uses one of today's free hints; false when they are all used (a new date starts a fresh allowance).</summary>
+        public static bool TryConsume(Persistence.PlayerProfile profile, string todayKey)
+        {
+            if (profile.freeHintDay != todayKey)
+            {
+                profile.freeHintDay = todayKey;
+                profile.freeHintsUsedToday = 0;
+            }
+            if (profile.freeHintsUsedToday >= EconomyRules.FreeHintsPerDay) return false;
+            profile.freeHintsUsedToday++;
+            return true;
+        }
     }
 
     public struct CompletionInput

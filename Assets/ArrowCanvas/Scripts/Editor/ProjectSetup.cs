@@ -405,6 +405,7 @@ namespace ArrowCanvas.EditorTools
             cam.transform.position = new Vector3(0, 0, -10);
             cam.allowMSAA = false;
             cam.allowHDR = false;
+            camGo.AddComponent<AudioListener>(); // required for any sound to be heard
             var boot = new GameObject("GameBootstrap").AddComponent<GameBootstrap>();
             boot.startDemoIndex = demoIndex;
             RenderSettings.ambientMode = AmbientMode.Flat;

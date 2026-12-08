@@ -27,6 +27,13 @@ namespace ArrowCanvas.UI
         public virtual bool IsOverlay => false;
         /// <summary>Whether a menu banner ad may be displayed while this screen is visible.</summary>
         public virtual bool AllowsMenuBanner => false;
+        /// <summary>
+        /// The screen leaves its own slot for the menu banner (instead of the whole screen being raised) and tells
+        /// where the banner's bottom edge goes, via <see cref="BannerAnchorPixels"/>.
+        /// </summary>
+        public virtual bool HostsBanner => false;
+        public virtual void SetBannerSlot(float canvasUnits) { }
+        public virtual float BannerAnchorPixels() => 0f;
         /// <summary>Draws the themed background image behind this screen.</summary>
         public virtual string BackgroundName => null;
         /// <summary>True for the gameplay screen: the canvas background is hidden so the board camera is visible.</summary>
@@ -395,12 +402,29 @@ namespace ArrowCanvas.UI
         /// the banner however and whenever it appears (no reliance on event timing).
         /// </summary>
         public Func<float> BottomInsetSource;
-        private float _appliedInset = -1f;
+        /// <summary>Height of the banner itself (screen pixels, 0 when hidden), for screens that host it in a slot.</summary>
+        public Func<float> BannerSlotSource;
+        /// <summary>Receives where the banner's bottom edge should be (screen pixels from the bottom; 0 = default).</summary>
+        public Action<float> BannerAnchorSink;
+        private float _appliedInset = -1f, _appliedAnchor = -1f;
 
         private void ApplyBottomInsetFromSource()
         {
             if (BottomInsetSource == null || _screenLayer == null) return;
-            float px = BottomInsetSource();
+            var current = Current;
+            bool hosted = current != null && current.HostsBanner && TopOverlay == null;
+            float px = hosted ? 0f : BottomInsetSource();
+            if (current != null && current.HostsBanner)
+            {
+                float slot = BannerSlotSource?.Invoke() ?? 0f;
+                current.SetBannerSlot(Canvas != null && Canvas.scaleFactor > 0f ? slot / Canvas.scaleFactor : 0f);
+            }
+            float anchor = hosted && BottomInsetSource() > 0f ? current.BannerAnchorPixels() : 0f;
+            if (Mathf.Abs(anchor - _appliedAnchor) >= 1f)
+            {
+                _appliedAnchor = anchor;
+                BannerAnchorSink?.Invoke(anchor);
+            }
             if (Mathf.Abs(px - _appliedInset) < 0.5f) return;
             _appliedInset = px;
             SetBottomInsetPixels(px);

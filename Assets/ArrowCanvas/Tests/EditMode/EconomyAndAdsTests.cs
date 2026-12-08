@@ -11,6 +11,19 @@ namespace ArrowCanvas.Tests
     public class EconomyAndAdsTests
     {
         [Test]
+        public void DailyHints_ThreeFreePerDate_ThenNone_ResetNextDay()
+        {
+            var profile = new Persistence.PlayerProfile();
+            Assert.AreEqual(3, DailyHintAllowance.Remaining(profile, "2026-12-08"));
+            for (int i = 0; i < 3; i++) Assert.IsTrue(DailyHintAllowance.TryConsume(profile, "2026-12-08"));
+            Assert.AreEqual(0, DailyHintAllowance.Remaining(profile, "2026-12-08"));
+            Assert.IsFalse(DailyHintAllowance.TryConsume(profile, "2026-12-08"), "the 4th hint of the day needs an ad");
+            Assert.AreEqual(3, DailyHintAllowance.Remaining(profile, "2026-12-09"), "a new day brings 3 fresh hints");
+            Assert.IsTrue(DailyHintAllowance.TryConsume(profile, "2026-12-09"));
+            Assert.AreEqual(2, DailyHintAllowance.Remaining(profile, "2026-12-09"));
+        }
+
+        [Test]
         public void Stars_FollowDeterministicRules()
         {
             Assert.AreEqual(3, EconomyRules.Stars(0, 0, false));

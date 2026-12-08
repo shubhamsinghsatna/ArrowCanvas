@@ -1,0 +1,29 @@
+{
+  "parameters": {
+    "update_latest_version": {
+      "defaultValue": { "value": "1.0.0" },
+      "description": "Newest version on Google Play (e.g. 1.0.3). Installs older than this see the optional 'Update available' prompt.",
+      "valueType": "STRING"
+    },
+    "update_min_version": {
+      "defaultValue": { "value": "" },
+      "description": "Oldest supported version. Installs older than this see 'Update required' (cannot be dismissed). Empty = no forced update.",
+      "valueType": "STRING"
+    },
+    "update_prompt_interval_hours": {
+      "defaultValue": { "value": "72" },
+      "description": "Hours that 'Later' snoozes the optional prompt for the same version.",
+      "valueType": "NUMBER"
+    },
+    "update_message": {
+      "defaultValue": { "value": "" },
+      "description": "Optional custom text for the update prompt. Empty = the game's built-in text.",
+      "valueType": "STRING"
+    },
+    "update_url": {
+      "defaultValue": { "value": "" },
+      "description": "Optional store link. Empty = this app's Google Play page.",
+      "valueType": "STRING"
+    }
+  }
+}

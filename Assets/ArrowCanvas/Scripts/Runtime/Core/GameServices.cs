@@ -110,7 +110,7 @@ namespace ArrowCanvas.Core
             s.Audio.Init(s.Config, data.settings);
             s.Haptics = new HapticManager(data.settings);
             s.Content = new ContentRepository();
-            s.Currency = new CurrencyManager(s.Save, s.Events);
+            s.Currency = new CurrencyManager(s.Save, s.Events, s.Clock);
             s.Campaign = new CampaignProgression(s.Save);
             s.Achievements = new AchievementManager(s.Save, s.Events);
             s.Rewards = new RewardManager(s.Save, s.Currency, s.Campaign, s.Achievements);

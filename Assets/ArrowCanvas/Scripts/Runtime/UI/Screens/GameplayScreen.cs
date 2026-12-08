@@ -229,14 +229,12 @@ namespace ArrowCanvas.UI.Screens
             if (_tutorialCard != null) _tutorialCard.SetActive(false);
         }
 
-        /// <summary>"AD" while a rewarded ad is ready (every hint is an ad); otherwise saved hints "×n" or the coin price.</summary>
+        /// <summary>Free hints left today ("×3", "×2", "×1"), then "AD": every further hint is a rewarded ad.</summary>
         private void RefreshHintBadge()
         {
             if (_hintBadge == null || Services == null) return;
-            var currency = Services.Currency;
-            string text = Services.Ads.Rewards.IsAvailable ? Services.Localization.Get("hint.badge_ad")
-                : currency.FreeHints > 0 ? "×" + currency.FreeHints
-                : EconomyRules.HintCost.ToString();
+            int free = Services.Currency.FreeHints;
+            string text = free > 0 ? "×" + free : Services.Localization.Get("hint.badge_ad");
             if (_hintBadge.text != text) _hintBadge.text = text;
         }
 
@@ -255,8 +253,8 @@ namespace ArrowCanvas.UI.Screens
         // ------------------------------------------------------------------ actions
 
         /// <summary>
-        /// Every hint is paid by a rewarded ad. Tapping plays the ad straight away; the hint appears once the SDK
-        /// confirms the reward. Only when no ad is available can the player fall back to a saved hint or coins.
+        /// The first <see cref="EconomyRules.FreeHintsPerDay"/> hints each day are free; after that every hint is a
+        /// rewarded ad, and the hint appears once the SDK confirms the reward. Hints are never bought.
         /// </summary>
         private void OnHintClicked()
         {
@@ -272,49 +270,32 @@ namespace ArrowCanvas.UI.Screens
                 case HintResult.Busy:
                     return;
             }
-            var ads = Services.Ads;
-            if (ads.Rewards.IsAvailable)
+            int level = Gameplay.Request?.LevelNumber ?? 0;
+            if (Services.Currency.FreeHints > 0)
             {
-                ads.Rewards.Request(AdPlacement.RewardedHint, Gameplay.RewardContext("hint" + Gameplay.Session.HintsUsed),
-                    () =>
-                    {
-                        if (Gameplay.RequestHint(true) == HintResult.Shown) Services.Analytics.HintUsed("ad", Gameplay.Request?.LevelNumber ?? 0);
-                        UpdateStatus(Gameplay.Session, Gameplay.IsAnimating);
-                    },
-                    o =>
-                    {
-                        if (o == RewardedOutcome.DismissedEarly) Screens.Toast(loc.Get("ads.dismissed"));
-                        else OfferHintFallback(); // the ad failed to show: same fallback as "no ad available"
-                    });
+                if (Gameplay.RequestHint() == HintResult.Shown)
+                {
+                    Services.Analytics.HintUsed("free", level);
+                    int left = Services.Currency.FreeHints;
+                    Screens.Toast(left > 0 ? loc.Format("hint.free_left", left) : loc.Get("hint.free_last"), 1.8f);
+                }
+                UpdateStatus(Gameplay.Session, Gameplay.IsAnimating);
                 return;
             }
-            ads.Service.LoadRewarded();
-            OfferHintFallback();
-        }
-
-        /// <summary>No rewarded ad available: offer a saved hint, coins or the shop. Nothing is charged until chosen.</summary>
-        private void OfferHintFallback()
-        {
-            var loc = Services.Localization;
-            var currency = Services.Currency;
-            var buttons = new List<DialogButton>();
-            if (currency.FreeHints > 0)
-                buttons.Add(new DialogButton("hint.use_saved", ButtonStyle.Primary, "hint", () =>
+            var ads = Services.Ads;
+            if (!ads.Rewards.IsAvailable)
+            {
+                ads.Service.LoadRewarded();
+                Screens.Toast(loc.Get("hint.no_ad"), 2.2f);
+                return;
+            }
+            ads.Rewards.Request(AdPlacement.RewardedHint, Gameplay.RewardContext("hint" + Gameplay.Session.HintsUsed),
+                () =>
                 {
-                    if (Gameplay.RequestHint() == HintResult.Shown) Services.Analytics.HintUsed("saved", Gameplay.Request?.LevelNumber ?? 0);
+                    if (Gameplay.RequestHint(true) == HintResult.Shown) Services.Analytics.HintUsed("ad", level);
                     UpdateStatus(Gameplay.Session, Gameplay.IsAnimating);
-                }));
-            if (currency.Coins >= EconomyRules.HintCost)
-                buttons.Add(new DialogButton("hint.use_coins", ButtonStyle.Secondary, "coin", () =>
-                {
-                    if (Gameplay.RequestHint(false, true) == HintResult.Shown) Services.Analytics.HintUsed("coins", Gameplay.Request?.LevelNumber ?? 0);
-                    UpdateStatus(Gameplay.Session, Gameplay.IsAnimating);
-                }));
-            if (currency.FreeHints <= 0 && currency.Coins < EconomyRules.HintCost)
-                buttons.Add(new DialogButton("hint.open_shop", ButtonStyle.Secondary, "shop", () => Screens.Show<ShopScreen>()));
-            buttons.Add(new DialogButton("common.cancel", ButtonStyle.Ghost, null, null));
-            DialogOverlay.Open(Screens, "hint.no_ad_title",
-                loc.Format("hint.no_ad_body", currency.FreeHints, EconomyRules.HintCost, currency.Coins), buttons);
+                },
+                o => Screens.Toast(loc.Get(o == RewardedOutcome.DismissedEarly ? "ads.dismissed" : "hint.no_ad"), 2.2f));
         }
 
         private void OnRestartClicked()

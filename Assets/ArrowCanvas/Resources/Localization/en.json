@@ -432,28 +432,20 @@
    "v": "AD"
   },
   {
-   "k": "hint.no_ad_body",
-   "v": "Hints come from a short ad. While none is available you can use a saved hint (you have {0}) or {1} coins (you have {2})."
+   "k": "hint.free_last",
+   "v": "That was today's last free hint - more hints with a short ad"
   },
   {
-   "k": "hint.no_ad_title",
-   "v": "No ad available right now"
+   "k": "hint.free_left",
+   "v": "Free hint used - {0} left today"
+  },
+  {
+   "k": "hint.no_ad",
+   "v": "No ad available right now - try again in a moment."
   },
   {
    "k": "hint.none",
    "v": "No safe move found - nothing was charged."
-  },
-  {
-   "k": "hint.open_shop",
-   "v": "Get hints in the shop"
-  },
-  {
-   "k": "hint.use_coins",
-   "v": "Use coins"
-  },
-  {
-   "k": "hint.use_saved",
-   "v": "Use a saved hint"
   },
   {
    "k": "home.continue",
@@ -553,7 +545,7 @@
   },
   {
    "k": "howto.step4.body",
-   "v": "Hints highlight an arrow that is safe to tap. Watch a short ad for each hint; saved hints and coins work when no ad is available."
+   "v": "Hints highlight an arrow that is safe to tap. You get 3 free hints every day; after that, watch a short ad for each hint."
   },
   {
    "k": "howto.step4.title",
@@ -940,44 +932,16 @@
    "v": "Added to your gallery (+25 coins)"
   },
   {
-   "k": "settings.accessibility",
-   "v": "Accessibility"
-  },
-  {
    "k": "settings.audio",
    "v": "Sound"
-  },
-  {
-   "k": "settings.combo",
-   "v": "Show combo messages"
-  },
-  {
-   "k": "settings.coming_soon",
-   "v": "coming soon"
   },
   {
    "k": "settings.haptics",
    "v": "Vibration"
   },
   {
-   "k": "settings.high_contrast",
-   "v": "High contrast"
-  },
-  {
-   "k": "settings.high_contrast_desc",
-   "v": "Stronger colours and plain backgrounds."
-  },
-  {
    "k": "settings.howto",
    "v": "How to play"
-  },
-  {
-   "k": "settings.language",
-   "v": "Language"
-  },
-  {
-   "k": "settings.language_soon",
-   "v": "This language is not available yet."
   },
   {
    "k": "settings.more",
@@ -1006,14 +970,6 @@
   {
    "k": "settings.privacy",
    "v": "Privacy, ads & data"
-  },
-  {
-   "k": "settings.reduced_motion",
-   "v": "Reduced motion"
-  },
-  {
-   "k": "settings.reduced_motion_desc",
-   "v": "Shorter, calmer animations without shaking or ripples."
   },
   {
    "k": "settings.sfx",
@@ -1058,14 +1014,6 @@
   {
    "k": "shop.free_coins",
    "v": "Free daily coins"
-  },
-  {
-   "k": "shop.hint_pack",
-   "v": "{0} hints"
-  },
-  {
-   "k": "shop.hints_owned",
-   "v": "You own {0} hints"
   },
   {
    "k": "shop.need_coins",
@@ -1245,7 +1193,7 @@
   },
   {
    "k": "tutorial.level7",
-   "v": "Stuck? The hint button highlights a safe arrow. You start with 3 free hints."
+   "v": "Stuck? The hint button highlights a safe arrow. You get 3 free hints every day."
   },
   {
    "k": "tutorial.level8",

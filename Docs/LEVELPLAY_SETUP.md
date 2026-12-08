@@ -43,6 +43,9 @@ Current ids (Android):
 * **Banner**: only on menu screens. The menus move up by the banner's height plus any Android navigation bar the
   banner sits above (measured from Android, logged as `[Ads] Banner shown: reserving …px` and
   `[UI] Screens raised by …px`); the banner is hidden and its refresh paused during gameplay and dialogs.
+  On **Home** the banner sits just above the bottom button row (Themes / Stats / How to play) instead: Home opens a
+  slot for it and the native banner view is moved with `View.setTranslationY` (no reload; logged as
+  `[Ads] Banner placed above the menu's bottom row …`). Other menu screens keep it at the bottom.
 * Failed loads retry in the background after 4, 8, 16 … 128 s. Full-screen ads pause music and board input.
 
 ## Ad networks
