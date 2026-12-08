@@ -16,8 +16,18 @@ namespace ArrowCanvas.EditorTools
         [MenuItem("ArrowCanvas/Build/Android App Bundle (Release AAB)", priority = 40)]
         public static void BuildAabMenu()
         {
-            bool signed = PlayerSettings.Android.useCustomKeystore && File.Exists(PlayerSettings.Android.keystoreName);
-            if (!signed && !EditorUtility.DisplayDialog("Upload key not configured",
+            bool keystoreSet = PlayerSettings.Android.useCustomKeystore && File.Exists(PlayerSettings.Android.keystoreName);
+            if (keystoreSet && (string.IsNullOrEmpty(PlayerSettings.Android.keystorePass) || string.IsNullOrEmpty(PlayerSettings.Android.keyaliasPass)))
+            {
+                // Unity forgets the passwords when the editor restarts; building now would silently fall back to the debug key.
+                EditorUtility.DisplayDialog("Enter the keystore passwords",
+                    "The upload keystore is selected but its passwords are empty (Unity forgets them when the editor restarts).\n\n" +
+                    "Open Edit > Project Settings > Player > Android > Publishing Settings, enter the keystore and key passwords, then build again.",
+                    "OK");
+                SettingsService.OpenProjectSettings("Project/Player");
+                return;
+            }
+            if (!keystoreSet && !EditorUtility.DisplayDialog("Upload key not configured",
                     "No release keystore is set in Player Settings > Publishing Settings. The AAB will be signed with the DEBUG key and Google Play will reject it.\n\nBuild anyway?",
                     "Build (debug-signed)", "Cancel"))
                 return;
