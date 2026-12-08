@@ -26,11 +26,11 @@ namespace ArrowCanvas.Ads
         public bool adapterDebugInDevelopmentBuilds = true;
         [Tooltip("Development builds on a device only: an interstitial after every completed level (no first-10-levels " +
                  "gate, no cooldowns) so ads can be checked quickly. Release builds always use 'frequency'.")]
-        public bool relaxedInterstitialPacingInDevelopmentBuilds = true;
+        public bool relaxedInterstitialPacingInDevelopmentBuilds;
 
         [Header("Placement")]
-        [Tooltip("Show banners on menu screens (never on the gameplay board).")]
-        public bool enableMenuBanners = true;
+        [Tooltip("Show banners on menu screens (never on the gameplay board). Off: the game shows no banners.")]
+        public bool enableMenuBanners;
         [Tooltip("Treat the audience as child-directed (only if your Play Console target audience includes children).")]
         public bool tagForChildDirectedTreatment;
         public AdFrequencyConfig frequency = new AdFrequencyConfig();

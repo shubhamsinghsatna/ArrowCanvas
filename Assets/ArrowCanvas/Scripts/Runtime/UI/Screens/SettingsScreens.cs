@@ -110,7 +110,13 @@ namespace ArrowCanvas.UI.Screens
             // "On" means the sound plays (same as the pause menu); a green "On" next to "Mute ..." read as sound on.
             SettingsWidgets.Toggle(_list, "settings.music_on", null, () => !st.musicMuted, v => { st.musicMuted = !v; Changed(); });
             SettingsWidgets.Toggle(_list, "settings.sfx_on", null, () => !st.sfxMuted, v => { st.sfxMuted = !v; Changed(); });
-            SettingsWidgets.Toggle(_list, "settings.haptics", null, () => st.hapticsEnabled, v => { st.hapticsEnabled = v; Changed(); });
+            if (Services.Haptics.IsSupported) // no Vibration switch on devices without a motor
+                SettingsWidgets.Toggle(_list, "settings.haptics", null, () => st.hapticsEnabled, v =>
+                {
+                    st.hapticsEnabled = v;
+                    Changed();
+                    if (v) Services.Haptics.Play(HapticKind.Soft); // a sample, so turning it on is felt
+                });
 
             ScreenKit.Label(_list, "settings.more", TextSize.Heading, ThemeRole.Text, TextAlignmentOptions.MidlineLeft, true, 80);
             ScreenKit.RowButton(_list, "info", "settings.howto", null, () => Screens.Show<HowToPlayScreen>(), ThemeRole.Primary, 140);

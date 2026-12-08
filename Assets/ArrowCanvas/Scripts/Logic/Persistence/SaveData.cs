@@ -54,6 +54,11 @@ namespace ArrowCanvas.Persistence
         /// <summary>Latest store version the optional "update available" prompt was shown for, and when (Unix s).</summary>
         public string lastUpdatePromptVersion = string.Empty;
         public long lastUpdatePromptUnix;
+        /// <summary>Store review prompt (see <see cref="Economy.ReviewPromptRules"/>): levels completed since install,
+        /// the count at which to ask next, and whether the player chose "Rate now".</summary>
+        public int reviewLevelsCompleted;
+        public int reviewNextAt;
+        public bool reviewDone;
     }
 
     [Serializable]

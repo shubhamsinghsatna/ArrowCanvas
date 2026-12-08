@@ -69,6 +69,8 @@ namespace ArrowCanvas.Persistence
             if (data.profile.freeHints < 0) data.profile.freeHints = 0;
             data.profile.freeHintDay ??= string.Empty;
             if (data.profile.freeHintsUsedToday < 0) data.profile.freeHintsUsedToday = 0;
+            if (data.profile.reviewLevelsCompleted < 0) data.profile.reviewLevelsCompleted = 0;
+            if (data.profile.reviewNextAt < 0) data.profile.reviewNextAt = 0;
             if (data.campaign.highestUnlocked < 1) data.campaign.highestUnlocked = 1;
             if (data.createdUnix <= 0) data.createdUnix = nowUnix;
             data.settings.musicVolume = Clamp01(data.settings.musicVolume);

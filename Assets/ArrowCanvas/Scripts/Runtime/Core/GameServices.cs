@@ -91,6 +91,7 @@ namespace ArrowCanvas.Core
         public GameAnalytics Analytics { get; private set; }
         public IRemoteConfig RemoteConfig { get; private set; }
         public UpdateChecker Updates { get; private set; }
+        public StoreReview Review { get; private set; }
 
         public static GameServices Create(MonoBehaviour host, IClock clock = null, SaveManager save = null)
         {
@@ -122,6 +123,7 @@ namespace ArrowCanvas.Core
             s.Ads = new AdsManager(host, data.ads, s.Clock, () => s.Save.Save(), s.Analytics);
             s.RemoteConfig = CreateRemoteConfig();
             s.Updates = new UpdateChecker(s.RemoteConfig, s.Save, s.Clock, s.Analytics);
+            s.Review = new StoreReview(s.Save, s.Analytics);
             s.Notifications = new NotificationService();
             s.Notifications.Initialize();
             s.Save.DataReplaced += _ => s.OnDataReplaced();
@@ -172,6 +174,7 @@ namespace ArrowCanvas.Core
             UIContext.Palette = Theme.Palette;
             UIContext.Loc = Localization;
             UIContext.Audio = Audio;
+            UIContext.Haptics = Haptics;
             UIContext.Config = Config;
             UIContext.ReducedMotion = Save.Data.settings.reducedMotion;
         }

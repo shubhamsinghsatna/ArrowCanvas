@@ -14,6 +14,7 @@ namespace ArrowCanvas.UI
         public static ThemePalette Palette;
         public static LocalizationManager Loc;
         public static AudioManager Audio;
+        public static HapticManager Haptics;
         public static GameConfig Config;
         public static bool ReducedMotion;
 

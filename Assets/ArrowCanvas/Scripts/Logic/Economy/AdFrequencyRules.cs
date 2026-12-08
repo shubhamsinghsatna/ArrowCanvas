@@ -8,8 +8,11 @@ namespace ArrowCanvas.Economy
     {
         /// <summary>No interstitials until the player has completed this many campaign levels.</summary>
         public int minCompletedCampaignLevels = 10;
+        /// <summary>
+        /// Gap between two interstitials: whichever comes first of this many completed levels or this many seconds.
+        /// </summary>
         public int minLevelsBetweenInterstitials = 3;
-        public int minSecondsBetweenInterstitials = 180;
+        public int minSecondsBetweenInterstitials = 300;
         /// <summary>Do not show an interstitial within this many seconds after a rewarded ad.</summary>
         public int quietSecondsAfterRewarded = 120;
     }
@@ -41,9 +44,10 @@ namespace ArrowCanvas.Economy
         {
             if (!atLevelCompletion) return InterstitialDecision.NotAtLevelEnd;
             if (completedCampaignLevels < cfg.minCompletedCampaignLevels) return InterstitialDecision.TooEarlyInCampaign;
-            if (state.levelsSinceInterstitial < cfg.minLevelsBetweenInterstitials) return InterstitialDecision.NotEnoughLevels;
-            if (state.lastInterstitialUnix > 0 && nowUnix - state.lastInterstitialUnix < cfg.minSecondsBetweenInterstitials)
-                return InterstitialDecision.Cooldown;
+            // Either gap is enough: 3 levels since the last ad, or 5 minutes since it (whichever comes first).
+            bool enoughLevels = state.levelsSinceInterstitial >= cfg.minLevelsBetweenInterstitials;
+            bool enoughTime = state.lastInterstitialUnix <= 0 || nowUnix - state.lastInterstitialUnix >= cfg.minSecondsBetweenInterstitials;
+            if (!enoughLevels && !enoughTime) return InterstitialDecision.Cooldown;
             if (state.lastRewardedUnix > 0 && nowUnix - state.lastRewardedUnix < cfg.quietSecondsAfterRewarded)
                 return InterstitialDecision.AfterRewarded;
             return InterstitialDecision.Allowed;

@@ -185,6 +185,14 @@ namespace ArrowCanvas.Core
                 next();
                 return;
             }
+            if (Services.Review.IsDue)
+            {
+                // The review prompt takes this level end instead of an interstitial: never an ad and a rating
+                // request back to back. The level still counts toward the ad gap.
+                Services.Ads.Placements.LevelEndedWithoutInterstitial();
+                Screens.ShowOverlay<ReviewOverlay>((System.Action)next);
+                return;
+            }
             Services.Ads.Placements.TryShowLevelEndInterstitial(Services.Campaign.CompletedCount, () => next());
         }
 
@@ -217,6 +225,7 @@ namespace ArrowCanvas.Core
         private void OnLevelCompleted(LevelResult result)
         {
             LastResult = result;
+            Services.Review.LevelCompleted();
             Services.Analytics.LevelComplete(result);
             if (result.Mode == LevelMode.Daily) Services.Analytics.DailyCompleted(result.DateKey, Services.Daily.CurrentStreak);
             Services.Ads.Placements.SetMenuBannerVisible(false);

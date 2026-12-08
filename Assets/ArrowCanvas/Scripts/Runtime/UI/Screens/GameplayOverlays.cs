@@ -95,7 +95,8 @@ namespace ArrowCanvas.UI.Screens
             UIFactory.Vertical(toggles, 12);
             Toggle(toggles, "music", "pause.music", () => !Services.Save.Data.settings.musicMuted, () => { var st = Services.Save.Data.settings; st.musicMuted = !st.musicMuted; });
             Toggle(toggles, "sound", "pause.sounds", () => !Services.Save.Data.settings.sfxMuted, () => { var st = Services.Save.Data.settings; st.sfxMuted = !st.sfxMuted; });
-            Toggle(toggles, "vibration", "pause.vibration", () => Services.Save.Data.settings.hapticsEnabled, () => { var st = Services.Save.Data.settings; st.hapticsEnabled = !st.hapticsEnabled; });
+            if (Services.Haptics.IsSupported)
+                Toggle(toggles, "vibration", "pause.vibration", () => Services.Save.Data.settings.hapticsEnabled, () => { var st = Services.Save.Data.settings; st.hapticsEnabled = !st.hapticsEnabled; });
             UIFactory.Button(c, "pause.settings", ButtonStyle.Surface, () => Screens.Show<SettingsScreen>(), "settings", 110);
             UIFactory.Button(c, "pause.home", ButtonStyle.Ghost, () => GameManager.Instance.GoHome(), "home", 110);
         }

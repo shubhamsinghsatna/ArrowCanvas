@@ -130,6 +130,9 @@ namespace ArrowCanvas.Ads
             _ads.ShowInterstitial(onDone);
         }
 
+        /// <summary>A level ended and something else took the moment (the review prompt): count it, show no ad.</summary>
+        public void LevelEndedWithoutInterstitial() => _limiter.LevelCompleted();
+
         /// <summary>Banners only on menu screens with room for them, never on the gameplay board.</summary>
         public void SetMenuBannerVisible(bool visible)
         {

@@ -88,6 +88,10 @@ namespace ArrowCanvas.Analytics
             Service.LogEvent("spend_virtual_currency", AnalyticsParam.Of("item_name", "theme_" + themeId),
                 AnalyticsParam.Of("virtual_currency_name", "coins"), AnalyticsParam.Of("value", (long)price));
 
+        /// <summary>action: "shown", "rate", "later"; levels = levels completed since install.</summary>
+        public void ReviewPrompt(string action, int levels) =>
+            Service.LogEvent("review_prompt", AnalyticsParam.Of("action", action), AnalyticsParam.Of("levels_completed", levels));
+
         /// <summary>kind: "optional" or "required"; action: "shown", "update", "later".</summary>
         public void UpdatePrompt(string kind, string action, string latest) =>
             Service.LogEvent("update_prompt", AnalyticsParam.Of("kind", kind), AnalyticsParam.Of("action", action), AnalyticsParam.Of("latest_version", latest ?? string.Empty));

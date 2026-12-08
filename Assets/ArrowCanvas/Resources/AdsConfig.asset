@@ -18,13 +18,13 @@ MonoBehaviour:
   androidBannerAdUnitId: np6nqsj5hkrn5dz1
   launchTestSuiteInDevelopmentBuilds: 0
   adapterDebugInDevelopmentBuilds: 1
-  relaxedInterstitialPacingInDevelopmentBuilds: 1
-  enableMenuBanners: 1
+  relaxedInterstitialPacingInDevelopmentBuilds: 0
+  enableMenuBanners: 0
   tagForChildDirectedTreatment: 0
   frequency:
     minCompletedCampaignLevels: 10
     minLevelsBetweenInterstitials: 3
-    minSecondsBetweenInterstitials: 180
+    minSecondsBetweenInterstitials: 300
     quietSecondsAfterRewarded: 120
   editorSimulateNoFill: 0
   editorSimulateEarlyClose: 0

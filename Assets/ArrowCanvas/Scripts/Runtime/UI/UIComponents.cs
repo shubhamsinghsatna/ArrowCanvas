@@ -105,7 +105,9 @@ namespace ArrowCanvas.UI
 
         private void OnClick()
         {
-            if (PlayClick) UIContext.Audio?.Play(Sfx.ButtonClick);
+            if (!PlayClick) return;
+            UIContext.Audio?.Play(Sfx.ButtonClick);
+            UIContext.Haptics?.Play(HapticKind.Tick);
         }
 
         public void OnPointerDown(PointerEventData e)

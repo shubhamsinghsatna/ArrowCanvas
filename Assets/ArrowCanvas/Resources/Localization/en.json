@@ -932,6 +932,22 @@
    "v": "Added to your gallery (+25 coins)"
   },
   {
+   "k": "review.body",
+   "v": "Your rating helps other puzzle fans find the game and helps us make more levels. It only takes a moment."
+  },
+  {
+   "k": "review.later",
+   "v": "Later"
+  },
+  {
+   "k": "review.rate",
+   "v": "Rate now"
+  },
+  {
+   "k": "review.title",
+   "v": "Rate ArrowCanvas"
+  },
+  {
    "k": "settings.audio",
    "v": "Sound"
   },

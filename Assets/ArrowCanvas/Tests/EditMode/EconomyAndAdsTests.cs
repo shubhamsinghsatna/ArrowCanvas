@@ -11,6 +11,25 @@ namespace ArrowCanvas.Tests
     public class EconomyAndAdsTests
     {
         [Test]
+        public void ReviewPrompt_AfterFiveLevels_ThenEveryThreeUntilRated()
+        {
+            var p = new ArrowCanvas.Persistence.PlayerProfile();
+            for (int i = 0; i < 4; i++) ReviewPromptRules.OnLevelCompleted(p);
+            Assert.IsFalse(ReviewPromptRules.IsDue(p), "not before the 5th completed level");
+            ReviewPromptRules.OnLevelCompleted(p);
+            Assert.IsTrue(ReviewPromptRules.IsDue(p), "due after the 5th");
+            ReviewPromptRules.OnLater(p);
+            Assert.IsFalse(ReviewPromptRules.IsDue(p));
+            for (int i = 0; i < 2; i++) ReviewPromptRules.OnLevelCompleted(p);
+            Assert.IsFalse(ReviewPromptRules.IsDue(p), "only 2 more levels");
+            ReviewPromptRules.OnLevelCompleted(p);
+            Assert.IsTrue(ReviewPromptRules.IsDue(p), "due again 3 levels after 'Later'");
+            ReviewPromptRules.OnRated(p);
+            for (int i = 0; i < 10; i++) ReviewPromptRules.OnLevelCompleted(p);
+            Assert.IsFalse(ReviewPromptRules.IsDue(p), "never again once rated");
+        }
+
+        [Test]
         public void DailyHints_ThreeFreePerDate_ThenNone_ResetNextDay()
         {
             var profile = new Persistence.PlayerProfile();
@@ -67,11 +86,15 @@ namespace ArrowCanvas.Tests
             Assert.AreEqual(InterstitialDecision.NotAtLevelEnd, AdFrequencyRules.Evaluate(cfg, state, 50, now, false));
             Assert.AreEqual(InterstitialDecision.Allowed, AdFrequencyRules.Evaluate(cfg, state, 10, now, true));
             AdFrequencyRules.OnInterstitialShown(state, now);
+            AdFrequencyRules.OnRewardedShown(state, now - 1000); // long ago: no quiet period in play
             for (int i = 0; i < 2; i++) AdFrequencyRules.OnLevelCompleted(state);
-            Assert.AreEqual(InterstitialDecision.NotEnoughLevels, AdFrequencyRules.Evaluate(cfg, state, 50, now + 999, true));
+            Assert.AreEqual(InterstitialDecision.Cooldown, AdFrequencyRules.Evaluate(cfg, state, 50, now + 299, true),
+                "2 levels and under 5 minutes: no ad yet");
+            Assert.AreEqual(InterstitialDecision.Allowed, AdFrequencyRules.Evaluate(cfg, state, 50, now + 300, true),
+                "5 minutes since the last ad is enough on its own");
             AdFrequencyRules.OnLevelCompleted(state);
-            Assert.AreEqual(InterstitialDecision.Cooldown, AdFrequencyRules.Evaluate(cfg, state, 50, now + 179, true));
-            Assert.AreEqual(InterstitialDecision.Allowed, AdFrequencyRules.Evaluate(cfg, state, 50, now + 180, true));
+            Assert.AreEqual(InterstitialDecision.Allowed, AdFrequencyRules.Evaluate(cfg, state, 50, now + 60, true),
+                "3 levels since the last ad is enough on its own");
             AdFrequencyRules.OnRewardedShown(state, now + 200);
             Assert.AreEqual(InterstitialDecision.AfterRewarded, AdFrequencyRules.Evaluate(cfg, state, 50, now + 250, true));
         }

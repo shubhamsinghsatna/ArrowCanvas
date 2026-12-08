@@ -1,0 +1,10 @@
+<dependencies>
+  <!-- Google Play in-app review (Runtime/Services/StoreReview.cs). Resolved by the External Dependency Manager. -->
+  <androidPackages>
+    <androidPackage spec="com.google.android.play:review:2.0.2">
+      <repositories>
+        <repository>https://maven.google.com/</repository>
+      </repositories>
+    </androidPackage>
+  </androidPackages>
+</dependencies>
