@@ -1,6 +1,6 @@
 # Google Play Store Listing – ArrowCanvas: Tap Escape
 
-Package: `in.tfptechnologies.arrowcanvas` · Version 1.0.0 (1) · Developer: TFP Technologies
+Package: `in.tfptechnologies.arrowcanvas` · Version 2.0.0 (2) · Developer: TFP Technologies
 
 ---
 
@@ -88,7 +88,7 @@ Screenshots are in-engine renders of the real game. Replace them with captures f
 
 ---
 
-## App content (Policy) answers – for version 1.0.0 as currently built
+## App content (Policy) answers – for version 2.0.0 as currently built
 
 | Section | Answer |
 |---|---|
@@ -101,10 +101,21 @@ Screenshots are in-engine renders of the real game. Replace them with captures f
 | COVID-19 tracing | No |
 | Data safety (build without ads) | **No data collected, no data shared.** Data is not encrypted in transit (no network use) → answer as not applicable; users can't request deletion because nothing leaves the device (uninstall deletes it). |
 | Data safety (LevelPlay build) | Collected & shared for **Advertising or marketing**, **Analytics** and **Fraud prevention, security and compliance**: *Device or other IDs* (advertising ID / app set ID), *App info and performance* (crash logs, diagnostics), *App activity* (ad interactions), *Approximate location* (from IP). Processed by the ad SDKs (Unity LevelPlay, Unity Ads, ironSource Ads, Google Mobile Ads via the AdMob adapter); encrypted in transit: Yes; deletion: users manage it through the networks' controls and the device ad settings. Cross-check with Unity's and Google's current Data safety guidance for the exact SDK versions you ship. |
-| Data safety (Firebase, once installed) | Add: **App activity** (app interactions) and **App info and performance** (diagnostics), **Device or other IDs** (Firebase app-instance ID); purpose **Analytics**; collected, not shared for advertising by Firebase; users can turn analytics off in the app. See `Docs/FIREBASE_SETUP.md`. |
+| Data safety (Firebase, installed since 2.0.0) | Add: **App activity** (app interactions) and **App info and performance** (diagnostics), **Device or other IDs** (Firebase app-instance ID); purpose **Analytics**; collected, not shared for advertising by Firebase; users can turn analytics off in the app. See `Docs/FIREBASE_SETUP.md`. |
 | Government app / Financial features / Health | No |
 
-## Release notes for 1.0.0 (max 500)
+## Release notes for 2.0.0 (max 500)
+```
+Big update!
+• Cuter, rounder arrows and smoother visuals
+• 3 free hints every day
+• Gentle haptics (turn off in Settings)
+• Fewer interruptions: no banner ads
+• Sound keeps playing when you change the volume
+• Fixes and performance improvements
+```
+
+## Release notes for 1.0.0 (first release)
 ```
 Welcome to ArrowCanvas: Tap Escape!
 • 200 levels across 24 themed chapters

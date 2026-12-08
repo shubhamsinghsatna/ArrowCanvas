@@ -240,9 +240,61 @@ namespace ArrowCanvas.UI
                 if (_toastTimer <= 0f) _toastPanel.gameObject.SetActive(false);
                 else ApplyToastFade(0f);
             }
-            // Android's back button arrives as the Escape key in the Input System.
-            var keyboard = Keyboard.current;
-            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame) Back();
+            if (_backRequested)
+            {
+                _backRequested = false;
+                // Leave only after the key-up has reached the game: moving to the background on key-down lets the
+                // unconsumed key-up fall through to Android's default Back, which finishes the activity (cold start).
+                if (!Back()) _leaveAppAt = Time.unscaledTime + 0.3f;
+            }
+            if (_leaveAppAt > 0f && Time.unscaledTime >= _leaveAppAt)
+            {
+                _leaveAppAt = -1f;
+                LeaveAppFromRoot();
+            }
+        }
+
+        private float _leaveAppAt = -1f;
+
+        // Android's Back button (and the back gesture) arrives as the Escape key. Android sends key-down and key-up
+        // a few milliseconds apart, often inside one frame, so polling escapeKey.wasPressedThisFrame misses it; an
+        // input action sees every press event.
+        private InputAction _backAction;
+        private bool _backRequested;
+
+        private void OnEnable()
+        {
+            _backAction ??= new InputAction("Back", InputActionType.Button, "<Keyboard>/escape");
+            _backAction.performed += OnBackPerformed;
+            _backAction.Enable();
+        }
+
+        private void OnDisable()
+        {
+            if (_backAction == null) return;
+            _backAction.performed -= OnBackPerformed;
+            _backAction.Disable();
+        }
+
+        private void OnDestroy() => _backAction?.Dispose();
+
+        private void OnBackPerformed(InputAction.CallbackContext _) => _backRequested = true;
+
+        /// <summary>Back on the root screen (Home): send the app to the background, as Android apps do.</summary>
+        private static void LeaveAppFromRoot()
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            try
+            {
+                using (var player = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+                using (var activity = player.GetStatic<AndroidJavaObject>("currentActivity"))
+                    activity.Call<bool>("moveTaskToBack", true);
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[UI] Back from Home: " + e.Message);
+            }
+#endif
         }
 
         public T Get<T>() where T : UIScreen

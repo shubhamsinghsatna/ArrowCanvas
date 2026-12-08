@@ -161,10 +161,7 @@ namespace ArrowCanvas.UI.Screens
             return slot.ChapterIndex < 0 ? UIContext.T("chapter.intro") : UIContext.T("chapter.name." + slot.ChapterIndex);
         }
 
-        public override bool OnBack()
-        {
-            Application.Quit(); // Android back on Home exits, as users expect
-            return true;
-        }
+        // No OnBack override: Back on Home is unhandled here, so ScreenManager sends the app to the background
+        // (moveTaskToBack) instead of quitting it, and the next launch resumes warm.
     }
 }

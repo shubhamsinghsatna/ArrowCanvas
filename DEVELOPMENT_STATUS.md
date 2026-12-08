@@ -75,3 +75,11 @@ Legend: ✅ done & verified in this environment · 🟡 implemented, needs devic
 - ✅ Build script with env-var keystore signing; see TEST_RESULTS.md for the AAB build outcome
 - ⬜ Physical-device QA and performance profiling (not performed — no device attached)
 - ⬜ Real package name, upload keystore, store listing, privacy policy URL (publisher tasks; RELEASE_CHECKLIST.md)
+
+## Release 2.0.0 (2026-12-08)
+- ✅ Version 2.0.0 (code 2); EditMode 105/105 and PlayMode 15/15 passing (+1 Explicit capture test)
+- ✅ Daily free hints (3/day) then rewarded ads; interstitial gap 3 levels or 5 minutes; banners off
+- ✅ Review prompt (Play In-App Review) after level 5, every 3 levels until "Rate now"
+- ✅ Haptics working (VIBRATE permission via build hook), Android Back key fixed (predictive back off), audio keeps playing behind system overlays
+- ✅ Firebase Analytics + Remote Config (real-time) live; device-tested on a Redmi (MIUI, Android 15)
+- See `Docs/PRODUCTION_GUIDE.md` for the full production manual

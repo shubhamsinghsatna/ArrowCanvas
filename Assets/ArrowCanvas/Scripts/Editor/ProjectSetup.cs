@@ -103,9 +103,14 @@ namespace ArrowCanvas.EditorTools
             var android = NamedBuildTarget.Android;
             PlayerSettings.companyName = "TFP Technologies";
             PlayerSettings.productName = ProductName;
-            PlayerSettings.bundleVersion = "1.0.0";
+            // Never move the release version backwards: only fill it in on a fresh project.
+            if (string.IsNullOrEmpty(PlayerSettings.bundleVersion) || PlayerSettings.bundleVersion == "0.1")
+                PlayerSettings.bundleVersion = "2.0.0";
             PlayerSettings.Android.bundleVersionCode = Math.Max(1, PlayerSettings.Android.bundleVersionCode);
             PlayerSettings.SetApplicationIdentifier(android, PackageName);
+            // Predictive back makes Android stop sending the Back key to the game (logcat: "OnBackInvokedCallback is
+            // enabled, drop Back Key Event"), so Back would do nothing on any screen. The game handles Back itself.
+            PlayerSettings.Android.predictiveBackSupport = false;
             PlayerSettings.colorSpace = ColorSpace.Gamma; // exact hex colours for 2D UI/arrows and cheaper on budget GPUs
 
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;

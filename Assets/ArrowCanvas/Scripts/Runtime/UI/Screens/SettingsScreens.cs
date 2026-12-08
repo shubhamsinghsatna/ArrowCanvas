@@ -122,7 +122,7 @@ namespace ArrowCanvas.UI.Screens
             ScreenKit.RowButton(_list, "info", "settings.howto", null, () => Screens.Show<HowToPlayScreen>(), ThemeRole.Primary, 140);
             ScreenKit.RowButton(_list, "privacy", "settings.privacy", null, () => Screens.Show<PrivacyScreen>(), ThemeRole.Secondary, 140);
             var version = ScreenKit.Label(_list, null, TextSize.Caption, ThemeRole.MutedText, TextAlignmentOptions.Center, false, 60);
-            version.text = $"ArrowCanvas: Tap Escape v{Application.version}";
+            version.text = $"{Application.productName} v{Application.version}";
         }
 
         public override void OnHide() => Services?.Save.SaveIfDirty();

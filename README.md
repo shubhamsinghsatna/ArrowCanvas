@@ -3,7 +3,9 @@
 Offline 2D curved-arrow escape puzzle for Android (portrait), built with **Unity 6000.6.10f1** (originally 6000.0.73f1).
 Tap arrows whose exit path is clear; winding arrows glide out like ribbons. Three modes: **Classic Journey** (200
 bundled, solver-verified levels), **Daily Challenge** (deterministic per local date) and **Picture Puzzles**
-(25 silhouette milestones with collectible reveals). Monetized with ads through Unity LevelPlay (optional rewarded ads, paced interstitials, menu banners).
+(25 silhouette milestones with collectible reveals). Monetized with ads through Unity LevelPlay (optional rewarded ads and paced interstitials; no banners). Current
+version **2.0.0** — start with **[Docs/PRODUCTION_GUIDE.md](Docs/PRODUCTION_GUIDE.md)** for building, releasing and
+operating the game.
 
 ## Quick start
 
@@ -52,5 +54,5 @@ Tools/build_localization.py   source of the localization tables
 Tools/icons/                  redrawn icon SVGs + build_icons.sh (macOS sips) → Art/Generated/Icons
 ```
 
-See `DEVELOPMENT_STATUS.md`, `ASSET_MANIFEST.md`, `TEST_RESULTS.md`, `RELEASE_CHECKLIST.md`, `Docs/ARCHITECTURE.md`,
+See `Docs/PRODUCTION_GUIDE.md` (start here), `DEVELOPMENT_STATUS.md`, `ASSET_MANIFEST.md`, `TEST_RESULTS.md`, `RELEASE_CHECKLIST.md`, `Docs/ARCHITECTURE.md`,
 `Docs/LEVEL_SCHEMA.md`, `Docs/LEVELPLAY_SETUP.md` and `Docs/FIREBASE_SETUP.md`.

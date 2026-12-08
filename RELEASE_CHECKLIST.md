@@ -2,7 +2,8 @@
 
 ## Identity & build
 - [x] Package name `in.tfptechnologies.arrowcanvas`, company `TFP Technologies` (set in `ProjectSetup`).
-- [ ] Bump `bundleVersion` / `bundleVersionCode` per release.
+- [x] Version **2.0.0**, version code **2** (bump both for every upload; see Docs/PRODUCTION_GUIDE.md §8.2).
+- [x] Predictive Back Support **off** (otherwise Android never delivers the Back key to the game).
 - [ ] Create an upload keystore (Unity: *Player Settings > Publishing Settings > Keystore Manager*, or `keytool`) and keep it out of source control.
 - [ ] Build signed AAB: set env vars `ARROWCANVAS_KEYSTORE`, `ARROWCANVAS_KEYSTORE_PASS`, `ARROWCANVAS_KEY_ALIAS`, `ARROWCANVAS_KEY_PASS`, then `ArrowCanvas > Build > Android App Bundle` (or the CLI in README). Enroll in Play App Signing.
 - [ ] Target API level = highest installed (Auto; SDK 36 present). Min SDK 26 (Unity 6.6 minimum). IL2CPP, ARMv7 + ARM64.
@@ -33,10 +34,11 @@
 - [ ] Notch/punch-hole safe areas, gesture navigation, split-screen resize.
 - [ ] Airplane-mode launch and full play; ads unavailable never blocks.
 - [ ] Background/foreground mid-escape; kill app mid-level → Continue resumes exact board.
-- [ ] Rewarded: grant once, early close = no reward; interstitial pacing; banner only on menus.
+- [ ] Rewarded: grant once, early close = no reward; interstitial gap (3 levels or 5 minutes); no banners.
+- [ ] Review prompt after level 5, again every 3 levels after "Later", never after "Rate now" (install from Play Internal testing).
 - [ ] Daily: change date/timezone, DST day, midnight rollover while playing; streak + once-only rewards.
 - [ ] Notifications permission (Android 13+) for daily reminder.
-- [ ] Haptics on/off, reduced motion, high contrast, all six themes.
+- [ ] Haptics on buttons / escapes / blocked / level complete; Vibration switch off silences all; all six themes.
 - [ ] Export → reset → import backup round trip.
 - [ ] Android back button on every screen and dialog.
 - [ ] Pre-launch report in Play Console reviewed.

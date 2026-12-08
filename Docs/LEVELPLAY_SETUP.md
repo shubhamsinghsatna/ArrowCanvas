@@ -32,20 +32,17 @@ Current ids (Android):
 * **Rewarded** (extra chance, hint, double coins, daily bonus): granted only from the SDK's reward callback, once
   per transaction (ledger). If the ad closes first, the game waits 1.5 s for a late reward before treating it as
   skipped. One ad unit serves all four rewards; the dashboard reward name/amount are ignored.
-* **Rewarded hint**: every hint is a rewarded ad. The hint button shows **AD** while an ad is ready; tapping plays
-  it at once and the hint appears after the reward callback. If no ad is available (no fill, offline, display
-  failure) a dialog offers a saved hint (starting hints and shop packs), 120 coins or the shop. Tapping while an
-  arrow is already highlighted just flashes it again (free).
-* **Interstitial**: only after a level-complete dialog, never in the first 10 levels, at most every 3 levels and
-  180 s, not within 120 s of a rewarded ad (`AdsConfig.frequency`). No capping/pacing in the dashboard.
-  **Development builds on a device** use relaxed pacing (an interstitial after every completed level) while
-  `relaxedInterstitialPacingInDevelopmentBuilds` is on, so ads can be checked quickly; release builds never do.
-* **Banner**: only on menu screens. The menus move up by the banner's height plus any Android navigation bar the
-  banner sits above (measured from Android, logged as `[Ads] Banner shown: reserving …px` and
-  `[UI] Screens raised by …px`); the banner is hidden and its refresh paused during gameplay and dialogs.
-  On **Home** the banner sits just above the bottom button row (Themes / Stats / How to play) instead: Home opens a
-  slot for it and the native banner view is moved with `View.setTranslationY` (no reload; logged as
-  `[Ads] Banner placed above the menu's bottom row …`). Other menu screens keep it at the bottom.
+* **Hints**: 3 free hints per day (local date), then each hint is a rewarded ad. The hint button shows **×n** while
+  free hints remain and **AD** after that; if no ad is loaded the player gets a short "no ad right now" message and
+  can keep playing. Hints are never sold.
+* **Interstitial**: only when leaving a level-complete screen, never in the first 10 levels, then once **3 levels or
+  5 minutes** (whichever comes first) have passed since the previous interstitial, and not within 120 s of a rewarded
+  ad (`AdsConfig.frequency`, logic in `Logic/Economy/AdFrequencyRules.cs`). When the store-review prompt is due it
+  takes that level end instead. No capping/pacing in the dashboard. `relaxedInterstitialPacingInDevelopmentBuilds`
+  (off) would show one after every level in development builds, for QA only.
+* **Banner**: **off since 2.0.0** (`AdsConfig.enableMenuBanners = false`): no banner is created or requested. The
+  code is kept: when re-enabled, banners show on menus only, and on Home the native view sits above the bottom
+  button row (moved with `View.setTranslationY`). Note: on 2026-12-08 AdMob served test banners but no live banners.
 * Failed loads retry in the background after 4, 8, 16 … 128 s. Full-screen ads pause music and board input.
 
 ## Ad networks
@@ -71,13 +68,14 @@ After any change there: *Assets › External Dependency Manager › Android Reso
 
 ## Testing
 
-1. In the LevelPlay dashboard add your phone as a **test device** (Settings › Test devices), so you only see test ads.
+1. Add every test phone as a **test device** in the LevelPlay dashboard (Testing › Test devices) **and** in AdMob
+   (Settings › Test devices), so you only see test ads. Never tap live ads on your own phones.
 2. For a quick integration check, tick `launchTestSuiteInDevelopmentBuilds` in `AdsConfig.asset`, build
    *ArrowCanvas › Build › Android APK (Development)* and install it: the LevelPlay Test Suite opens after start-up.
    Untick it again afterwards (it never runs in release builds anyway).
 3. Check on the phone: airplane-mode launch (no ads, nothing blocked), rewarded hint / extra chance / double coins /
-   daily bonus, closing a rewarded ad early (no reward), an interstitial after level 10+, the banner on Home,
-   Journey, Daily, Gallery and Shop with nothing covered, the "Do not sell" toggle.
+   daily bonus, closing a rewarded ad early (no reward), interstitial pacing after level 10+ (3 levels or 5
+   minutes), no banner anywhere, the "Do not sell" toggle.
 4. `adb logcat -s Unity LevelPlay` shows `[Ads]` messages from the game.
 
 ## Before release

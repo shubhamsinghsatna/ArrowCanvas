@@ -45,6 +45,7 @@ Then: *Assets > External Dependency Manager > Android Resolver > Force Resolve*,
 | `ad_impression` | every LevelPlay impression | ad_platform, ad_source, ad_format, ad_unit_name, value, currency (USD) |
 | `spend_virtual_currency` | theme bought | item_name, value |
 | `update_prompt` | update prompt | kind (optional / required), action (shown / update / later), latest_version |
+| `review_prompt` | store review prompt | action (shown / rate / later), levels_completed |
 
 User property: `app_version`. Players can switch analytics off in *Settings > Privacy, ads & data*; the US
 "Do not sell or share" switch also denies ad-personalisation consent in Analytics.
@@ -79,7 +80,7 @@ and **real-time Remote Config** pushes every newly published template to running
 `update_latest_version` / `update_min_version` triggers the prompt on the player's next menu screen without a restart.
 
 **To trigger a store update** (after the new build is live on Google Play): Remote Config > edit
-`update_latest_version` to the new version (e.g. `1.0.1`) > **Save** > **Publish changes**. For a forced update, also
+`update_latest_version` to the new version (e.g. `2.0.0`) > **Save** > **Publish changes**. For a forced update, also
 set `update_min_version`.
 
 ## 5. Testing
